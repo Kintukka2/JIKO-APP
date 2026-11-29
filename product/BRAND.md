@@ -147,13 +147,55 @@ Lantern gold `#ffd36b` → onsen teal `#2fb5a8`, a hexagonal gem with a white fo
 
 ---
 
-## 6. Open decisions 🔲
+## 6. Typography: Mallow + Beacon ✅
+
+*Mallow carries the personality: wordmark, headings and numbers. Beacon carries the reading: body text, labels and anything people must read accurately.*
+Comparison board: `product/brand/type-board-mallow-pebble.html`. Fonts: `product/brand/fonts/`. Tokens: `product/tokens/typography.json` and `product/tokens/typography.css`.
+
+### 6.1 Families
+
+| Role | Family | Why |
+|---|---|---|
+| Display | **Mallow** (rounded) | Round ends, perfect circles and a single-storey "a" echo Jiko's round body; "friendly and generous without being cute". Equal-width digits, so counters never jitter. |
+| Body | **Beacon** (legible sans) | Generous spacing, serifed capital I and tailed lowercase l, so "Il1" and "O0" never get confused. Large x-height (0.78 of cap height) for small UI text. |
+
+Both: variable font, weights 100–900, from fontzz (fontzz.vercel.app), SIL Open Font License 1.1 (free to embed in a commercial app; licence in `product/brand/fonts/OFL.txt`).
+
+### 6.2 Type scale (mobile)
+
+| Token | Family | Size / line height | Weight | Tracking | Use |
+|---|---|---|---|---|---|
+| `wrapped` | Mallow | 56 / 1.0 | 800 | -0.02em | Wrapped hero numbers, level-up moments |
+| `display` | Mallow | 34 / 1.1 | 800 | -0.02em | Celebration headlines ("Quest complete!") |
+| `title` | Mallow | 26 / 1.15 | 800 | -0.01em | Screen titles, quest titles on detail |
+| `heading` | Mallow | 20 / 1.25 | 800 | 0 | Card titles, section headings |
+| `number` | Mallow | inherits | 700–800 | 0 | Gems, tiers, levels, fear scores |
+| `body` | Beacon | 16 / 1.5 | 400 | 0 | Quest descriptions, reflections, Jiko's speech |
+| `small` | Beacon | 14 / 1.45 | 400 | 0 | Meta lines, helper text |
+| `label` | Beacon | 14 / 1.3 | 700 | 0 | Buttons (Mallow 800 allowed on primary CTAs), chips |
+| `caption` | Beacon | 13 / 1.4 | 400 | 0 | Smallest text. **Nothing below 13px.** |
+
+### 6.3 Rules
+1. Mallow never goes below 20px except for numbers and primary buttons.
+2. Anything people must read exactly (ally codes, names, settings, legal) is Beacon.
+3. Sentence case everywhere; no all-caps labels.
+4. Respect the user's OS text-size setting (Dynamic Type / font scale); layouts must reflow up to 200%.
+5. Symbols (✓ ★ ♥ ◆) come from the icon set: neither font includes them.
+
+### 6.4 Known limitations
+- **Coverage:** 297 glyphs each, covering English and Western European languages (é, ü, ñ, ß, €, curly quotes). No Cyrillic, Greek or Vietnamese; partial Central European. Revisit before localising.
+- **No italics** and no OpenType extras beyond kerning. Use weight, not italics, for emphasis.
+- **New project:** the fonts are recent and appear to share one generated template. If quality issues appear on device, the OFL lets us fix and extend them (no Reserved Font Name), or swap families via the tokens.
+- **Japanese:** 自己 is not part of the wordmark or UI. Where the origin story shows it, the system font renders it.
+
+---
+
+## 7. Open decisions 🔲
 
 | # | Decision | Notes / seeds |
 |---|---|---|
-| 1 | **Typography** | Rounded, friendly display face plus a highly legible body face. Nunito is the board placeholder. |
-| 2 | **Logo** | Wordmark "jiko". Possibly use Jiko's rose heart-face as the mark or app icon. Keep clear of Disney's JIKO coffee mark (see research). |
-| 3 | **Spark Gem final illustration** | Colours locked (§5.6); final drawing to follow |
-| 4 | **Pass screen visual design** | TFT single-track reference |
-| 5 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
-| 6 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
+| 1 | **Logo** | Wordmark "jiko". Built from Mallow 800. Possibly use Jiko's rose heart-face as the mark or app icon. Keep clear of Disney's JIKO coffee mark (see research). |
+| 2 | **Spark Gem final illustration** | Colours locked (§5.6); final drawing to follow |
+| 3 | **Pass screen visual design** | TFT single-track reference |
+| 4 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
+| 5 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
