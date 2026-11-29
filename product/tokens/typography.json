@@ -1,0 +1,76 @@
+{
+  "name": "JIKO typography",
+  "version": "1.0.0",
+  "source": "product/BRAND.md \u00a76",
+  "families": {
+    "display": {
+      "family": "Mallow",
+      "file": "product/brand/fonts/Mallow-Variable.woff2",
+      "weights": "100-900"
+    },
+    "body": {
+      "family": "Beacon",
+      "file": "product/brand/fonts/Beacon-Variable.woff2",
+      "weights": "100-900"
+    }
+  },
+  "scale": {
+    "wrapped": {
+      "family": "Mallow",
+      "size": 56,
+      "lineHeight": 1.0,
+      "weight": 800,
+      "letterSpacing": "-0.02em"
+    },
+    "display": {
+      "family": "Mallow",
+      "size": 34,
+      "lineHeight": 1.1,
+      "weight": 800,
+      "letterSpacing": "-0.02em"
+    },
+    "title": {
+      "family": "Mallow",
+      "size": 26,
+      "lineHeight": 1.15,
+      "weight": 800,
+      "letterSpacing": "-0.01em"
+    },
+    "heading": {
+      "family": "Mallow",
+      "size": 20,
+      "lineHeight": 1.25,
+      "weight": 800,
+      "letterSpacing": "0"
+    },
+    "body": {
+      "family": "Beacon",
+      "size": 16,
+      "lineHeight": 1.5,
+      "weight": 400,
+      "letterSpacing": "0"
+    },
+    "small": {
+      "family": "Beacon",
+      "size": 14,
+      "lineHeight": 1.45,
+      "weight": 400,
+      "letterSpacing": "0"
+    },
+    "label": {
+      "family": "Beacon",
+      "size": 14,
+      "lineHeight": 1.3,
+      "weight": 700,
+      "letterSpacing": "0"
+    },
+    "caption": {
+      "family": "Beacon",
+      "size": 13,
+      "lineHeight": 1.4,
+      "weight": 400,
+      "letterSpacing": "0"
+    }
+  },
+  "minSize": 13
+}
