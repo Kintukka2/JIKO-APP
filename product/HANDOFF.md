@@ -15,10 +15,10 @@
 | Logo: Beanie Jiko icon, mark, Mallow wordmark, lockups, dark and tinted icons | BRAND §7, `product/brand/logo/`, `product/brand/logo-system.html` |
 
 ## Image generation
-`GEMINI_API_KEY` is set in the "Mobile" environment, but **API image generation needs billing enabled** (the free tier gives image models zero quota). Until billing is on, the owner runs prompts manually in the Gemini app and uploads the results. Old vector sketches are archived in `product/brand/archive/`.
+`GEMINI_API_KEY` is set in the "Mobile" environment, but **API image generation needs billing enabled** (the free tier gives image models zero quota). Until billing is on, either the owner runs prompts manually in the Gemini app, or (with the owner's approval) Figma's `generate_image` / `generate_vector_illustration` are used. Note: Figma is the owner's work account (WiseTech Global organisation); the exploration file "JIKO Logo Exploration" lives in its drafts. Picked art is converted to vector by auto-tracing (`pip install vtracer`), never by hand-coding SVG. Old vector sketches are archived in `product/brand/archive/`.
 
 ## Next up
-1. **Jiko character sheet**, starting from the Beanie Jiko face (`product/brand/logo/reference/gemini-icon-beanie-master.png`, `gemini-logo-sitting.png`). Deliver:
+1. **Jiko character sheet**, starting from the logo master (`product/brand/logo/source/icon-a-original.png`, `lockup-peek-original.png`). Deliver:
    - the 6 life stages
    - the 7 appearance parts (body colour, eyes, cheeks, markings, mouth, belly, head feature)
    - Item-slot fit tests (outfit, hat, back, held item)
