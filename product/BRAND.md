@@ -190,12 +190,46 @@ Both: variable font, weights 100–900, from fontzz (fontzz.vercel.app), SIL Ope
 
 ---
 
-## 7. Open decisions 🔲
+## 7. Logo: Beanie Jiko ✅
+
+Review board: `product/brand/logo-system.html`. Files: `product/brand/logo/` (SVG masters, PNG exports in `png/`, Gemini references in `reference/`).
+
+### 7.1 The mark
+Jiko's head in a soft knitted **onsen-teal beanie** with a **persimmon pom-pom**: heart-shaped rose face, round baby chin, blush, small smile, round pink ears, fluffy grey-brown fur.
+- **Origin:** concepts explored in Gemini (manual route), master reference `reference/gemini-icon-beanie-master.png`, then **redrawn by hand as vector shapes**. The vector files are the official artwork: never ship the AI images.
+- **Why the beanie:** it gives a distinctive teal-and-orange silhouette that survives down to 20px, adds the snow and cosiness, uses brand colours, and doubles as Jiko's signature cosmetic (Hat slot).
+- **Outline style:** soft warm-brown outlines (`#3A2A24`), one consistent weight. This is the logo and mascot style; in-app art follows the same outline rule.
+
+### 7.2 Files
+| File | Use |
+|---|---|
+| `jiko-icon-light.svg` | App icon (iOS/Android), store listing. Cream `#FFF6EE` background |
+| `jiko-icon-dark.svg` | iOS dark-appearance icon. Onsen night `#13242A` background |
+| `jiko-icon-tinted.svg` | iOS tinted-appearance icon: grayscale art on black; the system applies the tint |
+| `jiko-mark.svg` | Mark on its own (transparent): stickers, avatars, splash |
+| `jiko-mark-mono.svg` | Single colour: stamps, merch, one-colour print |
+| `jiko-wordmark.svg` / `-reversed.svg` | Mallow 800 outlines, teal j and i dots |
+| `jiko-lockup-horizontal.svg` / `-reversed.svg` | Headers, website, App Store screenshots |
+| `jiko-lockup-stacked.svg` | Splash screen, social, square formats |
+| `png/` | 1024 icon PNGs (light, dark, tinted) plus 180, 120 and 32px; lockup and mark PNGs |
+| `build_logo.py` | Regenerates every SVG from shared parameters (`python3 build_logo.py <dir-with-mallow-jiko-outlines.json> <out-dir>`) |
+
+### 7.3 Rules
+1. Never redraw, stretch or recolour the mark; use the files.
+2. Wordmark: lowercase "jiko" in Mallow 800, ink `#2A1E1A` (or snow `#F4EDE6` reversed), with **onsen-teal j and i dots**. No leaf on the o.
+3. Clear space: at least the pom-pom's width on every side.
+4. Minimum sizes: icon 20px; horizontal lockup 96px wide; the wordmark alone 48px wide.
+5. On busy or photo backgrounds, use the icon tile, not the bare mark.
+6. Before filing a trademark: get an attorney's clearance (Disney holds JIKO for coffee in Class 30).
+
+---
+
+## 8. Open decisions 🔲
 
 | # | Decision | Notes / seeds |
 |---|---|---|
-| 1 | **Logo** | Wordmark "jiko". Built from Mallow 800. Possibly use Jiko's rose heart-face as the mark or app icon. Keep clear of Disney's JIKO coffee mark (see research). |
-| 2 | **Spark Gem final illustration** | Colours locked (§5.6); final drawing to follow |
-| 3 | **Pass screen visual design** | TFT single-track reference |
-| 4 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
-| 5 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
+| 1 | **Spark Gem final illustration** | Colours locked (§5.6); final drawing to follow |
+| 2 | **Pass screen visual design** | TFT single-track reference |
+| 3 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
+| 4 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
+| 5 | **Jiko character sheet** | 6 life stages and 7 appearance parts, built from the Beanie Jiko face (see logo `reference/`) |
