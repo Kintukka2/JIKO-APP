@@ -62,7 +62,11 @@ In both cases, one monkey stepped out of her comfort zone, tried something new, 
 | **Wanderer** (adolescent) | 30 | Longer limbs, on all fours, curious posture |
 | **Trailblazer** (adult) | 66 | Fully grown, with the full snowy-white mane (head feature unlocks) |
 
-**Master poses (in-app sprites):** `product/brand/character/poses/` (transparent PNG at 1024 and 512px, SVG, originals). In the app, scale them to about 44%, 59%, 82% and 100% of Trailblazer's height.
+**Master poses (in-app sprites):** `product/brand/character/poses/`. These are the four characters cut **directly from the original life-stage sheet** (the poses and style the owner chose), on transparent backgrounds:
+- `png/jiko-<stage>.png`: full-resolution cutout (upscaled 4x from the sheet)
+- `png/jiko-<stage>-1024.png` / `-512.png`: square canvases, bottom-aligned
+- In the app, scale each to its true height relative to Trailblazer: **Snowdrop 38%, Scamp 55%, Wanderer 70%, Trailblazer 100%**.
+- They are raster, not vector: auto-tracing lost the soft fur texture. For crisp high-resolution versions later, an illustrator redraws them (or they're upscaled) using these as the exact reference.
 
 Earlier reference art: `product/brand/character/reference/life-stages.png` (the 4 stages are Snowdrop, Scamp, Wanderer and Trailblazer from that sheet; ignore Snowball and Climber, which were cut).
 
@@ -251,4 +255,4 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 | 2 | **Pass screen visual design** | TFT single-track reference |
 | 3 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
 | 4 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
-| 5 | **Jiko master poses: polish** | v1 done (`product/brand/character/poses/`); optionally regenerate Wanderer so its eyes and face tone match the others |
+| 5 | **Jiko sprites: high-res pass** | Poses locked (cut from the original sheet); a later illustrator or upscale pass for crisp large sizes |
