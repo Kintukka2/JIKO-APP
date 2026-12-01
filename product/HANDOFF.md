@@ -7,7 +7,7 @@
 |---|---|
 | Market research (≈250 apps, store datasets) | `research/` |
 | Product spec v1: loop, Fear Forecast, quests, Jiko, home, season pass, economy, data model | `product/JIKO_SPEC_v1.md` |
-| Jiko = Japanese snow monkey; life stages Snowball → Snowdrop → Scamp → Wanderer → Climber → Trailblazer | Spec §6, BRAND §2 |
+| Jiko = Japanese snow monkey; 4 life stages Snowdrop → Scamp → Wanderer → Trailblazer; core look = expressions sheet | Spec §6, BRAND §2, `product/brand/character/reference/` |
 | Tagline: "Every brave tradition started with one monkey who went first." | BRAND §1 |
 | Art style: Finch-style flat 2D, front-on | BRAND §4 |
 | Colour: Onsen Dawn v2 + tokens | BRAND §5, `product/tokens/colors.*` |
@@ -19,7 +19,7 @@
 
 ## Next up
 1. **Jiko character sheet**, starting from the logo master (`product/brand/logo/source/icon-a-original.png`, `lockup-peek-original.png`). Deliver:
-   - the 6 life stages
+   - the 4 life stages (Snowdrop, Scamp, Wanderer, Trailblazer) as master poses on transparent backgrounds
    - the 7 appearance parts (body colour, eyes, cheeks, markings, mouth, belly, head feature)
    - Item-slot fit tests (outfit, hat, back, held item)
 2. Still open in the brand: Spark Gem final illustration, pass screen design, motion, sound and haptics, Season 1 name.
