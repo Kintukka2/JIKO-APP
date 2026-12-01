@@ -62,7 +62,9 @@ In both cases, one monkey stepped out of her comfort zone, tried something new, 
 | **Wanderer** (adolescent) | 30 | Longer limbs, on all fours, curious posture |
 | **Trailblazer** (adult) | 66 | Fully grown, with the full snowy-white mane (head feature unlocks) |
 
-Reference art: `product/brand/character/reference/life-stages.png` (the 4 stages are Snowdrop, Scamp, Wanderer and Trailblazer from that sheet; ignore Snowball and Climber, which were cut).
+**Master poses (in-app sprites):** `product/brand/character/poses/` (transparent PNG at 1024 and 512px, SVG, originals). In the app, scale them to about 44%, 59%, 82% and 100% of Trailblazer's height.
+
+Earlier reference art: `product/brand/character/reference/life-stages.png` (the 4 stages are Snowdrop, Scamp, Wanderer and Trailblazer from that sheet; ignore Snowball and Climber, which were cut).
 
 ### Onboarding moment
 A tiny Snowdrop Jiko is curled up asleep in the snow, breathing gently: "Someone's sleeping here…" When the user names Jiko, Jiko blinks awake, stretches and gives a little wave.
@@ -249,4 +251,4 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 | 2 | **Pass screen visual design** | TFT single-track reference |
 | 3 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
 | 4 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
-| 5 | **Jiko master poses** | One front-facing sprite per life stage on a transparent background, matched to the expressions sheet, then traced to vector |
+| 5 | **Jiko master poses: polish** | v1 done (`product/brand/character/poses/`); optionally regenerate Wanderer so its eyes and face tone match the others |

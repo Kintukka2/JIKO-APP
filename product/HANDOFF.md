@@ -19,7 +19,7 @@
 
 ## Next up
 1. **Jiko character sheet**, starting from the logo master (`product/brand/logo/source/icon-a-original.png`, `lockup-peek-original.png`). Deliver:
-   - the 4 life stages (Snowdrop, Scamp, Wanderer, Trailblazer) as master poses on transparent backgrounds
+   - ~~the 4 life stages as master poses~~ done: `product/brand/character/poses/`
    - the 7 appearance parts (body colour, eyes, cheeks, markings, mouth, belly, head feature)
    - Item-slot fit tests (outfit, hat, back, held item)
 2. Still open in the brand: Spark Gem final illustration, pass screen design, motion, sound and haptics, Season 1 name.
