@@ -195,12 +195,10 @@ Jiko grows from **Brave Days**, not calendar days. A Brave Day is any day the us
 
 | Stage | Brave Days | Unlocks |
 |---|---|---|
-| **Snowball** | 0 | Onboarding: a baby snow monkey asleep inside a snowball. Naming it melts the snow. |
-| **Snowdrop** | 1 | Newborn, oversized eyes. All Item slots (§6.6). Appearance: **Body colour** |
-| **Scamp** | 7 | Playful baby, first wobbly steps. Appearance: **Eyes, Cheeks**. New animations |
-| **Wanderer** | 21 | Fluffy youngster who starts exploring. Appearance: **Markings, Mouth**. Wanderings (§6.4), new emotes |
-| **Climber** | 42 | Confident young monkey, sturdier build. Appearance: **Belly**. More expressive personality |
-| **Trailblazer** | 66 | Fully grown, full snowy mane: the one who goes first. Appearance: **Head feature**. "Trailblazer" celebration and title |
+| **Snowdrop** (baby) | 0 | Newborn, mostly head and eyes. Met at onboarding. All Item slots (§6.6). Appearance: **Body colour** |
+| **Scamp** (child) | 7 | Playful little one, first wobbly steps. Appearance: **Eyes, Cheeks**. New animations |
+| **Wanderer** (adolescent) | 30 | Longer limbs, curious, starts exploring. Appearance: **Markings, Mouth, Belly**. Wanderings (§6.4), new emotes |
+| **Trailblazer** (adult) | 66 | Fully grown, full snowy mane: the one who goes first. Appearance: **Head feature**. "Trailblazer" celebration and title |
 
 Locked Appearance parts show as greyed silhouettes with a message from Jiko: "I need to grow a little bigger first! Let's go on more adventures." (Finch pattern.)
 
@@ -254,7 +252,7 @@ Every slot has a **None** option. The editor shows a live preview ("Trying on �
 | Cheeks | Scamp | The red face: blush intensity and colour |
 | Markings | Wanderer | Fur patterns on head and back |
 | Mouth | Wanderer | Smile, tiny teeth, little open "o" |
-| Belly | Climber | Lighter belly fur: shape and colour |
+| Belly | Wanderer | Lighter belly fur: shape and colour |
 | Head feature | Trailblazer | Snow mane or crown tuft (thick winter fur) |
 
 Once unlocked, changing an Appearance part is free. More options per part come from the shop, the pass and premium alternate looks.
@@ -462,12 +460,12 @@ Free users get the full Wrapped. Premium adds animated themes and extra cards (d
 
 ## 13. Onboarding (about 90 seconds to the first Spark)
 
-1. A snowball sits in the snow, gently breathing. "Something's sleeping in here…"
+1. A tiny Jiko (Snowdrop) is curled up asleep in the snow, breathing gently. "Someone's sleeping here…"
 2. Three quick questions:
    - "What would you love more of?" (pick up to 2 stats)
    - Setting (city / town / countryside)
    - Budget
-3. **Name your Jiko.** The snow melts away, and a baby snow monkey blinks awake.
+3. **Name your Jiko.** Jiko blinks awake, stretches and gives a little wave.
 4. **First Daily Spark** right away, at bravery 1, plus an introduction to the Fear Forecast.
 5. Check-in explained: "Open the app each day and you'll climb the season track."
 6. A soft mention of Premium, skippable. No hard paywall.
@@ -540,13 +538,13 @@ WrappedSnapshot user_id, season_id, payload(json)
 ## 17. v1 scope
 
 **In:**
-- Onboarding and the snowball awakening
+- Onboarding and Jiko waking up
 - Daily check-in and the season pass (single track, free and premium tiers, retroactive upgrade, level packs, bonus check-ins)
 - Daily Spark, weekly 3-card draw, Monthly Trial
 - Fear Forecast and basic Insights
 - AI quest pipeline with seed pool, validator and pool cache
 - 5 stats with Edge Levels
-- Jiko with 6 life stages, reactions and Wanderings
+- Jiko with 4 life stages, reactions and Wanderings
 - Jiko editor: 12 Item slots, 7 Appearance parts gated by life stage
 - Pals: equip one, collection book, Trial and Wandering sources
 - Home with fixed slots, Shop, Inventory, and stat-unlocked Trophy Cabinet and Window view
@@ -584,7 +582,7 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 14 | No comeback tokens |
 | 15 | Single currency: **Spark Gems** |
 | 16 | Growth never fully paywalled; premium adds optional extras |
-| 17 | Jiko never resets; 6 life stages over 66 Brave Days; seasonal **Signature Set**, not seasonal forms |
+| 17 | Jiko never resets; life stages over 66 Brave Days (4 stages, see #34); seasonal **Signature Set**, not seasonal forms |
 | 18 | Real-world group events dropped |
 | 19 | Season Wrapped (Spotify-Wrapped style) |
 | 20 | No user-testing plan in scope; build first |
@@ -601,3 +599,7 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 31 | Colour palette: **Onsen Dawn v2**, locked with tokens, stat, status, fear-scale and Spark Gem colours |
 | 32 | Typography: **Mallow** (display) + **Beacon** (body); 自己 dropped as a type requirement |
 | 33 | Logo: **Beanie Jiko** (flat concept A, GPT Image) plus the **peeking-over-the-wordmark** lockup, auto-traced to vector; the hand-coded redraw was rejected. The beanie is Jiko's signature item |
+| 34 | Life stages cut from 6 to **4**: Snowdrop (baby) → Scamp (child) → Wanderer (adolescent) → Trailblazer (adult) at 0 / 7 / 30 / 66 Brave Days. Snowball and Climber removed; supersedes #27 |
+| 35 | Onboarding: a sleeping Snowdrop wakes up when named (the snowball is removed); supersedes #28 |
+| 36 | Jiko's core look: the **expressions sheet** (`product/brand/character/reference/`); curved smile everywhere |
+| 37 | Fur colours: **Classic** default; **Snow, Honey, Frost** at launch; **Charcoal, Cocoa** as later unlocks |

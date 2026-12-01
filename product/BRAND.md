@@ -29,6 +29,21 @@ In both cases, one monkey stepped out of her comfort zone, tried something new, 
 
 **Personality:** warm, curious and a little nervous. Jiko is brave because it's scared, not because it isn't. It celebrates small wins, notices little things and never judges. (Voice rules: spec §5.1.)
 
+### Core look ✅
+**The expressions sheet is Jiko's master reference** (`product/brand/character/reference/expressions.png`). Every new piece of Jiko art is checked against it:
+- **Fur:** soft, flat warm grey-brown with a few gentle rounded tufts on the crown and cheeks (not shaggy, not textured).
+- **Face:** heart-shaped rose-pink face, big glossy dark-brown eyes with two white highlights, two tiny nose dots, soft pink blush ovals.
+- **Mouth:** the **curved smile** (never the "ω" cat-mouth); it changes shape only to show emotion.
+- **Ears:** small, round, pink-lined.
+- **Effects:** the expression marks on the sheet (yellow sparkles, blue sweat drop, blue "zzz") are the standard set.
+
+### Fur colours ✅
+| Colour | Availability |
+|---|---|
+| Classic (warm grey-brown) | Default |
+| Snow, Honey, Frost | At launch |
+| Charcoal, Cocoa | Later unlocks |
+
 ### Design principles
 1. **Front-on, always.** Every pose, outfit and part must read from the front.
 2. **Round and soft.** A chubby, rounded body, oversized head and stubby limbs. Cute first, realistic second.
@@ -42,15 +57,21 @@ In both cases, one monkey stepped out of her comfort zone, tried something new, 
 
 | Stage | Brave Days | Look |
 |---|---|---|
-| **Snowball** | 0 | A snowball with a tiny sleeping face peeking out. It breathes gently. |
-| **Snowdrop** | 1 | Newborn: tiny, mostly head and eyes, wispy fur |
-| **Scamp** | 7 | Wobbly baby with fluffier fur. Playful and bouncy. |
-| **Wanderer** | 21 | Youngster with longer limbs and a curious posture |
-| **Climber** | 42 | Sturdier and confident, with a thick coat |
-| **Trailblazer** | 66 | Fully grown, with the full snowy mane (head feature unlocks) |
+| **Snowdrop** (baby) | 0 | Newborn: tiny, mostly head and eyes, sitting low |
+| **Scamp** (child) | 7 | Chubby and playful, fluffier fur, waving |
+| **Wanderer** (adolescent) | 30 | Longer limbs, on all fours, curious posture |
+| **Trailblazer** (adult) | 66 | Fully grown, with the full snowy-white mane (head feature unlocks) |
+
+**Master poses (in-app sprites):** `product/brand/character/poses/`. These are the four characters cut **directly from the original life-stage sheet** (the poses and style the owner chose), on transparent backgrounds:
+- `png/jiko-<stage>.png`: full-resolution cutout (upscaled 4x from the sheet)
+- `png/jiko-<stage>-1024.png` / `-512.png`: square canvases, bottom-aligned
+- In the app, scale each to its true height relative to Trailblazer: **Snowdrop 38%, Scamp 55%, Wanderer 70%, Trailblazer 100%**.
+- They are raster, not vector: auto-tracing lost the soft fur texture. For crisp high-resolution versions later, an illustrator redraws them (or they're upscaled) using these as the exact reference.
+
+Earlier reference art: `product/brand/character/reference/life-stages.png` (the 4 stages are Snowdrop, Scamp, Wanderer and Trailblazer from that sheet; ignore Snowball and Climber, which were cut).
 
 ### Onboarding moment
-A snowball sits in the snow, gently breathing: "Something's sleeping in here…" When the user names Jiko, the snow melts away and a baby snow monkey blinks awake.
+A tiny Snowdrop Jiko is curled up asleep in the snow, breathing gently: "Someone's sleeping here…" When the user names Jiko, Jiko blinks awake, stretches and gives a little wave.
 
 ---
 
@@ -234,4 +255,4 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 | 2 | **Pass screen visual design** | TFT single-track reference |
 | 3 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
 | 4 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
-| 5 | **Jiko character sheet** | 6 life stages and 7 appearance parts, built from the logo master (`product/brand/logo/source/icon-a-original.png`) |
+| 5 | **Jiko sprites: high-res pass** | Poses locked (cut from the original sheet); a later illustrator or upscale pass for crisp large sizes |
