@@ -1,6 +1,6 @@
 # JIKO: Product Spec v1
 
-*Status: v1 decisions are locked. Brand is in progress: Jiko, art style, tagline, colour and type are locked; logo and motion are open (see §15 and `product/BRAND.md`).*
+*Status: v1 decisions are locked. Brand is in progress: Jiko, art style, tagline, colour, type and logo are locked; motion is open (see §15 and `product/BRAND.md`).*
 *Market evidence behind these decisions: `research/00_EXECUTIVE_SUMMARY.md`.*
 
 ---
@@ -493,9 +493,9 @@ Full brand working document: `product/BRAND.md`.
 - **World:** a cosy mountain hut with an Onsen Garden.
 - **Colour:** Onsen Dawn v2 (snow, persimmon, onsen teal; onsen-night dark mode). Tokens in `product/tokens/`.
 - **Type:** Mallow (display) + Beacon (body), from fontzz, SIL OFL 1.1.
+- **Logo:** Beanie Jiko (flat concept A) plus the "peeking over the wordmark" lockup, traced to vector. Files in `product/brand/logo/`.
 
 **Open:**
-- Logo
 - Visual design of the pass screen (reference: TFT single track with locked and open tiles)
 - Motion, sound, haptics
 - Season 1 final naming
@@ -600,3 +600,4 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 30 | Tagline: "Every brave tradition started with one monkey who went first." |
 | 31 | Colour palette: **Onsen Dawn v2**, locked with tokens, stat, status, fear-scale and Spark Gem colours |
 | 32 | Typography: **Mallow** (display) + **Beacon** (body); 自己 dropped as a type requirement |
+| 33 | Logo: **Beanie Jiko** (flat concept A, GPT Image) plus the **peeking-over-the-wordmark** lockup, auto-traced to vector; the hand-coded redraw was rejected. The beanie is Jiko's signature item |

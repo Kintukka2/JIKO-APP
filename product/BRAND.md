@@ -190,12 +190,48 @@ Both: variable font, weights 100–900, from fontzz (fontzz.vercel.app), SIL Ope
 
 ---
 
-## 7. Open decisions 🔲
+## 7. Logo: Beanie Jiko ✅
+
+Review board: `product/brand/logo-system.html`. Files: `product/brand/logo/`.
+
+### 7.1 The mark
+Concept **A, the flat beanie face**: a baby snow monkey with a heart-shaped rose face, big glossy eyes, blush and a small smile, fluffy grey-brown fur, wearing a knitted **teal beanie** with a **persimmon pom-pom**.
+- **Process:** generated with GPT Image (via Figma), chosen from about 10 concepts, then converted to vector by **auto-tracing the artwork itself** (VTracer). Nothing was redrawn by hand, so the vector matches the art.
+- **Why the beanie:** a teal-and-orange silhouette that stays recognisable at 20px, a hint of snow and cosiness, brand colours, and Jiko's signature item for the Hat slot.
+- **Character reference:** this face is the master reference for Jiko's character sheet.
+
+### 7.2 Lockup
+The flat **"peeking over the wordmark"** lockup: the same Jiko resting its paws on the lowercase "jiko", which tells "the one who goes first" in one look. The lettering is part of the illustration (chunky and rounded, close to Mallow). App UI type stays Mallow and Beacon.
+
+### 7.3 Files
+| File | Use |
+|---|---|
+| `jiko-icon-light.svg` | App icon (iOS and Android), store listing |
+| `jiko-icon-dark.svg` | iOS dark-appearance icon (onsen night background) |
+| `jiko-icon-tinted.svg` | iOS tinted-appearance icon (grayscale art on black; the system tints it) |
+| `jiko-mark.svg` | The mark with a transparent background: stickers, avatars, notifications, splash |
+| `jiko-lockup-on-white.svg` / `-on-cream.svg` / `-on-night.svg` | Logo lockup on solid backgrounds |
+| `png/` | 1024 icons (light, dark, tinted) plus 180, 120 and 32px; 512 mark; 1200 lockups |
+| `source/` | The original GPT Image artwork and the cleaned masters used for tracing |
+
+### 7.4 Rules
+1. Use the files; never redraw, stretch or recolour the art.
+2. Clear space: at least the pom-pom's width on every side.
+3. Minimum sizes: icon 20px; lockup 120px wide.
+4. On photos or busy backgrounds, use the icon tile or the lockup on a solid background.
+5. **Before filing a trademark:** have an illustrator do a light hand-finish pass on the master (strengthens ownership of AI-originated art), and get an attorney's clearance (Disney holds JIKO for coffee in Class 30).
+
+### 7.5 History
+A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected-redraw/`). Earlier Gemini explorations are in `product/brand/archive/gemini-references/`.
+
+---
+
+## 8. Open decisions 🔲
 
 | # | Decision | Notes / seeds |
 |---|---|---|
-| 1 | **Logo** | Wordmark "jiko". Built from Mallow 800. Possibly use Jiko's rose heart-face as the mark or app icon. Keep clear of Disney's JIKO coffee mark (see research). |
-| 2 | **Spark Gem final illustration** | Colours locked (§5.6); final drawing to follow |
-| 3 | **Pass screen visual design** | TFT single-track reference |
-| 4 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
-| 5 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
+| 1 | **Spark Gem final illustration** | Colours locked (§5.6); final drawing to follow |
+| 2 | **Pass screen visual design** | TFT single-track reference |
+| 3 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
+| 4 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
+| 5 | **Jiko character sheet** | 6 life stages and 7 appearance parts, built from the logo master (`product/brand/logo/source/icon-a-original.png`) |
