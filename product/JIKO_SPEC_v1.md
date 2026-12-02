@@ -329,6 +329,8 @@ Once tier 60 is reached, every extra check-in until the season ends pays escalat
 
 Bonus check-ins are open to **all users, free and premium**. They keep the daily habit going into the next season.
 
+On screen they are **tiers 61–66, the "Afterglow"**, on the same track after tier 60, styled as a dusk sky (BRAND §8). There is no separate bonus row.
+
 ### 8.3 Reward types
 - **Jiko items:** any of the 12 Item slots (§6.6), including full Outfits and Pals
 - **Appearance options:** extra colours and styles for unlocked parts
@@ -606,3 +608,4 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 38 | Spark Gem illustration: **Spark** (flame-shaped, gold core, teal glow) |
 | 39 | Season 1 name: **First Light** |
 | 40 | Season pass: behaviour, states, motion and sound locked via prototype; high-fidelity visual design still to come |
+| 41 | Bonus check-ins shown as **Afterglow tiers 61–66** on the main track (no separate row); pass v2 design proposed (BRAND §8) |

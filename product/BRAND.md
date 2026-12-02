@@ -253,26 +253,41 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 
 ## 8. Season pass screen 🟡
 
-**Status:** behaviour, states, motion and sound are agreed in this proof of concept; the visual design is a first draft. The production screen gets a high-fidelity design pass (real reward art, native components, final spacing) before it is built.
+**Status:** v2 high-fidelity design, proposed and waiting for sign-off. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded).
 
-Working prototype: `product/brand/prototypes/season-pass-motion-sound.html` (uses the real fonts, colours, Jiko sprite and gems).
+Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `prototypes/src/build_season_pass_v2.py` from the template next to it). Reward art: `product/brand/rewards/` (24 illustrated items, GPT Image via Figma, cut out with rembg).
 
-- **Layout, top to bottom:** season name and days left, gem balance pill, Jiko with a speech bubble, big tier number plus progress bar, the **single horizontal track** of 60 tiles, a detail card for the selected tile, the six bonus check-in slots, then the Plus and Claim-all buttons.
-- **Tile states:**
+**Concept: the season is a sunrise.** The sky behind Jiko goes from onsen night at tier 0, through dawn rose around tier 30, to full morning at tier 60. Tiers 61–66 are the **Afterglow**: a pink-gold dusk sky.
+
+**Layout, top to bottom:**
+- **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
+- **Showcase** (TFT, Fortnite): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
+- **Info sheet:** rarity, type and Free/Plus chips; reward name; one contextual button (Claim, Unlock, Wear it / Place it / Use title, or "N days").
+- **Progress row:** tier badge, "N tiers to go", a live countdown to the next tier (04:00 rollover) and a **+5 tiers** level-pack shortcut.
+- **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier. Milestones (15, 30, 45, 60) get wider gold tiles. A "Next big" pill jumps ahead; a "Today" pill appears when the current tier scrolls off screen. "Claim all" appears when 2+ rewards are waiting.
+- **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with a "Bonus" flag, gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
+- **Dock** (Clash Royale): a dark Plus card counting the Plus rewards you've *already earned*. It opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr); after purchase the bar becomes "Plus active".
+
+**Tile states:**
 
 | State | Look |
 |---|---|
-| Free tier | Persimmon ring plus a "Free" tag (every 4th tier) |
-| Reached, claimable | Gold border with a slow breathing glow; label "Claim" |
-| Claimed | Teal label, icon dimmed |
-| Locked (Plus) | 45% opacity, greyscale icon, label "Plus" |
-| Not reached yet | Muted label "Tier N" |
+| Free tier | "Free" flag, peach border |
+| Afterglow | Dusk gradient with stars, "Bonus" flag, gold amount |
+| Claimable | Gold border, breathing glow, red "!" dot, icon wiggles |
+| Claimed | Pale teal tile, teal check badge |
+| Plus, locked | Full art (slightly muted) plus a gold lock badge |
+| Not reached | Art at 50% opacity; a lock badge if it's a Plus tier |
+| Selected | Ink double ring |
 
-- **Behaviour:**
-  - Tapping a claimable tile claims it.
-  - Plus upgrades unlock every tier already reached at once, as a cascade.
-  - Claim-all collects everything in one go.
-  - The track opens centred on the current tier.
+**Rarity colours:** Common `#8fa9a6`, Rare onsen teal, Epic Jiko rose, Legendary lantern gold.
+
+**Feedback moments:**
+- **Claim item:** the tile pops, a sparkle burst plays, then a full-screen reveal (spinning rays, item springs in, rarity, name, "Lovely!").
+- **Claim gems:** gems arc to the balance pill, "+N" floats up, the pill bumps and counts up.
+- **Claim all:** a reveal grid of everything claimed.
+- **Plus purchase:** reached Plus tiles lift and unlock left to right, with gold sparkles.
+- **Check in:** the rail fills, Jiko's marker springs to the next tier, the sky brightens and the sun rises.
 
 ## 9. Motion ✅
 
@@ -325,6 +340,6 @@ The prototype synthesises these in the browser as placeholders. Final sounds sho
 
 | # | Decision | Notes / seeds |
 |---|---|---|
-| 2 | **Pass screen: high-fidelity design** | Behaviour locked in the prototype (§8); final visual design and reward art to follow |
+| 2 | **Pass screen: sign off v2** | v2 design in §8 and `prototypes/season-pass-v2.html`; real per-item art replaces the shared reward icons in production |
 | 3 | **Final sound files** | Record or license kalimba, bell and chime sounds to match §10 |
 | 5 | **Jiko sprites: high-res pass** | Poses locked (cut from the original sheet); a later illustrator or upscale pass for crisp large sizes |
