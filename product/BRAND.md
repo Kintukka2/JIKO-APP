@@ -145,7 +145,12 @@ Reviewed board: `product/brand/palette-board-v2.html`. Tokens: `product/tokens/c
 1–3 `#2ba8a0` teal (calm) → 4–6 `#f2b33d` gold → 7–10 `#f2803c` persimmon (spicy). **Never red**: fear is not an error.
 
 ### 5.6 Spark Gem
-Lantern gold `#ffd36b` → onsen teal `#2fb5a8`, a hexagonal gem with a white four-point spark. It must stay visually distinct from the persimmon buttons, so gems never look tappable.
+Lantern gold `#ffd36b` → onsen teal `#2fb5a8`, with a white four-point glint. It must stay visually distinct from the persimmon buttons, so gems never look tappable.
+
+**Illustration (`product/brand/gem/`):** two finalists, generated with GPT Image and cut out to transparent 512px PNGs. Both stay readable at 20px.
+- **Spark** (`gem-spark-512.png`, recommended): a plump flame-shaped gem, gold core with a teal glow. A little flame of courage, tied to the Daily Spark.
+- **Hex** (`gem-hex-512.png`): rounded hexagon, gold top fading to teal, centred sparkle. Closer to the original description but more generic.
+Concept sheet with all four first ideas: `source/gem-concepts.png`.
 
 ### 5.7 Rules
 1. Persimmon leads: about 60% of colour moments are snow and ink, 30% persimmon, 10% teal, gold and stat colours.
@@ -247,12 +252,80 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 
 ---
 
-## 8. Open decisions 🔲
+## 8. Season pass screen 🟡
+
+Working prototype: `product/brand/prototypes/season-pass-motion-sound.html` (uses the real fonts, colours, Jiko sprite and gems).
+
+- **Layout, top to bottom:** season name and days left, gem balance pill, Jiko with a speech bubble, big tier number plus progress bar, the **single horizontal track** of 60 tiles, a detail card for the selected tile, the six bonus check-in slots, then the Plus and Claim-all buttons.
+- **Tile states:**
+
+| State | Look |
+|---|---|
+| Free tier | Persimmon ring plus a "Free" tag (every 4th tier) |
+| Reached, claimable | Gold border with a slow breathing glow; label "Claim" |
+| Claimed | Teal label, icon dimmed |
+| Locked (Plus) | 45% opacity, greyscale icon, label "Plus" |
+| Not reached yet | Muted label "Tier N" |
+
+- **Behaviour:**
+  - Tapping a claimable tile claims it.
+  - Plus upgrades unlock every tier already reached at once, as a cascade.
+  - Claim-all collects everything in one go.
+  - The track opens centred on the current tier.
+
+## 9. Motion ✅
+
+**Soft, springy, never punishing.** Nothing shakes, flashes red or snaps back for a missed day or a skip.
+
+| Token | Duration | Easing | Use |
+|---|---|---|---|
+| `tap` | 120 ms | ease-out | Press feedback (scale 0.96) |
+| `standard` | 220 ms | cubic-bezier(.2,.8,.2,1) | Cards, sheets, tile states |
+| `exit` | 160 ms | ease-in | Anything leaving; always faster than its entrance |
+| `bounce` | 450–500 ms | cubic-bezier(.34,1.56,.64,1) | Claim pop, tier-up, Jiko reactions |
+| `celebrate` | 700–900 ms | staggered springs, 40 ms apart | Plus cascade, season finale, life-stage up |
+
+**Key moments and haptics**
+
+| Moment | Motion | Haptic |
+|---|---|---|
+| Check in | Bar fills, tier counts up, reached tile breathes gold | Light |
+| Claim | Tile pops, gems arc to the balance, balance counts up | Success |
+| Plus upgrade | Locked tiles lift and un-grey left to right | Medium, then light per tile (capped) |
+| Quest complete | Jiko cheers and hops, sparkle confetti | Success |
+| Fear Forecast reveal | Forecast and actual bars slide in, gap glows teal | Light |
+| Life-stage up | White bloom, squash-and-stretch sprite swap, title card | Heavy, once |
+| Missed day or skip | None: Jiko just greets you | None |
+
+**Reduced motion:** when the system setting is on, pops, cascades and flying gems become cross-fades, and looping glows stop.
+
+## 10. Sound ✅
+
+**Palette: "onsen bells".**
+- **Instruments and tuning:** soft kalimba, small bells and wind chimes, all in a major pentatonic scale, so any two sounds harmonise.
+- **Volume:** quiet by default.
+- **Controls:** the app honours the phone's silent switch, and one toggle in Settings turns sound off.
+- **Never** plays a sound for failure, skips or missed days.
+
+| Sound | Character | Length |
+|---|---|---|
+| Tap | Tiny wooden tick | 40 ms |
+| Check in | Single soft bell | 250 ms |
+| Claim | Three-note rising kalimba | 450 ms |
+| Gems land | Light sparkle ticks | 300 ms |
+| Plus unlock | Rising wind-chime run | 900 ms |
+| Quest complete / tier 60 | Warm chord with a shimmer tail | 1.2 s |
+
+The prototype synthesises these in the browser as placeholders. Final sounds should be recorded or licensed in the same palette and mastered quiet.
+
+---
+
+## 11. Open decisions 🔲
 
 | # | Decision | Notes / seeds |
 |---|---|---|
-| 1 | **Spark Gem final illustration** | Colours locked (§5.6); final drawing to follow |
-| 2 | **Pass screen visual design** | TFT single-track reference |
-| 3 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
+| 1 | **Spark Gem: Spark or Hex** | Both finalists in `product/brand/gem/`; Spark recommended |
+| 2 | **Pass screen sign-off** | Prototype in `product/brand/prototypes/` (§8) |
+| 3 | **Final sound files** | Record or license kalimba, bell and chime sounds to match §10 |
 | 4 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
 | 5 | **Jiko sprites: high-res pass** | Poses locked (cut from the original sheet); a later illustrator or upscale pass for crisp large sizes |
