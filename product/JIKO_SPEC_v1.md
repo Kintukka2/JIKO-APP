@@ -341,7 +341,7 @@ Bonus check-ins are open to **all users, free and premium**. They keep the daily
 - **Signature Set** (tier 60 finale): outfit, home set and season badge
 
 ### 8.4 Season 1: "First Light" reward table
-Rows in **bold** are free tiers. Every tier is premium. Item names are placeholders until brand work.
+Season 1 is named **First Light** (locked). Rows in **bold** are free tiers. Every tier is premium. Item names are working titles.
 
 | Tier | Reward | | Tier | Reward |
 |---|---|---|---|---|
@@ -603,3 +603,6 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 35 | Onboarding: a sleeping Snowdrop wakes up when named (the snowball is removed); supersedes #28 |
 | 36 | Jiko's core look: the **expressions sheet** (`product/brand/character/reference/`); curved smile everywhere |
 | 37 | Fur colours: **Classic** default; **Snow, Honey, Frost** at launch; **Charcoal, Cocoa** as later unlocks |
+| 38 | Spark Gem illustration: **Spark** (flame-shaped, gold core, teal glow) |
+| 39 | Season 1 name: **First Light** |
+| 40 | Season pass: behaviour, states, motion and sound locked via prototype; high-fidelity visual design still to come |

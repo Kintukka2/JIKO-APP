@@ -147,9 +147,8 @@ Reviewed board: `product/brand/palette-board-v2.html`. Tokens: `product/tokens/c
 ### 5.6 Spark Gem
 Lantern gold `#ffd36b` → onsen teal `#2fb5a8`, with a white four-point glint. It must stay visually distinct from the persimmon buttons, so gems never look tappable.
 
-**Illustration (`product/brand/gem/`):** two finalists, generated with GPT Image and cut out to transparent 512px PNGs. Both stay readable at 20px.
-- **Spark** (`gem-spark-512.png`, recommended): a plump flame-shaped gem, gold core with a teal glow. A little flame of courage, tied to the Daily Spark.
-- **Hex** (`gem-hex-512.png`): rounded hexagon, gold top fading to teal, centred sparkle. Closer to the original description but more generic.
+**Illustration ✅ Spark** (`product/brand/gem/gem-spark-512.png`): a plump flame-shaped gem with a gold core, teal glow and a white glint. A little flame of courage, tied to the Daily Spark. Transparent 512px PNG, readable down to 20px.
+The runner-up **Hex** (`gem-hex-512.png`) is kept for reference only.
 Concept sheet with all four first ideas: `source/gem-concepts.png`.
 
 ### 5.7 Rules
@@ -254,6 +253,8 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 
 ## 8. Season pass screen 🟡
 
+**Status:** behaviour, states, motion and sound are agreed in this proof of concept; the visual design is a first draft. The production screen gets a high-fidelity design pass (real reward art, native components, final spacing) before it is built.
+
 Working prototype: `product/brand/prototypes/season-pass-motion-sound.html` (uses the real fonts, colours, Jiko sprite and gems).
 
 - **Layout, top to bottom:** season name and days left, gem balance pill, Jiko with a speech bubble, big tier number plus progress bar, the **single horizontal track** of 60 tiles, a detail card for the selected tile, the six bonus check-in slots, then the Plus and Claim-all buttons.
@@ -324,8 +325,6 @@ The prototype synthesises these in the browser as placeholders. Final sounds sho
 
 | # | Decision | Notes / seeds |
 |---|---|---|
-| 1 | **Spark Gem: Spark or Hex** | Both finalists in `product/brand/gem/`; Spark recommended |
-| 2 | **Pass screen sign-off** | Prototype in `product/brand/prototypes/` (§8) |
+| 2 | **Pass screen: high-fidelity design** | Behaviour locked in the prototype (§8); final visual design and reward art to follow |
 | 3 | **Final sound files** | Record or license kalimba, bell and chime sounds to match §10 |
-| 4 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
 | 5 | **Jiko sprites: high-res pass** | Poses locked (cut from the original sheet); a later illustrator or upscale pass for crisp large sizes |
