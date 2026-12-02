@@ -123,7 +123,8 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .pbar i{position:absolute;inset:0 auto 0 0;border-radius:10px;background:linear-gradient(90deg,#f2b33d,#ffd877);transition:width .7s var(--ease);box-shadow:inset 0 -3px 0 #0000001a}
 .adv.ag .pbar i{background:linear-gradient(90deg,#ee7c8e,#ffd877)}
 .pbar span{position:absolute;inset:0;display:grid;place-items:center;font:800 12px Mallow;color:#2a1e1a;font-variant-numeric:tabular-nums;mix-blend-mode:normal}
-.pbar span.lt{color:#fff}
+.pbar span,.pbar span.lt{color:#fff;-webkit-text-stroke:3.5px #1d3a40;paint-order:stroke}
+.adv.ag .pbar span{-webkit-text-stroke-color:#3b2a55}
 .boost{flex:none;width:46px;height:46px;border-radius:15px;border:0;background:linear-gradient(180deg,#ffd877,#f2b33d);box-shadow:0 4px 0 #c48a17;cursor:pointer;display:grid;place-items:center;align-content:center;gap:0;color:#3b2600!important;font:800 11px/1 Mallow!important}
 .boost svg{width:18px;height:18px}
 .boost:active{transform:translateY(3px);box-shadow:0 1px 0 #c48a17}
@@ -237,10 +238,12 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 .rvbtn{min-width:200px;height:54px;border:0;border-radius:18px;background:var(--per);color:var(--ink);font:800 17px Mallow!important;cursor:pointer;box-shadow:0 6px 0 #c9621f}
 .rvbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #c9621f}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 auto 18px;max-width:320px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 auto 18px;max-width:320px;max-height:340px;overflow-y:auto;padding:4px;scrollbar-width:none}
+.grid::-webkit-scrollbar{display:none}
+.grid div.more{font:800 18px Mallow;color:#ffd877}
 .grid div{aspect-ratio:1;border-radius:16px;background:#ffffff14;display:grid;place-items:center;position:relative;animation:reveal .6s var(--spring) both}
 .grid img{width:78%;height:78%;object-fit:contain}
-.grid span{position:absolute;bottom:3px;font:800 11px Mallow;color:#ffd877}
+.grid span{position:absolute;bottom:2px;font:800 13px Mallow;color:#fff;-webkit-text-stroke:4px #2a1e1a;paint-order:stroke}
 
 .sheetov{position:absolute;inset:0;z-index:15;background:rgba(19,36,42,.5);opacity:0;pointer-events:none;transition:opacity .22s}
 .sheetov.on{opacity:1;pointer-events:auto}
@@ -472,7 +475,7 @@ const renderInfo=()=>{const d=D[st.sel-1],s=status(d),[rn,rc]=RAR[d.rar];
  $("iname").textContent=d.name;
  const left=d.t-st.tier;
  const sub=$("isub");sub.style.setProperty("--rcol",d.bonus?"#ee7c8e":rc);sub.style.setProperty("--rtxt",d.bonus?"#c4466a":RTXT[d.rar]);
- sub.innerHTML=d.gems?`<span class="gem"></span><b>${d.bonus?"Afterglow":"Spark Gems"}</b> for the shop`:`<span class="gem"></span><b>${rn}</b> ${kindWord(d)}`;
+ sub.innerHTML=`<span class="gem"></span><b>${d.bonus?"Afterglow":rn}</b>`;
  const cta=$("cta");cta.className="cta";cta.disabled=false;
  const W={Outfit:"Wear it","Held item":"Hold it",Pal:"Say hi",Title:"Use it","Profile frame":"Use it","Quest card back":"Use it",Emote:"Try it","Animated pose":"Try it","Wrapped theme":"Preview","Signature set":"Wear it"};
  if(s==="claimable"){cta.classList.add("claim");cta.textContent="Claim"}
@@ -572,7 +575,7 @@ $("claimall").onclick=()=>{const ts=D.filter(d=>status(d)==="claimable");let g=0
  if(!RM)ts.forEach((d,i)=>setTimeout(()=>{const r=rel(tileOf(d.t));burst(r.x,r.y,10,3)},i*60));
  const items=ts.filter(d=>!d.gems);
  if(g)flyGems($("claimall"),g);
- setTimeout(()=>showReveal(`<div class="grid">${ts.map((d,i)=>`<div style="animation-delay:${i*70}ms"><img src="${art(d)}" alt="">${d.gems?`<span>+${d.gems}</span>`:""}</div>`).join("")}</div><h3 id="rvh">${ts.length} rewards claimed</h3><p>${items.length} item${items.length!==1?"s":""}${g?` and ${g} Spark Gems`:""} added</p><button class="rvbtn" id="rvok">Lovely!</button>`,"#f2b33d"),RM?0:300);say("A whole pile of treasure!")};
+ setTimeout(()=>showReveal(`<div class="grid">${(()=>{const cells=(g?[`<div><img src="${I.gem}" alt=""><span>+${g}</span></div>`]:[]).concat(items.map(d=>`<div><img src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}"></div>`));const max=12,shown=cells.length>max?cells.slice(0,max-1).concat(`<div class="more">+${cells.length-max+1}</div>`):cells;return shown.map((c,i)=>c.replace("<div",`<div style="animation-delay:${i*60}ms"`)).join("")})()}</div><h3 id="rvh">${ts.length} rewards claimed</h3><p>${items.length} item${items.length!==1?"s":""}${g?` and ${g} Spark Gems`:""} added</p><button class="rvbtn" id="rvok">Lovely!</button>`,"#f2b33d"),RM?0:300);say("A whole pile of treasure!")};
 
 /* ---------- plus ---------- */
 const bs=$("bs"),bso=$("sheetov");

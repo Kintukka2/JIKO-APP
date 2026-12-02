@@ -262,7 +262,7 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 **Layout, top to bottom:**
 - **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
 - **Showcase** (TFT): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
-- **Reward line:** the item name (Mallow 24) over one line of text: a small rarity diamond, the rarity word in its colour, then the type ("Legendary outfit"). One action button sits on the same line: Claim, Unlock, Wear it / Place it, or "In N days". No chips: tier number and Free/Plus are already on the track.
+- **Reward line:** the item name (Mallow 24) over a small rarity diamond and the rarity word in its colour ("Legendary"). No type label: the art has to say what the item is. One action button sits on the same line: Claim, Unlock, Wear it / Place it, or "In N days". No chips: tier number and Free/Plus are already on the track.
 - **Season progress** (Finch's adventure bar): one dark onsen card with a sun icon, "Tier 36", the countdown to the next tier, a gold bar labelled "36 / 60", and a square gold **+5** level-pack button. In the Afterglow it turns dusk purple and counts "2 / 6".
 - **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
 - **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
@@ -292,7 +292,7 @@ Gem amounts are stroked game numerals (white with an ink outline), on the tile a
 **Feedback moments:**
 - **Claim item:** the tile pops, a sparkle burst plays, then a full-screen reveal (spinning rays, item springs in, rarity, name, "Lovely!").
 - **Claim gems:** gems arc to the balance pill, "+N" floats up, the pill bumps and counts up.
-- **Claim all:** a reveal grid of everything claimed.
+- **Claim all:** a reveal grid of what was claimed. All gems merge into one tile with the total; the grid shows at most 12 tiles (the last becomes "+N"), so the button always stays on screen.
 - **Plus purchase:** reached Plus tiles lift and unlock left to right, with gold sparkles.
 - **Check in:** the rail fills, Jiko's marker springs to the next tier, the sky brightens and the sun rises.
 
