@@ -261,26 +261,33 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 
 **Layout, top to bottom:**
 - **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
-- **Showcase** (TFT, Fortnite): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
-- **Info sheet:** rarity, type and Free/Plus chips; reward name; one contextual button (Claim, Unlock, Wear it / Place it / Use title, or "N days").
-- **Progress row:** tier badge, "N tiers to go", a live countdown to the next tier (04:00 rollover) and a **+5 tiers** level-pack shortcut.
-- **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier. Milestones (15, 30, 45, 60) get wider gold tiles. A "Next big" pill jumps ahead; a "Today" pill appears when the current tier scrolls off screen. "Claim all" appears when 2+ rewards are waiting.
-- **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with a "Bonus" flag, gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
-- **Dock** (Clash Royale): a dark Plus card counting the Plus rewards you've *already earned*. It opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr); after purchase the bar becomes "Plus active".
+- **Showcase** (TFT): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
+- **Reward line:** the item name (Mallow 24) over one line of text: a small rarity diamond, the rarity word in its colour, then the type ("Legendary outfit"). One action button sits on the same line: Claim, Unlock, Wear it / Place it, or "In N days". No chips: tier number and Free/Plus are already on the track.
+- **Season progress** (Finch's adventure bar): one dark onsen card with a sun icon, "Tier 36", the countdown to the next tier, a gold bar labelled "36 / 60", and a square gold **+5** level-pack button. In the Afterglow it turns dusk purple and counts "2 / 6".
+- **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
+- **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
+- **Dock:** "Claim all N" (with a stack of the waiting rewards) when 2+ are waiting. Otherwise the dark Plus card counting the Plus rewards you've *already earned* (Clash Royale), which opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr).
 
-**Tile states:**
+**Tiles (Finch shop style): rarity is the backdrop, not a label.**
+
+| Rarity | Backdrop |
+|---|---|
+| Common | Warm sand with a fine dot grid |
+| Rare | Onsen teal with light dots |
+| Epic | Jiko rose with small sparkles |
+| Legendary | Gold sunburst |
+| Afterglow bonus | Dusk gradient with stars |
 
 | State | Look |
 |---|---|
-| Free tier | "Free" flag, peach border |
-| Afterglow | Dusk gradient with stars, "Bonus" flag, gold amount |
-| Claimable | Gold border, breathing glow, red "!" dot, icon wiggles |
-| Claimed | Pale teal tile, teal check badge |
-| Plus, locked | Full art (slightly muted) plus a gold lock badge |
-| Not reached | Art at 50% opacity; a lock badge if it's a Plus tier |
-| Selected | Ink double ring |
+| Free / Bonus | A band built into the bottom edge of the tile ("FREE" persimmon, "BONUS" dusk) |
+| Claimable | Gold glow ring, red "!" corner dot, icon wiggles |
+| Claimed | Teal check badge, tile softened |
+| Plus, locked | Full colour plus a small ink lock badge |
+| Not reached | Tile softened with a snow wash; lock badge if Plus |
+| Selected | Lifted, with an ink outline |
 
-**Rarity colours:** Common `#8fa9a6`, Rare onsen teal, Epic Jiko rose, Legendary lantern gold.
+Gem amounts are stroked game numerals (white with an ink outline), on the tile and in the showcase ("×75"), never in a pill.
 
 **Feedback moments:**
 - **Claim item:** the tile pops, a sparkle burst plays, then a full-screen reveal (spinning rays, item springs in, rarity, name, "Lovely!").
