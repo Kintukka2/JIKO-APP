@@ -359,7 +359,6 @@ Season 1 is named **First Light** (locked). Rows in **bold** are free tiers. Eve
 | 10 | Dawn Goggles (outfit) | | **40** | **150 Spark Gems** |
 | 11 | 50 Spark Gems | | 41 | Wall Art: Horizon |
 | **12** | **Title: "First Light"** | | 42 | Emote: Victory Dance |
-| 43 | Season pass screen **v2 signed off** (BRAND §8, `product/brand/prototypes/season-pass-v2.html`); production swaps in real per-item reward art |
 | 13 | Plant: Morning Glory | | 43 | 100 Spark Gems |
 | 14 | Frame: Sunrise | | **44** | **Dawn Dresser (home)** |
 | 15 | Pal: Glowmoth | | 45 | Sunrise Cape (outfit) |
@@ -611,4 +610,5 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 40 | Season pass: behaviour, states, motion and sound locked via prototype; high-fidelity visual design still to come |
 | 41 | Bonus check-ins shown as **Afterglow tiers 61–66** on the main track (no separate row); pass v2 design proposed (BRAND §8) |
 | 42 | Tiers advance only when the user taps **Step forward** after opening the app (one step per day, not banked). Level packs become **Skip ahead**: +5 for $2.99, +10 for $4.99 |
-| 43 | Jiko character v2 locked: four life-stage masters in the expressions-sheet style (BRAND §2). All 24 appearance options ship at launch. Back items always peek out from behind the body |
+| 43 | Season pass screen **v2 signed off** (BRAND §8, `product/brand/prototypes/season-pass-v2.html`); production swaps in real per-item reward art |
+| 44 | Jiko character v2 locked: four life-stage masters in the expressions-sheet style (BRAND §2). All 24 appearance options ship at launch. Back items always peek out from behind the body |

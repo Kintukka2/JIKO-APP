@@ -14,16 +14,14 @@
 | Colour: Onsen Dawn v2 + tokens | BRAND §5, `product/tokens/colors.*` |
 | Type: Mallow (display) + Beacon (body) + tokens + font files | BRAND §6, `product/tokens/typography.*`, `product/brand/fonts/` |
 | Logo: Beanie Jiko icon, mark, Mallow wordmark, lockups, dark and tinted icons | BRAND §7, `product/brand/logo/`, `product/brand/logo-system.html` |
-| Season pass screen v2 (signed off): living sunrise sky, single track with Afterglow tiers 61–66, rarity backdrops and gems, CLAIM/UNLOCK footers on the tiles, border beam on claimable tiles, daily **Step forward** button, **Skip ahead** sheet (+5 $2.99 / +10 $4.99), Plus sheet | BRAND §8, spec §8 and decisions #41–43, `product/brand/prototypes/season-pass-v2.html` (source in `prototypes/src/`), reward icons in `product/brand/rewards/` |
+| Season pass screen v2 (signed off): living sunrise sky, single track with Afterglow tiers 61–66, rarity backdrops and gems, CLAIM/UNLOCK footers on the tiles, border beam on claimable tiles, daily **Step forward** button, **Skip ahead** sheet (+5 $2.99 / +10 $4.99), Plus sheet | BRAND §8, spec §8 and decisions #41–43, `product/brand/prototypes/season-pass-v2.html` (rebuilt with the v2 Wanderer pose and face badges) (source in `prototypes/src/`), reward icons in `product/brand/rewards/` |
 
 ## Image generation
 `GEMINI_API_KEY` is set in the "Mobile" environment and **billing is on**, so API image generation works. Helper: `product/brand/character/src/gem.py OUT PROMPT REF...` (model via `GM`; `gemini-3-pro-image-preview` for new art and faithful edits, `gemini-2.5-flash-image` drifts on small edits). Running more than ~8 jobs at once hits rate limits: rerun failures one at a time. Never print the key. Picked art is converted to vector by auto-tracing (`pip install vtracer`), never by hand-coding SVG. Old vector sketches are archived in `product/brand/archive/`.
 
 ## Next up
-1. **Character sheet follow-ups** (v2 is done; see `character-sheet-v2.html`):
-   - re-cut the season pass prototype with the new poses (`build_season_pass_v2.py` reads `poses/png/`, so a rebuild picks them up).
-2. Still open in the brand: final sound files, Jiko sprite high-res pass (an illustrator redraws the v2 masters), and real per-item reward art for production (the prototype shares 24 icons). Locked: Spark gem, Season 1 "First Light", the pass screen v2 design, pass behaviour, motion and sound specs (BRAND §5.6, §8–10).
-3. Then: tech stack and build.
+1. Still open in the brand: final sound files, Jiko sprite high-res pass (an illustrator redraws the v2 masters), and real per-item reward art for production (the prototype shares 24 icons). Locked: Spark gem, Season 1 "First Light", the pass screen v2 design, pass behaviour, motion and sound specs (BRAND §5.6, §8–10).
+2. Then: tech stack and build.
 
 ## Working preferences
 - The owner decides through visual boards published as artifacts, with a clear recommendation and measured checks.

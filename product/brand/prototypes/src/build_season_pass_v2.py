@@ -58,7 +58,10 @@ icons["gem"]=uri(R+"/product/brand/gem/gem-spark-512.png",256)
 b64=lambda p:base64.b64encode(open(p,"rb").read()).decode()
 fonts=f"@font-face{{font-family:Mallow;src:url(data:font/woff2;base64,{b64(R+'/product/brand/fonts/Mallow-Variable.woff2')}) format('woff2');font-weight:100 900;font-display:block}}@font-face{{font-family:Beacon;src:url(data:font/woff2;base64,{b64(R+'/product/brand/fonts/Beacon-Variable.woff2')}) format('woff2');font-weight:100 900;font-display:block}}"
 jiko=uri(R+"/product/brand/character/poses/png/jiko-wanderer-512.png",360)
+# round avatar badges: a head-and-shoulders crop of the Wanderer cut-out (face centred)
+_w=Image.open(R+"/product/brand/character/poses/png/jiko-wanderer.png").convert("RGBA").crop((110,10,670,570))
+_t=os.path.join(HERE,".jikoface.png");_w.save(_t);jikoface=uri(_t,160);os.remove(_t)
 html=open(HERE+"/season-pass-v2.template.html").read()
-for k,v in {"/*FONTS*/":fonts,"__JIKO__":jiko,"__DATA__":json.dumps(data),"__ICONS__":json.dumps(icons)}.items(): html=html.replace(k,v)
+for k,v in {"/*FONTS*/":fonts,"__JIKOFACE__":jikoface,"__JIKO__":jiko,"__DATA__":json.dumps(data),"__ICONS__":json.dumps(icons)}.items(): html=html.replace(k,v)
 out=sys.argv[2] if len(sys.argv)>2 else R+"/product/brand/prototypes/season-pass-v2.html"
 open(out,"w").write(html); print(out,len(html)//1024,"KB")
