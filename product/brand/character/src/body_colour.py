@@ -29,5 +29,5 @@ for stage in ["snowdrop","scamp","wanderer","trailblazer"]:
         else:
             t=hx(h);new=np.clip(t[None,None,:]*L[...,None]**(1.0 if t.mean()>0.5 else 1.25),0,1)
             out=rgb*(1-w[...,None])+new*w[...,None]
-        Image.fromarray((np.dstack([out,a])*255).round().astype(np.uint8)).save(f"{OUT}/{stage}-{name}.png")
+        Image.fromarray((np.dstack([out,a])*255).round().astype(np.uint8)).save(f"{OUT}/{stage}-{name}.webp")
 print("ok")
