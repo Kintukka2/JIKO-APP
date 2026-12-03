@@ -88,8 +88,8 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .amtbig{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:800 34px Mallow;color:#fff;-webkit-text-stroke:7px #2a1e1a;paint-order:stroke;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .show.lockd .item img{filter:drop-shadow(0 10px 14px rgba(19,36,42,.3)) saturate(.55)}
-.biglock{position:absolute;right:28px;top:30px;width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#ffd877,#f2b33d);display:none;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2);color:#3b2600}
-.biglock svg{width:20px;height:20px}
+.biglock{position:absolute;right:26px;top:26px;width:44px;height:44px;display:none;place-items:center;filter:drop-shadow(0 4px 8px #0000004d)}
+.biglock svg{width:44px;height:44px}
 .show.lockd .biglock{display:grid}
 
 /* ---- sheet ---- */
@@ -160,37 +160,43 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 
 /* ---- tiles: rarity is the backdrop ---- */
 .tile{position:relative;flex:none;width:100px;height:134px;border-radius:22px;border:0;padding:0;cursor:pointer;display:grid;place-items:center;overflow:hidden;
- box-shadow:inset 0 0 0 2px #ffffff80,inset 0 -5px 0 #00000014,0 3px 0 var(--edge,#e6d6c6);transition:transform .2s var(--spring),box-shadow .25s,filter .3s}
+ box-shadow:inset 0 0 0 2px #ffffff80,inset 0 -5px 0 #00000014,0 3px 0 var(--edge,#e6d6c6);transition:transform .2s var(--spring),box-shadow .25s,filter .3s,--fh .32s var(--spring)}
+@property --fh{syntax:"<length>";inherits:true;initial-value:0px}
+.tile,.sq{--fc:transparent;--fl:transparent}
+.tile.bd{--fh:30px}
+.tile.s-claimable{--fc:#f2803c;--fl:#ffb07a}
+.tile.s-locked{--fc:#f6c445;--fl:#ffe7a3}
+.tile.ag.s-claimable,.tile.ag.s-locked{--fc:#2b2350;--fl:#5a4a92}
 .tile:hover{transform:translateY(-3px)}
 .tile:active{transform:scale(.94)}
-.tile.r-common,.sq.r-common{--edge:#e2cdb4;background:radial-gradient(#e8d5bd 1.1px,transparent 1.5px) 0 0/11px 11px,radial-gradient(circle at 50% 42%,#fffaf2,#f4e5d1 75%)}
-.tile.r-rare,.sq.r-rare{--edge:#1f8b84;background:radial-gradient(#ffffff40 1.2px,transparent 1.6px) 0 0/12px 12px,radial-gradient(circle at 50% 38%,#9fe3dc,#3bb3aa 70%,#2a9e96)}
-.tile.r-epic,.sq.r-epic{--edge:#c4566e;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M8 3l1.2 3.3L12.5 7.5 9.2 8.7 8 12 6.8 8.7 3.5 7.5 6.8 6.3z' fill='%23ffffff40'/%3E%3Cpath d='M23 17l.8 2.2 2.2.8-2.2.8L23 23l-.8-2.2L20 20l2.2-.8z' fill='%23ffffff33'/%3E%3C/svg%3E") 0 0/30px 30px,radial-gradient(circle at 50% 38%,#ffc3cf,#ee7c8e 70%,#dc6680)}
-.tile.r-legendary,.sq.r-legendary{--edge:#d98f1e;background:repeating-conic-gradient(from 0deg at 50% 44%,#ffffff38 0 9deg,transparent 9deg 24deg),radial-gradient(circle at 50% 44%,#fff4c9,#ffcf5c 55%,#f2a23a)}
+.tile.r-common,.sq.r-common{--edge:#e2cdb4;background:linear-gradient(0deg,var(--fc) 0 calc(var(--fh) - 2px),var(--fl) calc(var(--fh) - 2px) var(--fh),transparent var(--fh)),radial-gradient(#e8d5bd 1.1px,transparent 1.5px) 0 0/11px 11px,radial-gradient(circle at 50% 42%,#fffaf2,#f4e5d1 75%)}
+.tile.r-rare,.sq.r-rare{--edge:#1f8b84;background:linear-gradient(0deg,var(--fc) 0 calc(var(--fh) - 2px),var(--fl) calc(var(--fh) - 2px) var(--fh),transparent var(--fh)),radial-gradient(#ffffff40 1.2px,transparent 1.6px) 0 0/12px 12px,radial-gradient(circle at 50% 38%,#9fe3dc,#3bb3aa 70%,#2a9e96)}
+.tile.r-epic,.sq.r-epic{--edge:#c4566e;background:linear-gradient(0deg,var(--fc) 0 calc(var(--fh) - 2px),var(--fl) calc(var(--fh) - 2px) var(--fh),transparent var(--fh)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M8 3l1.2 3.3L12.5 7.5 9.2 8.7 8 12 6.8 8.7 3.5 7.5 6.8 6.3z' fill='%23ffffff40'/%3E%3Cpath d='M23 17l.8 2.2 2.2.8-2.2.8L23 23l-.8-2.2L20 20l2.2-.8z' fill='%23ffffff33'/%3E%3C/svg%3E") 0 0/30px 30px,radial-gradient(circle at 50% 38%,#ffc3cf,#ee7c8e 70%,#dc6680)}
+.tile.r-legendary,.sq.r-legendary{--edge:#d98f1e;background:linear-gradient(0deg,var(--fc) 0 calc(var(--fh) - 2px),var(--fl) calc(var(--fh) - 2px) var(--fh),transparent var(--fh)),repeating-conic-gradient(from 0deg at 50% 44%,#ffffff38 0 9deg,transparent 9deg 24deg),radial-gradient(circle at 50% 44%,#fff4c9,#ffcf5c 55%,#f2a23a)}
 .tile .art{position:relative;z-index:1;width:72px;height:72px;object-fit:contain;margin-top:-6px;filter:drop-shadow(0 3px 3px #0000002a);transition:opacity .4s,transform .3s var(--spring);pointer-events:none}
 .tile.gems .art{width:58px;height:58px;margin-top:-24px}
 .tile .amt{position:absolute;z-index:2;bottom:28px;left:0;right:0;text-align:center;font:800 18px Mallow;font-variant-numeric:tabular-nums;color:#fff;-webkit-text-stroke:5px #2a1e1a;paint-order:stroke}
 /* free / bonus: a band stitched into the bottom edge, not a floating pill */
-.tile .band{position:absolute;z-index:4;left:6px;right:6px;bottom:6px;height:24px;border-radius:9px;display:grid;place-items:center;font:800 11.5px/1 Mallow;letter-spacing:.12em;text-transform:uppercase;transform:translateY(calc(100% + 8px));transition:transform .3s var(--spring)}
-.tile.bd .band{transform:none}
-.tile.s-claimable .band{background:var(--per);color:#2a1e1a;box-shadow:inset 0 2px 0 #ffffff55,0 2px 0 #c2541c}
-.tile.s-locked .band{background:linear-gradient(180deg,#ffd877,#f2b33d);color:#3b2600;box-shadow:inset 0 2px 0 #ffffff77,0 2px 0 #c98a1c}
+.tile .band{position:absolute;z-index:4;left:0;right:0;bottom:0;height:30px;display:grid;place-items:center;font:800 13px/1 Mallow;letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:transform .3s var(--spring),opacity .2s;pointer-events:none}
+.tile.bd .band{transform:none;opacity:1}
+.tile.s-claimable .band{color:#2a1e1a}
+.tile.s-locked .band{color:#4a3000}
 .tile .band svg{width:11px;height:11px;margin-right:4px;vertical-align:-1px}
 .tile.s-claimable .band span{animation:nudge 2.2s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:scale(1.12)}90%{transform:scale(.96)}}
 .tile .art{margin-top:0}
-.tile.bd .art{margin-top:-18px}
+.tile.bd .art{margin-top:-24px}
 .tile.gems .art{margin-top:-14px}
 .tile.bd.gems .art{margin-top:-26px}
 .tile .amt{bottom:12px}
-.tile.bd .amt{bottom:34px}
+.tile.bd .amt{bottom:36px}
 .tile .lk,.tile .ck{position:absolute;z-index:3;top:7px;right:7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;transition:transform .35s var(--spring),opacity .3s}
-.tile .lk{background:#2a1e1a;color:#ffd877}
-.tile .lk svg{width:11px;height:11px}
+.tile .lk{width:26px;height:26px;top:5px;right:5px;filter:drop-shadow(0 2px 2px #0000002e)}
+.tile .lk svg{width:26px;height:26px}
 .tile .ck{background:var(--teal);color:#fff;transform:scale(0);box-shadow:0 0 0 2px #fff}
 .tile .ck svg{width:13px;height:13px}
 .tile .dot{display:none}
-.tile::after{content:"";position:absolute;inset:0;z-index:2;background:#fffcf8;opacity:0;transition:opacity .3s;pointer-events:none}
+.tile::after{content:"";position:absolute;inset:0 0 var(--fh) 0;z-index:2;background:#fffcf8;opacity:0;transition:opacity .3s;pointer-events:none}
 /* states */
 .tile:not(.s-locked):not(.s-futurelock) .lk{transform:scale(0);opacity:0}
 /* not reached = the only washed-out state; claimed stays full colour */
@@ -199,16 +205,24 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .tile.s-future .art,.tile.s-futurelock .art{transform:scale(.9)}
 .tile.s-locked::after{opacity:.3}
 .tile.s-locked .art{filter:saturate(.7)}
-.tile.s-claimable{box-shadow:inset 0 0 0 2px #ffffff80,inset 0 -5px 0 #00000014,0 3px 0 var(--edge),0 0 0 3px #ffd877,0 0 18px 3px #f2b33d99;animation:glow 2.2s ease-in-out infinite}
+.tile.s-claimable{box-shadow:inset 0 0 0 2px #ffffff80,inset 0 -5px 0 #00000014,0 3px 0 var(--edge),0 8px 18px -6px #f2803caa}
 .tile.s-claimable .art{animation:wig 2.2s ease-in-out infinite}
 .tile.s-claimable .dot{transform:scale(1)}
-@keyframes glow{50%{box-shadow:inset 0 0 0 2px #ffffff80,inset 0 -5px 0 #00000014,0 3px 0 var(--edge),0 0 0 4px #ffd877,0 0 26px 6px #f2b33d77}}
+/* Border Beam: a gradient blob travels the tile's edge on offset-path; the mask keeps only the border ring */
+.tile .beam{position:absolute;inset:0;z-index:5;border-radius:inherit;border:4px solid transparent;pointer-events:none;display:none;
+ -webkit-mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;-webkit-mask-composite:source-in;
+ mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask-composite:intersect}
+.tile.s-claimable .beam{display:block}
+.tile .beam i{position:absolute;width:120px;aspect-ratio:1;offset-path:rect(0 auto auto 0 round 120px);background:linear-gradient(to left,#fff0,#ffffff 10%,#ffe27a 26%,#ff9a3c 58%,transparent);animation:beamrun 5s linear infinite}
+.tile .beam i+i{background:linear-gradient(to left,#fff0,#ffffff 10%,#ffd877 38%,transparent);animation-delay:-2.5s}
+@keyframes beamrun{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.tile .beam i{animation:none;offset-distance:12%}.tile .beam i+i{offset-distance:62%}}
 @keyframes wig{0%,70%,100%{transform:none}78%{transform:rotate(-8deg) scale(1.06)}86%{transform:rotate(7deg) scale(1.06)}93%{transform:rotate(-3deg)}}
 .tile.sel{transform:translateY(-4px);outline:3px solid #2a1e1a;outline-offset:3px}
 .tile.ms{width:136px}
 .tile.ms .art{width:96px;height:96px}
-.tile.ag{--edge:#2b2350;background:radial-gradient(1px 1px at 20% 25%,#fff,transparent),radial-gradient(1px 1px at 75% 18%,#fff,transparent),radial-gradient(1.4px 1.4px at 60% 62%,#fffc,transparent),radial-gradient(1px 1px at 35% 70%,#fffa,transparent),linear-gradient(170deg,#3b2a55,#5a2f4f 55%,#a5525a)}
-.tile.ag .band{background:#2b2350;color:#ffd877}
+.tile.ag{--edge:#2b2350;background:linear-gradient(0deg,var(--fc) 0 calc(var(--fh) - 2px),var(--fl) calc(var(--fh) - 2px) var(--fh),transparent var(--fh)),radial-gradient(1px 1px at 20% 25%,#fff,transparent),radial-gradient(1px 1px at 75% 18%,#fff,transparent),radial-gradient(1.4px 1.4px at 60% 62%,#fffc,transparent),radial-gradient(1px 1px at 35% 70%,#fffa,transparent),linear-gradient(170deg,#3b2a55,#5a2f4f 55%,#a5525a)}
+.tile.ag .band{color:#ffd877}
 .agsep{flex:none;width:30px;position:relative}
 .agsep::before{content:"";position:absolute;left:50%;top:4px;height:130px;border-left:2px dashed #e0c9b7}
 .agsep span{position:absolute;left:50%;top:68px;transform:translate(-50%,-50%) rotate(-90deg);font:800 11px Beacon;letter-spacing:.14em;text-transform:uppercase;color:#b07a52;white-space:nowrap;background:var(--snow);padding:0 6px}
@@ -369,7 +383,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
    <div class="rays"></div><div class="halo"></div><div class="plinth"></div>
    <div class="item" id="item"><div class="bob"><img id="itemimg" alt=""></div></div>
    <span class="amtbig" id="amtbig" hidden></span>
-   <span class="biglock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg></span>
+   <span class="biglock" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8.2a4 4 0 0 1 8 0V11" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round"/><rect x="3.5" y="9" width="17" height="13.5" rx="4.4" fill="#fff"/><path d="M8 11V8.2a4 4 0 0 1 8 0V11" fill="none" stroke="#2a1e1a" stroke-width="2.6" stroke-linecap="round"/><rect x="5.2" y="10.7" width="13.6" height="10.1" rx="3" fill="#2a1e1a"/><circle cx="12" cy="14.9" r="1.7" fill="#ffd877"/><path d="M12 15.4v2.4" stroke="#ffd877" stroke-width="1.9" stroke-linecap="round"/></svg></span>
   </div>
  </div>
 
@@ -482,12 +496,13 @@ const art=d=>I[d.icon];
 const say=(t)=>{const s=$("say");s.classList.add("out");setTimeout(()=>{s.textContent=t;s.classList.remove("out")},RM?0:180)};
 const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600);$("live").textContent=t};
 const hop=()=>{const j=$("jiko");j.classList.remove("hop");void j.offsetWidth;j.classList.add("hop")};
+const LOCKB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8.2a4 4 0 0 1 8 0V11" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round"/><rect x="3.5" y="9" width="17" height="13.5" rx="4.4" fill="#fff"/><path d="M8 11V8.2a4 4 0 0 1 8 0V11" fill="none" stroke="#2a1e1a" stroke-width="2.6" stroke-linecap="round"/><rect x="5.2" y="10.7" width="13.6" height="10.1" rx="3" fill="#2a1e1a"/><circle cx="12" cy="14.9" r="1.7" fill="#ffd877"/><path d="M12 15.4v2.4" stroke="#ffd877" stroke-width="1.9" stroke-linecap="round"/></svg>';
 const LOCK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ---------- build track ---------- */
 lane.innerHTML='<div class="rail"></div><div class="fill" id="fill"></div>'+D.map(d=>(d.t===61?'<div class="agsep" aria-hidden="true"><span>Afterglow</span></div>':'')+
- `<button class="tile r-${d.rar} ${d.gems?"gems":""} ${d.free?"free":""} ${d.ms?"ms":""} ${d.bonus?"ag":""}" data-t="${d.t}" role="option"><span class="band"></span><img class="art" src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}">${d.gems?`<span class="amt">${d.gems}</span>`:""}<span class="lk">${LOCK}</span><span class="ck">${CHECK}</span><span class="dot">!</span></button>`).join("")+
+ `<button class="tile r-${d.rar} ${d.gems?"gems":""} ${d.free?"free":""} ${d.ms?"ms":""} ${d.bonus?"ag":""}" data-t="${d.t}" role="option"><span class="band"></span><span class="beam" aria-hidden="true"><i></i><i></i></span><img class="art" src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}">${d.gems?`<span class="amt">${d.gems}</span>`:""}<span class="lk">${LOCKB}</span><span class="ck">${CHECK}</span><span class="dot">!</span></button>`).join("")+
  D.map(d=>`<span class="node ${d.bonus?"agn":""}" data-n="${d.t}">${d.t}</span>`).join("")+'<div class="marker" id="marker" aria-hidden="true"></div>';
 const tiles=[...lane.querySelectorAll(".tile")], nodes=[...lane.querySelectorAll(".node")];
 const tileOf=t=>tiles[t-1];
@@ -567,7 +582,7 @@ addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(
 addEventListener("pointerup",()=>{if(drag){setTimeout(()=>drag=null,0);track.classList.remove("drag")}});
 
 /* ---------- selection ---------- */
-const select=(t,quiet)=>{if(t===st.sel)return;const prev=st.sel;st.sel=t;renderTile(D[prev-1]);renderTile(D[t-1]);renderInfo();setShow(D[t-1],true);if(!quiet)sfx("sel")};
+const select=(t,quiet)=>{if(t===st.sel)return;const prev=st.sel;st.sel=t;renderTile(D[prev-1]);renderTile(D[t-1]);renderInfo();setShow(D[t-1],true);if(!quiet){sfx("sel");say(lineFor(D[t-1]))}};
 lane.addEventListener("click",e=>{if(drag&&drag.moved)return;const b=e.target.closest(".tile");if(!b)return;const t=+b.dataset.t;
  const s0=status(D[t-1]);select(t,s0==="claimable");if(s0==="claimable"){claim(t)}else if(s0==="locked"){sfx("tap");openSheet()}const r=b.getBoundingClientRect(),tr=track.getBoundingClientRect();if(r.left<tr.left+20||r.right>tr.right-20)scrollTo(t)});
 lane.addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const t=Math.min(66,Math.max(1,st.sel+k));select(t);tileOf(t).focus();scrollTo(t)});
@@ -607,6 +622,11 @@ const closeReveal=()=>{ov.classList.remove("on");lastFocus&&lastFocus.focus&&las
 ov.addEventListener("click",e=>{if(e.target.id==="rvok"||e.target===ov)closeReveal()});
 const LINES={Outfit:"Ooh, how do I look?","Held item":"I'll carry it everywhere.",Pal:"A new friend! Hello, little one.",Title:"Say it with me…",Emote:"Watch this!","Animated pose":"Watch this!","Profile frame":"Fancy!","Quest card back":"Our quests will look so good.","Wrapped theme":"For our season story!",Plant:"I'll water it every day.","Window view":"What a view.",Home:"It'll look perfect in the hut.","Onsen Garden":"For the garden!","Signature set":"The whole set! We did it!"};
 
+const lineFor=d=>{const s=status(d),left=d.t-st.tier;
+ if(s==="claimed")return d.gems?(d.bonus?"Afterglow gems, already in the pouch.":"Those gems are safe in our pouch."):(LINES[d.kind]||"One of our favourites.");
+ if(s==="claimable")return d.gems?"Gems! Tap it, quick.":"Ooh, that one's ready for us!";
+ if(s==="locked")return "Plus would open that one up.";
+ return d.bonus&&st.tier<60?"Afterglow comes after tier 60.":left===1?"That one's tomorrow!":`${left} more check-ins to that one.`};
 /* ---------- claim ---------- */
 function claim(t,silent){const d=D[t-1];if(status(d)!=="claimable")return false;st.claimed.add(t);
  const el=tileOf(t);renderTile(d);if(!RM){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}

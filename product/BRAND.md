@@ -283,13 +283,15 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 
 | State | Look |
 |---|---|
-| Claimable | A persimmon **CLAIM** bar rises inside the tile (inset 6px from its edges, so it never clips against the backdrop), with a gold glow and a wiggling icon. Tapping the tile claims it |
+| Claimable | The tile grows a persimmon **CLAIM** footer: a 30px strip painted as the tile's own bottom background layer (so it can never clip or fringe against the rarity backdrop). A Border Beam (two light blobs, white-gold and gold, travelling the tile edge on `offset-path`, 5s loop, offset half a cycle) replaces the old orange ring. Tapping the tile claims it |
 | Claimed | Full colour, no badge on the tile. The tier number on the track turns into a teal tick |
-| Plus, locked (reached) | Lightly faded (lighter than not reached). A gold **UNLOCK** bar sits on top at full strength; the top-right lock badge is the only lock. Tapping the tile opens the Plus sheet |
+| Plus, locked (reached) | Lightly faded (lighter than not reached), with a gold **UNLOCK** footer that stays at full strength. The lock in the top-right corner is the only lock. Tapping the tile opens the Plus sheet |
 | Not reached | Most faded: snow wash, desaturated, art shrunk slightly; lock badge if Plus |
 | Selected | Lifted, with an ink outline |
 
-Top-right corner rule: a lock badge means locked; an empty corner means it's yours.
+Top-right corner rule: a lock means locked; an empty corner means it's yours. The lock is a sticker-style glyph (ink body, gold keyhole, white outline), with no disc behind it. The showcase uses the same lock, larger.
+
+Jiko's speech bubble follows the selected tile: claimed items get their item line ("It'll look perfect in the hut."), CLAIM tiles "Ooh, that one's ready for us!", UNLOCK tiles "Plus would open that one up.", future tiles how many check-ins away they are.
 
 Gem amounts are stroked game numerals (white with an ink outline), on the tile and in the showcase ("×75"), never in a pill.
 
