@@ -287,9 +287,9 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 | Claimed | Full colour, no badge on the tile. The tier number on the track turns into a teal tick |
 | Plus, locked (reached) | Lightly faded (lighter than not reached). A gold **UNLOCK** bar sits on top at full strength; the top-right lock badge is the only lock. Tapping the tile opens the Plus sheet |
 | Not reached | Most faded: snow wash, desaturated, art shrunk slightly; lock badge if Plus |
+| Selected | Lifted, with an ink outline |
 
 Top-right corner rule: a lock badge means locked; an empty corner means it's yours.
-| Selected | Lifted, with an ink outline |
 
 Gem amounts are stroked game numerals (white with an ink outline), on the tile and in the showcase ("×75"), never in a pill.
 
