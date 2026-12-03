@@ -150,6 +150,10 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .node{position:absolute;top:164px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:2px solid #efe3d8;font:800 11px/20px Mallow;text-align:center;color:#a99686;font-variant-numeric:tabular-nums;transition:background .3s,border-color .3s,color .3s}
 .node.on{background:var(--per);border-color:#fff;color:#2a1e1a}
 .node.agn{border-color:#d7c3e8;color:#8a6aa8}.node.agn.on{background:#ee7c8e;color:#2a1e1a}
+.node.got,.node.agn.got{background:var(--teal);border-color:#fff;color:#fff;display:grid;place-items:center;box-shadow:0 2px 0 #1b7f78}
+.node svg{width:13px;height:13px}
+.node.pop{animation:npop .45s var(--spring)}
+@keyframes npop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:none}}
 .marker{position:absolute;top:156px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fbe9da url(__JIKO__) 50% 8%/190% auto no-repeat;border:3px solid #fff;box-shadow:0 0 0 3px var(--per),0 6px 14px rgba(19,36,42,.3);transition:left .7s var(--spring);z-index:2}
 .marker::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--per);animation:ring 2s ease-out infinite;opacity:0}
 @keyframes ring{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.35);opacity:0}}
@@ -167,19 +171,19 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .tile.gems .art{width:58px;height:58px;margin-top:-24px}
 .tile .amt{position:absolute;z-index:2;bottom:28px;left:0;right:0;text-align:center;font:800 18px Mallow;font-variant-numeric:tabular-nums;color:#fff;-webkit-text-stroke:5px #2a1e1a;paint-order:stroke}
 /* free / bonus: a band stitched into the bottom edge, not a floating pill */
-.tile .band{position:absolute;z-index:4;left:0;right:0;bottom:0;height:26px;display:grid;place-items:center;font:800 12px/1 Mallow;letter-spacing:.12em;text-transform:uppercase;transform:translateY(100%);transition:transform .3s var(--spring)}
+.tile .band{position:absolute;z-index:4;left:6px;right:6px;bottom:6px;height:24px;border-radius:9px;display:grid;place-items:center;font:800 11.5px/1 Mallow;letter-spacing:.12em;text-transform:uppercase;transform:translateY(calc(100% + 8px));transition:transform .3s var(--spring)}
 .tile.bd .band{transform:none}
-.tile.s-claimable .band{background:var(--per);color:#2a1e1a;box-shadow:inset 0 2px 0 #ffffff55}
-.tile.s-locked .band{background:linear-gradient(180deg,#ffd877,#f2b33d);color:#3b2600;box-shadow:inset 0 2px 0 #ffffff77}
+.tile.s-claimable .band{background:var(--per);color:#2a1e1a;box-shadow:inset 0 2px 0 #ffffff55,0 2px 0 #c2541c}
+.tile.s-locked .band{background:linear-gradient(180deg,#ffd877,#f2b33d);color:#3b2600;box-shadow:inset 0 2px 0 #ffffff77,0 2px 0 #c98a1c}
 .tile .band svg{width:11px;height:11px;margin-right:4px;vertical-align:-1px}
 .tile.s-claimable .band span{animation:nudge 2.2s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:scale(1.12)}90%{transform:scale(.96)}}
 .tile .art{margin-top:0}
-.tile.bd .art{margin-top:-14px}
+.tile.bd .art{margin-top:-18px}
 .tile.gems .art{margin-top:-14px}
 .tile.bd.gems .art{margin-top:-26px}
 .tile .amt{bottom:12px}
-.tile.bd .amt{bottom:30px}
+.tile.bd .amt{bottom:34px}
 .tile .lk,.tile .ck{position:absolute;z-index:3;top:7px;right:7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;transition:transform .35s var(--spring),opacity .3s}
 .tile .lk{background:#2a1e1a;color:#ffd877}
 .tile .lk svg{width:11px;height:11px}
@@ -193,9 +197,8 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .tile.s-future,.tile.s-futurelock{filter:saturate(.35)}
 .tile.s-future::after,.tile.s-futurelock::after{opacity:.5}
 .tile.s-future .art,.tile.s-futurelock .art{transform:scale(.9)}
-.tile.s-claimed{box-shadow:inset 0 0 0 3px #2ba8a0,inset 0 0 0 5px #ffffffb0,inset 0 -5px 0 #00000014,0 3px 0 var(--edge)}
-.tile.s-claimed .ck{transform:scale(1);width:26px;height:26px;top:6px;right:6px}
-.tile.s-claimed .ck svg{width:15px;height:15px}
+.tile.s-locked::after{opacity:.3}
+.tile.s-locked .art{filter:saturate(.7)}
 .tile.s-claimable{box-shadow:inset 0 0 0 2px #ffffff80,inset 0 -5px 0 #00000014,0 3px 0 var(--edge),0 0 0 3px #ffd877,0 0 18px 3px #f2b33d99;animation:glow 2.2s ease-in-out infinite}
 .tile.s-claimable .art{animation:wig 2.2s ease-in-out infinite}
 .tile.s-claimable .dot{transform:scale(1)}
@@ -507,10 +510,11 @@ const sky=()=>{let c;const p=Math.min(st.tier,60)/60;
 };
 
 /* ---------- render ---------- */
-const renderTile=(d,el=tileOf(d.t))=>{const s=status(d);el.className=el.className.replace(/\bs-\w+|\bsel\b|\bbd\b/g,"").trim()+" s-"+s+(d.t===st.sel?" sel":"")+(s==="claimable"||s==="locked"?" bd":"");
- const bn=el.querySelector(".band");if(s==="claimable")bn.innerHTML="<span>Claim</span>";else if(s==="locked")bn.innerHTML=`<span>${LOCK}Unlock</span>`;
+const renderTile=(d,el=tileOf(d.t))=>{if(nodes.length)renderNode(d);const s=status(d);el.className=el.className.replace(/\bs-\w+|\bsel\b|\bbd\b/g,"").trim()+" s-"+s+(d.t===st.sel?" sel":"")+(s==="claimable"||s==="locked"?" bd":"");
+ const bn=el.querySelector(".band");if(s==="claimable")bn.innerHTML="<span>Claim</span>";else if(s==="locked")bn.innerHTML="<span>Unlock</span>";
  el.setAttribute("aria-selected",d.t===st.sel);el.setAttribute("aria-label",`Tier ${d.t}, ${d.name}, ${{future:"not reached yet",futurelock:"Plus, not reached yet",locked:"Plus reward, locked",claimed:"claimed",claimable:"ready to claim"}[s]}`)};
-const renderTrack=()=>{D.forEach(d=>renderTile(d));nodes.forEach((n,i)=>n.classList.toggle("on",i+1<=st.tier));
+const renderNode=d=>{const n=nodes[d.t-1],g=status(d)==="claimed";if(g!==n.classList.contains("got")){n.classList.toggle("got",g);n.innerHTML=g?CHECK:String(d.t);if(g){n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop")}}};
+const renderTrack=()=>{D.forEach(d=>renderTile(d));nodes.forEach((n,i)=>{n.classList.toggle("on",i+1<=st.tier);renderNode(D[i])});
  $("fill").style.width=Math.max(0,cx(st.tier)-20)+"px";$("fill").classList.toggle("ag",st.tier>60);$("marker").style.left=cx(st.tier)+"px"};
 const RTXT={common:"#5f7472",rare:"#1b7f78",epic:"#c4466a",legendary:"#b06a00"};
 const kindWord=d=>d.bonus?"Afterglow gems":d.gems?"Spark Gems":d.kind.toLowerCase();

@@ -283,10 +283,12 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 
 | State | Look |
 |---|---|
-| Claimable | A persimmon **CLAIM** band slides up from the tile's bottom edge, with a gold glow and a wiggling icon. Tapping the tile claims it |
-| Claimed | Full colour, teal inner ring and teal check badge. Never washed out. |
-| Plus, locked (reached) | A gold **UNLOCK** band slides up, with a small ink lock badge. Tapping the tile opens the Plus sheet |
-| Not reached | The only washed-out state: snow wash, desaturated, art shrunk slightly; lock badge if Plus |
+| Claimable | A persimmon **CLAIM** bar rises inside the tile (inset 6px from its edges, so it never clips against the backdrop), with a gold glow and a wiggling icon. Tapping the tile claims it |
+| Claimed | Full colour, no badge on the tile. The tier number on the track turns into a teal tick |
+| Plus, locked (reached) | Lightly faded (lighter than not reached). A gold **UNLOCK** bar sits on top at full strength; the top-right lock badge is the only lock. Tapping the tile opens the Plus sheet |
+| Not reached | Most faded: snow wash, desaturated, art shrunk slightly; lock badge if Plus |
+
+Top-right corner rule: a lock badge means locked; an empty corner means it's yours.
 | Selected | Lifted, with an ink outline |
 
 Gem amounts are stroked game numerals (white with an ink outline), on the tile and in the showcase ("×75"), never in a pill.
