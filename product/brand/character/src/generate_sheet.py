@@ -30,7 +30,7 @@ J={
 "mouth-blep":("wanderer","keep the curved smile but add a tiny pink tongue tip poking out of one side."),
 "belly-oval":("wanderer","give the chest and belly a clearly lighter cream oval patch of fur."),
 "belly-heart":("wanderer","give the chest and belly a lighter cream heart-shaped patch of fur."),
-"belly-bib":("wanderer","give the chest a fluffy white bib of fur under the chin."),
+"belly-bib":("wanderer","recolour only the oval belly patch on the tummy to a soft snowy white with a slightly fluffy edge. The mane, face, chest ruff and the rest of the fur stay exactly as they are."),
 "belly-none":("wanderer","make the chest and belly the same fur colour as the rest of the body, no lighter patch."),
 "head-none":("trailblazer","remove the big snowy white mane: the head, shoulders and chest fur become the same warm grey-brown as the body, with short neat fur."),
 "head-tuft":("trailblazer","remove the big snowy white mane (fur becomes the same warm grey-brown as the body) and add one tall fluffy white crown tuft on top of the head."),
@@ -40,7 +40,7 @@ J={
 "item-outfit":("scamp","dress it in a matching cosy one-piece snow suit, soft teal with orange trim and a zip, covering body, arms and legs."),
 "item-top":("scamp","dress it in a cream hoodie with a front pocket; the waving arm is in the sleeve."),
 "item-bottom":("scamp","dress it in teal shorts."),
-"item-hat":("scamp","add a small teal knitted beanie with an orange pompom, sitting on top of the head behind the ears."),
+"item-hat":("scamp","add a big teal knitted beanie pulled down over the top of the head exactly like the one in image 2: it covers the whole crown down to just above the eyes, sits wide over the head with the ears poking out below it, ribbed cuff, and a big fluffy orange pompom on top. Same size relative to the head as image 2.",["items/all.webp"]),
 "item-eyewear":("scamp","add round thin brown glasses sitting on the face, eyes visible through them."),
 "item-neck":("scamp","add a chunky orange knitted scarf wrapped around the neck with ends hanging down the front."),
 "item-shoes":("scamp","put a pair of small red rubber boots ON its two feet, the feet are inside the boots, the boots sit exactly where the feet were."),
@@ -53,16 +53,16 @@ J={
 "item-pal":("scamp","add a tiny round fluffy white snow bunny pal sitting on the ground next to its feet, looking up at it, same art style, about one fifth of its size."),
 "item-all":("scamp","keep the exact same clean flat vector style with no outlines; dress it in a cream hoodie, teal shorts, small red rubber boots, an orange knitted scarf, a teal beanie with orange pompom and a small brown backpack."),
 # scale tests: hat + scarf on every stage
-"scale-snowdrop":("snowdrop","add a small teal knitted beanie with an orange pompom and a chunky orange knitted scarf around the neck."),
-"scale-scamp":("scamp","add a small teal knitted beanie with an orange pompom and a chunky orange knitted scarf around the neck."),
-"scale-wanderer":("wanderer","add a small teal knitted beanie with an orange pompom and a chunky orange knitted scarf around the neck."),
-"scale-trailblazer":("trailblazer","add a small teal knitted beanie with an orange pompom sitting on the mane and a chunky orange knitted scarf around the neck."),
+"scale-snowdrop":("snowdrop","add a big teal knitted beanie pulled down over the top of the head exactly like the one in image 2: it covers the whole crown down to just above the eyes, sits wide over the head with the ears poking out below it, ribbed cuff, and a big fluffy orange pompom on top. Same size relative to the head as image 2. Also add a chunky orange knitted scarf around the neck.",["items/all.webp"]),
+"scale-scamp":("scamp","add a big teal knitted beanie pulled down over the top of the head exactly like the one in image 2: it covers the whole crown down to just above the eyes, sits wide over the head with the ears poking out below it, ribbed cuff, and a big fluffy orange pompom on top. Same size relative to the head as image 2. Also add a chunky orange knitted scarf around the neck.",["items/all.webp"]),
+"scale-wanderer":("wanderer","add a big teal knitted beanie pulled down over the top of the head exactly like the one in image 2: it covers the whole crown down to just above the eyes, sits wide over the head with the ears poking out below it, ribbed cuff, and a big fluffy orange pompom on top. Same size relative to the head as image 2. Also add a chunky orange knitted scarf around the neck.",["items/all.webp"]),
+"scale-trailblazer":("trailblazer","add a big teal knitted beanie pulled down over the top of the head exactly like the one in image 2: it covers the whole crown down to just above the eyes, sits wide over the head with the ears poking out below it, ribbed cuff, and a big fluffy orange pompom on top. Same size relative to the head as image 2. It sits on top of the mane. Also add a chunky orange knitted scarf around the neck.",["items/all.webp"]),
 }
 only=sys.argv[1:]
 def run(k):
-    st,ch=J[k];out=str(OUT/f"{k}.png")
+    st,ch,*ex=J[k];ex=[str(ROOT/x) for x in (ex[0] if ex else [])];out=str(OUT/f"{k}.png")
     if os.path.exists(out) and not only: return k,"skip"
-    r=subprocess.run(["python3",GEM,out,BASE+ch,P.format(st)],capture_output=True,text=True,env=dict(os.environ,GM=os.environ.get("GM","gemini-3-pro-image-preview")))
+    r=subprocess.run(["python3",GEM,out,BASE+ch,P.format(st),*ex],capture_output=True,text=True,env=dict(os.environ,GM=os.environ.get("GM","gemini-3-pro-image-preview")))
     return k,r.stdout.strip()[-80:]
 with cf.ThreadPoolExecutor(10) as ex:
     for k,res in ex.map(run,only or list(J)): print(k,res)

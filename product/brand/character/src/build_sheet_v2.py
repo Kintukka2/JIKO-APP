@@ -21,7 +21,7 @@ PARTS = [
     ("cheeks", "Cheeks", "Scamp", "scamp", [("rosy", "Rosy"), ("hearts", "Hearts"), ("freckles", "Freckles"), ("none", "None")]),
     ("markings", "Markings", "Wanderer", "wanderer", [("crown", "Crown patch"), ("brows", "Brow tufts"), ("socks", "Light paws"), ("stripe", "Dark saddle")]),
     ("mouth", "Mouth", "Wanderer", "wanderer", [("teeth", "Tiny teeth"), ("o", "Little o"), ("open", "Big grin"), ("blep", "Blep")]),
-    ("belly", "Belly", "Wanderer", "wanderer", [("oval", "Oval"), ("heart", "Heart"), ("bib", "Snow bib"), ("none", "Plain")]),
+    ("belly", "Belly", "Wanderer", "wanderer", [("oval", "Oval"), ("heart", "Heart"), ("bib", "Snow belly"), ("none", "Plain")]),
     ("head", "Head feature", "Trailblazer", "trailblazer", [("short", "Short ruff"), ("tuft", "Crown tuft"), ("frost", "Frost mane"), ("none", "No mane")]),
 ]
 DEFAULT = {"eyes": "Glossy brown", "cheeks": "Soft ovals", "markings": "None", "mouth": "Curved smile", "belly": "Light chest", "head": "Snow mane"}
