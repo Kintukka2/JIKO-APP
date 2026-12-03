@@ -205,7 +205,10 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .tile.s-future .art,.tile.s-futurelock .art{transform:scale(.9)}
 .tile.s-locked::after{opacity:.3}
 .tile.s-locked .art{filter:saturate(.7)}
-.tile.s-claimable{box-shadow:inset 0 0 0 2px #ffffff80,inset 0 -5px 0 #00000014,0 3px 0 var(--edge),0 8px 18px -6px #f2803caa}
+.tile.bd{box-shadow:inset 0 2px 0 #ffffff66,0 3px 0 var(--edge)}
+.tile.bd.s-claimable{--edge:#c2541c;box-shadow:inset 0 2px 0 #ffffff66,0 3px 0 var(--edge),0 0 18px 3px #ff8a3d80}
+.tile.bd.s-locked{--edge:#cf9622}
+.tile.ag.bd{--edge:#1d1838}
 .tile.s-claimable .art{animation:wig 2.2s ease-in-out infinite}
 .tile.s-claimable .dot{transform:scale(1)}
 /* Border Beam: a gradient blob travels the tile's edge on offset-path; the mask keeps only the border ring */
@@ -213,10 +216,10 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
  -webkit-mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;-webkit-mask-composite:source-in;
  mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask-composite:intersect}
 .tile.s-claimable .beam{display:block}
-.tile .beam i{position:absolute;width:120px;aspect-ratio:1;offset-path:rect(0 auto auto 0 round 120px);background:linear-gradient(to left,#fff0,#ffffff 10%,#ffe27a 26%,#ff9a3c 58%,transparent);animation:beamrun 5s linear infinite}
-.tile .beam i+i{background:linear-gradient(to left,#fff0,#ffffff 10%,#ffd877 38%,transparent);animation-delay:-2.5s}
-@keyframes beamrun{from{offset-distance:0%}to{offset-distance:100%}}
-@media (prefers-reduced-motion:reduce){.tile .beam i{animation:none;offset-distance:12%}.tile .beam i+i{offset-distance:62%}}
+.tile .beam{-webkit-mask-clip:padding-box,border-box;background-origin:border-box;background:conic-gradient(from var(--ang),transparent 0 52%,#ff8a3d33 64%,#ff8a3d 82%,#ffb35c 91%,#fff1c2 97%,transparent 100%) border-box,conic-gradient(from calc(var(--ang) + 180deg),transparent 0 52%,#ff8a3d33 64%,#ff8a3d 82%,#ffb35c 91%,#fff1c2 97%,transparent 100%) border-box;animation:beam 4.5s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.tile .beam i{display:none}
+@media (prefers-reduced-motion:reduce){.tile .beam{animation:none;--ang:40deg}}
 @keyframes wig{0%,70%,100%{transform:none}78%{transform:rotate(-8deg) scale(1.06)}86%{transform:rotate(7deg) scale(1.06)}93%{transform:rotate(-3deg)}}
 .tile.sel{transform:translateY(-4px);outline:3px solid #2a1e1a;outline-offset:3px}
 .tile.ms{width:136px}
@@ -502,7 +505,7 @@ const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 /* ---------- build track ---------- */
 lane.innerHTML='<div class="rail"></div><div class="fill" id="fill"></div>'+D.map(d=>(d.t===61?'<div class="agsep" aria-hidden="true"><span>Afterglow</span></div>':'')+
- `<button class="tile r-${d.rar} ${d.gems?"gems":""} ${d.free?"free":""} ${d.ms?"ms":""} ${d.bonus?"ag":""}" data-t="${d.t}" role="option"><span class="band"></span><span class="beam" aria-hidden="true"><i></i><i></i></span><img class="art" src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}">${d.gems?`<span class="amt">${d.gems}</span>`:""}<span class="lk">${LOCKB}</span><span class="ck">${CHECK}</span><span class="dot">!</span></button>`).join("")+
+ `<button class="tile r-${d.rar} ${d.gems?"gems":""} ${d.free?"free":""} ${d.ms?"ms":""} ${d.bonus?"ag":""}" data-t="${d.t}" role="option"><span class="band"></span><span class="beam" aria-hidden="true"></span><img class="art" src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}">${d.gems?`<span class="amt">${d.gems}</span>`:""}<span class="lk">${LOCKB}</span><span class="ck">${CHECK}</span><span class="dot">!</span></button>`).join("")+
  D.map(d=>`<span class="node ${d.bonus?"agn":""}" data-n="${d.t}">${d.t}</span>`).join("")+'<div class="marker" id="marker" aria-hidden="true"></div>';
 const tiles=[...lane.querySelectorAll(".tile")], nodes=[...lane.querySelectorAll(".node")];
 const tileOf=t=>tiles[t-1];

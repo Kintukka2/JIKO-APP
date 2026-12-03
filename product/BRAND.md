@@ -283,9 +283,9 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 
 | State | Look |
 |---|---|
-| Claimable | The tile grows a persimmon **CLAIM** footer: a 30px strip painted as the tile's own bottom background layer (so it can never clip or fringe against the rarity backdrop). A Border Beam (two light blobs, white-gold and gold, travelling the tile edge on `offset-path`, 5s loop, offset half a cycle) replaces the old orange ring. Tapping the tile claims it |
+| Claimable | The tile grows a persimmon **CLAIM** footer: a 30px strip painted as the tile's own bottom background layer (so it can never clip or fringe against the rarity backdrop). The footer runs to the tile's bottom edge, and the 3D lip under the tile takes the footer's dark shade, so no rarity colour shows below it. A Border Beam runs around the whole card: two orange comets (persimmon to a white-gold head) on one rotating conic angle, half a turn apart, 4.5s per lap, with no start or end point, so the loop never cuts. A soft persimmon glow sits under the tile. Tapping the tile claims it |
 | Claimed | Full colour, no badge on the tile. The tier number on the track turns into a teal tick |
-| Plus, locked (reached) | Lightly faded (lighter than not reached), with a gold **UNLOCK** footer that stays at full strength. The lock in the top-right corner is the only lock. Tapping the tile opens the Plus sheet |
+| Plus, locked (reached) | Lightly faded (lighter than not reached), with a gold **UNLOCK** footer that runs to the bottom edge and stays at full strength. The lock in the top-right corner is the only lock. Tapping the tile opens the Plus sheet |
 | Not reached | Most faded: snow wash, desaturated, art shrunk slightly; lock badge if Plus |
 | Selected | Lifted, with an ink outline |
 
