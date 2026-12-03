@@ -187,7 +187,14 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .node svg{width:13px;height:13px}
 .node.pop{animation:npop .45s var(--spring)}
 @keyframes npop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:none}}
-.marker{position:absolute;top:156px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fbe9da url(__JIKOFACE__) 50% 40%/cover no-repeat;border:3px solid #fff;box-shadow:0 0 0 3px var(--per),0 6px 14px rgba(19,36,42,.3);transition:left .7s var(--spring);z-index:2}
+.marker{position:absolute;top:156px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fbe9da url(__JIKOFACE__) 50% 40%/cover no-repeat;border:3px solid #fff;box-shadow:0 0 0 3px var(--per),0 6px 14px rgba(19,36,42,.3);transition:left .7s var(--spring);z-index:2;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.marker:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.marker:active{transform:scale(.92)}
+/* a step is waiting: the marker breathes a persimmon ring so it reads as tappable, same action as Step forward */
+.marker.ready::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--per);opacity:0;animation:mping 1.8s ease-out infinite;pointer-events:none}
+@keyframes mping{0%{transform:scale(.75);opacity:.85}100%{transform:scale(1.25);opacity:0}}
+.marker.no{animation:mno .4s ease}
+@keyframes mno{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 .marker::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--per);animation:ring 2s ease-out infinite;opacity:0}
 @keyframes ring{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.35);opacity:0}}
 
@@ -565,7 +572,7 @@ const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 /* ---------- build track ---------- */
 lane.innerHTML='<div class="rail"></div><div class="fill" id="fill"></div>'+D.map(d=>(d.t===61?'<div class="agsep" aria-hidden="true"><span>Afterglow</span></div>':'')+
  `<button class="tile r-${d.rar} ${d.gems?"gems":""} ${d.free?"free":""} ${d.ms?"ms":""} ${d.bonus?"ag":""}" data-t="${d.t}" role="option"><span class="band"></span><span class="beam" aria-hidden="true"></span><img class="art" src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}">${d.gems?`<span class="amt">${d.gems}</span>`:""}<span class="lk">${LOCKB}</span><span class="ck">${CHECK}</span><span class="dot">!</span></button>`).join("")+
- D.map(d=>`<span class="node ${d.bonus?"agn":""}" data-n="${d.t}">${d.t}</span>`).join("")+'<div class="marker" id="marker" aria-hidden="true"></div>';
+ D.map(d=>`<span class="node ${d.bonus?"agn":""}" data-n="${d.t}">${d.t}</span>`).join("")+'<button class="marker" id="marker" aria-label="Step forward"></button>';
 const tiles=[...lane.querySelectorAll(".tile")], nodes=[...lane.querySelectorAll(".node")];
 const tileOf=t=>tiles[t-1];
 const cx=t=>{const e=tileOf(t);return e.offsetLeft+e.offsetWidth/2};
@@ -616,7 +623,7 @@ const renderTop=()=>{$("bal").textContent=st.bal;
  $("pbarw").setAttribute("aria-valuenow",Math.min(st.tier,60));
  $("boost").hidden=st.tier>=60;
  const canStep=!st.stepped&&st.tier<66&&!(st.tier>=60&&st.day<=60);
- $("step").hidden=!canStep;$("wait").hidden=canStep;$("stepto").textContent=st.tier>=60?`Afterglow ${st.tier-59}`:st.tier+1;
+ $("step").hidden=!canStep;$("wait").hidden=canStep;{const m=$("marker");m.classList.toggle("ready",canStep);m.setAttribute("aria-label",canStep?"Step forward one tier":"Today's step is done")}$("stepto").textContent=st.tier>=60?`Afterglow ${st.tier-59}`:st.tier+1;
  const cl=D.filter(d=>status(d)==="claimable");$("claimall").hidden=cl.length<2;$("ctx").textContent=`Claim all ${cl.length}`;$("cstk").innerHTML=cl.slice(0,3).map(d=>`<img src="${art(d)}" alt="">`).join("");
  const earned=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
  $("pon").textContent=st.tier>=60?"The whole track is yours":`All 60 rewards are yours as you climb`;
@@ -734,6 +741,9 @@ const takeStep=()=>{if(st.stepped||st.tier>=66)return;st.stepped=true;const b=$(
  const s=status(d);
  say(st.tier===60?"Tier 60! The sun's all the way up!":st.tier>60?`Afterglow day ${st.tier-60}. Bonus gems!`:s==="claimable"?`Tier ${st.tier}! Something for us.`:open(d)?`Tier ${st.tier}. Nice to see you!`:`Tier ${st.tier}. Plus has a ${d.kind.toLowerCase()} here.`)};
 $("step").onclick=takeStep;
+/* tapping Jiko on the rail does the same as Step forward; when there is no step to take, he shakes his head and says why */
+$("marker").onclick=e=>{e.stopPropagation();if(!$("step").hidden)return takeStep();const m=$("marker");m.classList.remove("no");void m.offsetWidth;m.classList.add("no");haptic(20);
+ say(st.tier>=66?"We made it to the very top!":st.tier>=60&&st.day<=60?"Afterglow opens after day 60.":`We've stepped today! Next step in ${fmtCount()}.`)};
 $("cNext").onclick=checkin;
 const bs2=$("bs2");let skipN=5;
 const skipCap=n=>Math.min(n,60-st.tier);
