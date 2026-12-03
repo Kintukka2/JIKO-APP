@@ -101,7 +101,10 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .info p{margin:5px 0 0;font:600 14px/1.25 Beacon;color:var(--mut);display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden}
 .info p .gem{width:10px;height:10px;flex:none;transform:rotate(45deg);border-radius:2px;background:var(--rcol)}
 .info p b{color:var(--rtxt);font-weight:800}
-.cta{flex:none;min-width:112px;height:52px;border:0;border-radius:18px;font:800 16px Mallow!important;cursor:pointer;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s,box-shadow .12s,background .2s}
+.ist{flex:none;display:inline-flex;align-items:center;gap:6px;font:800 14px Mallow;color:var(--mut);white-space:nowrap}
+.ist svg{width:16px;height:16px}
+.ist.ok{color:#1b7f78}
+.ist.go{color:#c25a1c}
 .cta svg{width:17px;height:17px}
 .cta.claim{background:var(--per);box-shadow:0 5px 0 #c9621f}
 .cta.claim:active{box-shadow:0 1px 0 #c9621f;transform:translateY(4px)}
@@ -164,17 +167,25 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .tile.gems .art{width:58px;height:58px;margin-top:-24px}
 .tile .amt{position:absolute;z-index:2;bottom:28px;left:0;right:0;text-align:center;font:800 18px Mallow;font-variant-numeric:tabular-nums;color:#fff;-webkit-text-stroke:5px #2a1e1a;paint-order:stroke}
 /* free / bonus: a band stitched into the bottom edge, not a floating pill */
-.tile .band{position:absolute;z-index:2;left:0;right:0;bottom:0;height:22px;display:grid;place-items:center;font:800 10.5px/1 Beacon;letter-spacing:.14em;text-transform:uppercase;background:var(--per);color:#2a1e1a}
-.tile .band:empty{display:none}
-.tile:not(.free):not(.ag) .art{margin-top:0}
-.tile:not(.free):not(.ag).gems .art{margin-top:-14px}
-.tile:not(.free):not(.ag) .amt{bottom:12px}
+.tile .band{position:absolute;z-index:4;left:0;right:0;bottom:0;height:26px;display:grid;place-items:center;font:800 12px/1 Mallow;letter-spacing:.12em;text-transform:uppercase;transform:translateY(100%);transition:transform .3s var(--spring)}
+.tile.bd .band{transform:none}
+.tile.s-claimable .band{background:var(--per);color:#2a1e1a;box-shadow:inset 0 2px 0 #ffffff55}
+.tile.s-locked .band{background:linear-gradient(180deg,#ffd877,#f2b33d);color:#3b2600;box-shadow:inset 0 2px 0 #ffffff77}
+.tile .band svg{width:11px;height:11px;margin-right:4px;vertical-align:-1px}
+.tile.s-claimable .band span{animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:scale(1.12)}90%{transform:scale(.96)}}
+.tile .art{margin-top:0}
+.tile.bd .art{margin-top:-14px}
+.tile.gems .art{margin-top:-14px}
+.tile.bd.gems .art{margin-top:-26px}
+.tile .amt{bottom:12px}
+.tile.bd .amt{bottom:30px}
 .tile .lk,.tile .ck{position:absolute;z-index:3;top:7px;right:7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;transition:transform .35s var(--spring),opacity .3s}
 .tile .lk{background:#2a1e1a;color:#ffd877}
 .tile .lk svg{width:11px;height:11px}
 .tile .ck{background:var(--teal);color:#fff;transform:scale(0);box-shadow:0 0 0 2px #fff}
 .tile .ck svg{width:13px;height:13px}
-.tile .dot{position:absolute;z-index:3;top:7px;left:7px;width:20px;height:20px;border-radius:50%;background:#e2505f;color:#fff;font:800 12px/20px Mallow;text-align:center;transform:scale(0);transition:transform .35s var(--spring);box-shadow:0 0 0 2px #fff}
+.tile .dot{display:none}
 .tile::after{content:"";position:absolute;inset:0;z-index:2;background:#fffcf8;opacity:0;transition:opacity .3s;pointer-events:none}
 /* states */
 .tile:not(.s-locked):not(.s-futurelock) .lk{transform:scale(0);opacity:0}
@@ -226,9 +237,15 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .plus small{font-size:12.5px;opacity:.85;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plus .go{height:42px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#ffd877,#f2b33d);color:#3b2600;font:800 14px Mallow;display:flex;align-items:center;white-space:nowrap}
 .plus[hidden]{display:none}
-.plusOn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;color:#9a6a00;font:800 14px Beacon}
+.plusOn{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;height:58px;padding:0 16px;border:2.5px solid transparent;border-radius:18px;color:#fff;
+ background:linear-gradient(180deg,#2f2756,#1a2a33) padding-box,linear-gradient(90deg,#ffd877,#f2803c,#ee7c8e,#2ba8a0,#ffd877) border-box;background-size:100% 100%,200% 100%;animation:hour 4s linear infinite}
+.plusOn::before{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:-10px;height:20px;border-radius:50%;background:linear-gradient(90deg,#ffd877,#f2803c,#ee7c8e,#2ba8a0,#ffd877);background-size:200% 100%;filter:blur(14px);opacity:.45;animation:hourglow 4s linear infinite}
+.plusOn::after{content:"";position:absolute;inset:0;border-radius:15px;background:linear-gradient(105deg,transparent 38%,#ffffff1f 50%,transparent 62%);background-size:250% 100%;animation:sweep 3.6s ease-in-out infinite;pointer-events:none}
+.plusOn .pi{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;background:linear-gradient(160deg,#ffd877,#f2a23a);color:#3b2600}
+.plusOn b{display:block;font:800 15px/1.15 Mallow;background:linear-gradient(90deg,#fff1c4,#ffd877);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plusOn small{display:block;font:600 12.5px/1.3 Beacon;opacity:.8}
 .plusOn[hidden]{display:none}
-.plusOn svg{width:16px;height:16px}
+.plusOn .pi svg{width:18px;height:18px}
 
 /* ---- overlays ---- */
 .ov{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#3b2a55f2,#13242af7 70%);opacity:0;pointer-events:none;transition:opacity .22s}
@@ -318,7 +335,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 
 <div class="wrap">
 <h1>First Light: the season pass, rebuilt</h1>
-<p class="lede">The whole season is a sunrise. Every check-in lifts the sun over Jiko's mountain, and the six bonus days are the Afterglow at the end of the track. Tap tiles, claim, check in, buy Plus: it all moves.</p>
+<p class="lede">The whole season is a sunrise. Every check-in lifts the sun over Jiko's mountain, and the six bonus days are the Afterglow at the end of the track. Tap a CLAIM tile to claim it, an UNLOCK tile to see Plus, check in to climb: it all moves.</p>
 
 <div class="top">
 <div class="pbox" id="pbox"><div class="phone" id="phone"><div class="scr" id="scr" tabindex="-1">
@@ -352,7 +369,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
  <div class="sheet">
   <div class="info" id="info">
    <div class="it"><h3 id="iname"></h3><p id="isub"></p></div>
-   <button class="cta" id="cta">Claim</button>
+   <span class="ist" id="ist"></span>
   </div>
   <div class="adv" id="adv">
    <svg class="advsun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="20" r="7" fill="currentColor"/><path d="M16 5v4M6 10l2.6 2.6M26 10l-2.6 2.6M2 20h4M26 20h4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M2 27h28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
@@ -366,7 +383,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
   <div class="dock">
    <button class="claimall" id="claimall" hidden><span class="stk" id="cstk"></span><span id="ctx">Claim all</span></button>
    <button class="plus" id="plusbar"><span class="stk2" id="stack"></span><span><b id="pb">Plus</b><small id="ps"></small></span><span class="go">Unlock</span></button>
-   <div class="plusOn" id="plusOn" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Plus is on. Every tier is yours.</div>
+   <div class="plusOn" id="plusOn" hidden><span class="pi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg></span><span><b>First Light Plus</b><small id="pon">Every reward on the track is yours</small></span></div>
   </div>
  </div>
 
@@ -413,7 +430,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
    <li><b>Living sky:</b> night at tier 0, dawn by 30, full morning at 60, a pink-gold Afterglow after.</li>
    <li><b>Afterglow tiles 61–66</b> sit on the same track, styled as a dusk sky, free for everyone. The separate bonus row is gone.</li>
    <li><b>Real reward art</b> (24 illustrated items) instead of placeholder shapes.</li>
-   <li><b>No pills:</b> the item name, its rarity and one action share one line; season progress is a single Finch-style bar.</li>
+   <li><b>Tiles are the buttons:</b> a CLAIM band (persimmon) or UNLOCK band (gold) slides up on the tile when there's something to do; tap the tile to do it. No separate action button.</li>
    <li><b>Plus upsell</b> counts what you've already earned and opens a sheet, not a banner.</li>
    <li><b>Live countdown</b> to the next tier and a +5 level pack shortcut.</li>
   </ul></div>
@@ -463,7 +480,7 @@ const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 /* ---------- build track ---------- */
 lane.innerHTML='<div class="rail"></div><div class="fill" id="fill"></div>'+D.map(d=>(d.t===61?'<div class="agsep" aria-hidden="true"><span>Afterglow</span></div>':'')+
- `<button class="tile r-${d.rar} ${d.gems?"gems":""} ${d.free?"free":""} ${d.ms?"ms":""} ${d.bonus?"ag":""}" data-t="${d.t}" role="option"><span class="band">${d.free?"Free":d.bonus?"Bonus":""}</span><img class="art" src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}">${d.gems?`<span class="amt">${d.gems}</span>`:""}<span class="lk">${LOCK}</span><span class="ck">${CHECK}</span><span class="dot">!</span></button>`).join("")+
+ `<button class="tile r-${d.rar} ${d.gems?"gems":""} ${d.free?"free":""} ${d.ms?"ms":""} ${d.bonus?"ag":""}" data-t="${d.t}" role="option"><span class="band"></span><img class="art" src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}">${d.gems?`<span class="amt">${d.gems}</span>`:""}<span class="lk">${LOCK}</span><span class="ck">${CHECK}</span><span class="dot">!</span></button>`).join("")+
  D.map(d=>`<span class="node ${d.bonus?"agn":""}" data-n="${d.t}">${d.t}</span>`).join("")+'<div class="marker" id="marker" aria-hidden="true"></div>';
 const tiles=[...lane.querySelectorAll(".tile")], nodes=[...lane.querySelectorAll(".node")];
 const tileOf=t=>tiles[t-1];
@@ -486,7 +503,8 @@ const sky=()=>{let c;const p=Math.min(st.tier,60)/60;
 };
 
 /* ---------- render ---------- */
-const renderTile=(d,el=tileOf(d.t))=>{const s=status(d);el.className=el.className.replace(/\bs-\w+|\bsel\b/g,"").trim()+" s-"+s+(d.t===st.sel?" sel":"");
+const renderTile=(d,el=tileOf(d.t))=>{const s=status(d);el.className=el.className.replace(/\bs-\w+|\bsel\b|\bbd\b/g,"").trim()+" s-"+s+(d.t===st.sel?" sel":"")+(s==="claimable"||s==="locked"?" bd":"");
+ const bn=el.querySelector(".band");if(s==="claimable")bn.innerHTML="<span>Claim</span>";else if(s==="locked")bn.innerHTML=`<span>${LOCK}Unlock</span>`;
  el.setAttribute("aria-selected",d.t===st.sel);el.setAttribute("aria-label",`Tier ${d.t}, ${d.name}, ${{future:"not reached yet",futurelock:"Plus, not reached yet",locked:"Plus reward, locked",claimed:"claimed",claimable:"ready to claim"}[s]}`)};
 const renderTrack=()=>{D.forEach(d=>renderTile(d));nodes.forEach((n,i)=>n.classList.toggle("on",i+1<=st.tier));
  $("fill").style.width=Math.max(0,cx(st.tier)-20)+"px";$("fill").classList.toggle("ag",st.tier>60);$("marker").style.left=cx(st.tier)+"px"};
@@ -497,12 +515,12 @@ const renderInfo=()=>{const d=D[st.sel-1],s=status(d),[rn,rc]=RAR[d.rar];
  const left=d.t-st.tier;
  const sub=$("isub");sub.style.setProperty("--rcol",d.bonus?"#ee7c8e":rc);sub.style.setProperty("--rtxt",d.bonus?"#c4466a":RTXT[d.rar]);
  sub.innerHTML=`<span class="gem"></span><b>${d.bonus?"Afterglow":rn}</b>`;
- const cta=$("cta");cta.className="cta";cta.disabled=false;
- const W={Outfit:"Wear it","Held item":"Hold it",Pal:"Say hi",Title:"Use it","Profile frame":"Use it","Quest card back":"Use it",Emote:"Try it","Animated pose":"Try it","Wrapped theme":"Preview","Signature set":"Wear it"};
- if(s==="claimable"){cta.classList.add("claim");cta.textContent="Claim"}
- else if(s==="claimed"){if(d.gems){cta.classList.add("wait");cta.innerHTML=CHECK+"Claimed";cta.disabled=true}else{cta.classList.add("soft");cta.textContent=W[d.kind]||"Place it"}}
- else if(s==="locked"||s==="futurelock"){cta.classList.add("gold");cta.innerHTML=LOCK+"Unlock"}
- else{cta.classList.add("wait");cta.disabled=true;cta.textContent=d.bonus&&st.tier<60?`Day ${d.t}`:`In ${left} day${left>1?"s":""}`}
+ const ist=$("ist");ist.className="ist";
+ const CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+ if(s==="claimable"){ist.classList.add("go");ist.textContent="Ready"}
+ else if(s==="claimed"){ist.classList.add("ok");ist.innerHTML=CHECK+"Collected"}
+ else if(s==="locked"){ist.innerHTML=LOCK+"Plus"}
+ else{ist.innerHTML=(s==="futurelock"?LOCK:CLOCK)+(d.bonus&&st.tier<60?`Day ${d.t}`:`In ${left} day${left>1?"s":""}`)}
 };
 const setShow=(d,anim)=>{const sh=$("show"),it=$("item"),s=status(d);
  const swap=()=>{$("itemimg").src=art(d);$("itemimg").style.filter=d.f||"";sh.dataset.rar=d.rar;sh.style.setProperty("--rc",RAR[d.rar][1]);sh.classList.toggle("lockd",s==="locked"||s==="futurelock");
@@ -519,6 +537,7 @@ const renderTop=()=>{$("bal").textContent=st.bal;
  $("boost").hidden=st.tier>=60;
  const cl=D.filter(d=>status(d)==="claimable");$("claimall").hidden=cl.length<2;$("ctx").textContent=`Claim all ${cl.length}`;$("cstk").innerHTML=cl.slice(0,3).map(d=>`<img src="${art(d)}" alt="">`).join("");
  const earned=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
+ $("pon").textContent=st.tier>=60?"The whole track is yours":`All 60 rewards are yours as you climb`;
  $("plusbar").hidden=st.plus||cl.length>=2;$("plusOn").hidden=!st.plus||cl.length>=2;
  $("pb").textContent=`${earned.length} rewards earned`;$("ps").textContent=45-earned.length?`Unlock them + ${45-earned.length} more`:"Unlock them all now";
  $("stack").innerHTML=stackHTML(pickShow(earned),3,0);
@@ -542,7 +561,7 @@ addEventListener("pointerup",()=>{if(drag){setTimeout(()=>drag=null,0);track.cla
 /* ---------- selection ---------- */
 const select=(t,quiet)=>{if(t===st.sel)return;const prev=st.sel;st.sel=t;renderTile(D[prev-1]);renderTile(D[t-1]);renderInfo();setShow(D[t-1],true);if(!quiet)sfx("sel")};
 lane.addEventListener("click",e=>{if(drag&&drag.moved)return;const b=e.target.closest(".tile");if(!b)return;const t=+b.dataset.t;
- if(t===st.sel&&status(D[t-1])==="claimable"){claim(t);return}select(t);const r=b.getBoundingClientRect(),tr=track.getBoundingClientRect();if(r.left<tr.left+20||r.right>tr.right-20)scrollTo(t)});
+ const s0=status(D[t-1]);select(t,s0==="claimable");if(s0==="claimable"){claim(t)}else if(s0==="locked"){sfx("tap");openSheet()}const r=b.getBoundingClientRect(),tr=track.getBoundingClientRect();if(r.left<tr.left+20||r.right>tr.right-20)scrollTo(t)});
 lane.addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const t=Math.min(66,Math.max(1,st.sel+k));select(t);tileOf(t).focus();scrollTo(t)});
 
 /* tilt */
@@ -591,10 +610,6 @@ function claim(t,silent){const d=D[t-1];if(status(d)!=="claimable")return false;
  if(d.gems){setTimeout(()=>sfx("gems"),300);flyGems(t===st.sel?$("item"):el,d.gems);say(d.bonus?"Afterglow gems! Still here together.":"Shiny! Into the pouch they go.")}
  else{const [rn,rc]=RAR[d.rar];setTimeout(()=>showReveal(`<div class="big"><img src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}"></div><span class="r" style="color:${rc}">${rn} ${d.gems?"":d.kind.toLowerCase()}</span><h3 id="rvh">${d.name}</h3><p>Tier ${d.t} · added to your collection</p><button class="rvbtn" id="rvok">Lovely!</button>`,rc),RM?0:260);say(LINES[d.kind]||"Ooh, look what we got!")}
  return true}
-$("cta").onclick=()=>{const d=D[st.sel-1],s=status(d);
- if(s==="claimable")claim(d.t);
- else if(s==="locked"||s==="futurelock")openSheet();
- else if(s==="claimed"){sfx("tap");hop();toast(d.kind==="Title"?`Title set: "${d.name}"`:`${d.name} equipped`);say(LINES[d.kind]||"Perfect.")}};
 $("claimall").onclick=()=>{const ts=D.filter(d=>status(d)==="claimable");let g=0;ts.forEach(d=>{claim(d.t,true);g+=d.gems});renderTop();renderInfo();sfx("claim");haptic(25);hop();
  if(!RM)ts.forEach((d,i)=>setTimeout(()=>{const r=rel(tileOf(d.t));burst(r.x,r.y,10,3)},i*60));
  const items=ts.filter(d=>!d.gems);

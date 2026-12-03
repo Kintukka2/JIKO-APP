@@ -262,12 +262,13 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 **Layout, top to bottom:**
 - **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
 - **Showcase** (TFT): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
-- **Reward line:** the item name (Mallow 24) over a small rarity diamond and the rarity word in its colour ("Legendary"). No type label: the art has to say what the item is. One action button sits on the same line: Claim, Unlock, Wear it / Place it, or "In N days". No chips: tier number and Free/Plus are already on the track.
+- **Reward line:** the item name (Mallow 24) over a small rarity diamond and the rarity word in its colour ("Legendary"). No type label: the art has to say what the item is. On the right, a quiet status in text: "Ready", "Collected" (teal check), "Plus" (lock) or "In N days" (clock). There is no action button: the tile is the button.
 - **Season progress** (Finch's adventure bar): one dark onsen card with a sun icon, "Tier 36", the countdown to the next tier in hours and minutes, a gold bar labelled "36 / 60", and a square gold **+5** level-pack button. In the Afterglow it turns dusk purple and counts "2 / 6".
 - **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
 - **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
 - **Dock:** "Claim all N" (with a stack of the waiting rewards) when 2+ are waiting. Otherwise the dark Plus card counting the Plus rewards you've *already earned* (Clash Royale), which opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr).
 - **Reward stack** (AvatarCircles pattern, squared): overlapping rounded-square frames, each on its rarity backdrop, best rarity first, separated by a ring in the surface colour. The dock shows 3; the Plus sheet shows 6 plus a "+N" square. They pop in one after another when the sheet opens.
+- **Plus active:** the dock becomes a "First Light Plus" panel styled like the Unlock button: the same golden-hour border and glow, a gold star tile, and "All 60 rewards are yours as you climb" ("The whole track is yours" from tier 60).
 - **Plus sheet effects:** the selected plan has a border beam (a gold-persimmon-rose light and a teal light travelling round the edge). The Unlock button is dark with a moving golden-hour border (gold, persimmon, rose, teal), a soft glow underneath and a light sweep across it.
 
 **Tiles (Finch shop style): rarity is the backdrop, not a label.**
@@ -282,10 +283,9 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 
 | State | Look |
 |---|---|
-| Free / Bonus | A band built into the bottom edge of the tile ("FREE" persimmon, "BONUS" dusk) |
-| Claimable | Gold glow ring, red "!" corner dot, icon wiggles |
+| Claimable | A persimmon **CLAIM** band slides up from the tile's bottom edge, with a gold glow and a wiggling icon. Tapping the tile claims it |
 | Claimed | Teal check badge, tile softened |
-| Plus, locked | Full colour plus a small ink lock badge |
+| Plus, locked (reached) | A gold **UNLOCK** band slides up, with a small ink lock badge. Tapping the tile opens the Plus sheet |
 | Not reached | Tile softened with a snow wash; lock badge if Plus |
 | Selected | Lifted, with an ink outline |
 
