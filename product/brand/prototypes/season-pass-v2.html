@@ -30,7 +30,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .phone{width:412px;transform-origin:0 0;border-radius:56px;padding:11px;background:linear-gradient(145deg,#2b2520,#0e0b09);box-shadow:0 30px 70px -20px rgba(19,36,42,.55),inset 0 0 0 1.5px #4a3f37}
 .scr{--snow:#fffcf8;--ink:#2a1e1a;--mut:#6b5a52;--ln:#efe5dc;--per:#f2803c;--teal:#2ba8a0;--gold:#f2b33d;--rose:#ee7c8e;--night:#13242a;
  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
- position:relative;height:844px;border-radius:46px;overflow:hidden;overflow:clip;background:var(--snow);color:var(--ink);isolation:isolate;user-select:none;-webkit-user-select:none}
+ position:relative;height:844px;border-radius:46px;overflow:hidden;overflow:clip;contain:paint;background:var(--snow);color:var(--ink);isolation:isolate;user-select:none;-webkit-user-select:none}
 .scr button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .scr .plus{color:#fff}.scr .rvbtn,.scr .claimall,.scr .cta.claim{color:#2a1e1a}.scr .cta.gold{color:#3b2600}.scr .cta.soft{color:#16645f}.scr .cta.wait{color:#6b5a52}
 .scr :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
@@ -289,7 +289,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .later{width:100%;height:44px;border:0;background:none;color:var(--mut)!important;font:700 14px Beacon!important;cursor:pointer;margin-top:6px}
 .fine{font-size:11.5px;color:var(--mut);text-align:center;margin:4px 0 0}
 
-.fx{position:absolute;inset:0;z-index:30;pointer-events:none}
+.fx{position:absolute;inset:0;z-index:30;pointer-events:none;display:none}
 .flyg{position:absolute;left:0;top:0;width:28px;height:28px;z-index:31;pointer-events:none}
 .plusnum{position:absolute;z-index:31;font:800 20px Mallow;color:#f2803c;-webkit-text-stroke:4px #fffcf8;paint-order:stroke;pointer-events:none}
 .toast{position:absolute;left:50%;top:56px;z-index:32;transform:translate(-50%,-14px);background:var(--night);color:#fff;font:700 13.5px Beacon;padding:9px 16px;border-radius:99px;opacity:0;transition:opacity .2s,transform .3s var(--spring);pointer-events:none;white-space:nowrap;box-shadow:0 8px 20px rgba(19,36,42,.3)}
@@ -380,7 +380,6 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
   <button class="opt" role="radio" aria-checked="false" data-p="24.99"><span class="tag">Best value</span><span class="rd"></span><span><b>JIKO Plus</b><small>Every season pass for a year, plus Plus-only shop items and deeper Fear Insights</small></span><span class="pr">$24.99<small>/yr</small></span></button>
   <button class="buy" id="buy"><span>Unlock for $4.99</span></button>
   <button class="later" id="later">Not now</button>
-  <p class="fine">Afterglow bonus days stay free for everyone.</p>
  </div>
 
  <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="rvh"><div class="rays2"></div><div class="rv" id="rv"></div></div>
@@ -494,7 +493,7 @@ const renderTrack=()=>{D.forEach(d=>renderTile(d));nodes.forEach((n,i)=>n.classL
 const RTXT={common:"#5f7472",rare:"#1b7f78",epic:"#c4466a",legendary:"#b06a00"};
 const kindWord=d=>d.bonus?"Afterglow gems":d.gems?"Spark Gems":d.kind.toLowerCase();
 const renderInfo=()=>{const d=D[st.sel-1],s=status(d),[rn,rc]=RAR[d.rar];
- $("iname").textContent=d.name;
+ $("iname").textContent=d.name;$("iname").style.fontSize=d.name.length>16?"19px":d.name.length>13?"21px":"";
  const left=d.t-st.tier;
  const sub=$("isub");sub.style.setProperty("--rcol",d.bonus?"#ee7c8e":rc);sub.style.setProperty("--rtxt",d.bonus?"#c4466a":RTXT[d.rar]);
  sub.innerHTML=`<span class="gem"></span><b>${d.bonus?"Afterglow":rn}</b>`;
@@ -509,7 +508,7 @@ const setShow=(d,anim)=>{const sh=$("show"),it=$("item"),s=status(d);
  const swap=()=>{$("itemimg").src=art(d);$("itemimg").style.filter=d.f||"";sh.dataset.rar=d.rar;sh.style.setProperty("--rc",RAR[d.rar][1]);sh.classList.toggle("lockd",s==="locked"||s==="futurelock");
   const a=$("amtbig");a.hidden=!d.gems;a.textContent="×"+d.gems};
  if(anim&&!RM){it.classList.remove("in");it.classList.add("out");setTimeout(()=>{swap();it.classList.remove("out");void it.offsetWidth;it.classList.add("in")},150)}else swap()};
-const fmtCount=()=>{const n=new Date(),t=new Date(n);t.setHours(4,0,0,0);if(t<=n)t.setDate(t.getDate()+1);let s=Math.floor((t-n)/1000);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);s%=60;return `${h}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`};
+const fmtCount=()=>{const n=new Date(),t=new Date(n);t.setHours(4,0,0,0);if(t<=n)t.setDate(t.getDate()+1);const mins=Math.ceil((t-n)/60000),h=Math.floor(mins/60),m=mins%60;return h?`${h}h ${String(m).padStart(2,"0")}m`:`${m}m`};
 const renderTop=()=>{$("bal").textContent=st.bal;
  const dl=66-st.day;$("daysleft").textContent=dl>0?`${dl} day${dl>1?"s":""} left`:"Last day";
  const ag=st.tier>=60&&st.day>60||st.tier>60;
@@ -557,9 +556,12 @@ const fx=$("fx"),ctx=fx.getContext("2d");let parts=[],fxRaf=0;
 const sizeFx=()=>{const dpr=devicePixelRatio||1;fx.width=scr.offsetWidth*dpr;fx.height=scr.offsetHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
 const fit=()=>{const ph=$("phone"),bx=$("pbox"),k=Math.min(1,bx.clientWidth/412);ph.style.transform=k<1?`scale(${k})`:"";bx.style.height=k<1?ph.offsetHeight*k+"px":""};fit();
 const COLS=["#f2b33d","#f2803c","#2ba8a0","#ee7c8e","#ffffff","#ffd877"];
-const burst=(x,y,n=26,spd=5,col)=>{if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=spd*(.4+Math.random());parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,dec:.012+Math.random()*.02,s:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:col||COLS[i%COLS.length],star:Math.random()<.5})}if(!fxRaf)fxRaf=requestAnimationFrame(tick)};
+const burst=(x,y,n=26,spd=5,col)=>{if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=spd*(.4+Math.random());parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,dec:.012+Math.random()*.02,s:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:col||COLS[i%COLS.length],star:Math.random()<.5})}if(!fxRaf){fx.style.display="block";sizeFx();fxRaf=requestAnimationFrame(tick)}};
 const star=(s)=>{ctx.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.38:s;const a=i*Math.PI/4;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill()};
-const tick=()=>{ctx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.16;p.vx*=.985;p.r+=p.vr;p.life-=p.dec;ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;if(p.star)star(p.s*1.4);else ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});fxRaf=parts.length?requestAnimationFrame(tick):0;if(!fxRaf)ctx.clearRect(0,0,fx.width,fx.height)};
+const tick=()=>{const W=scr.offsetWidth,H=scr.offsetHeight;ctx.clearRect(0,0,W,H);
+ parts=parts.filter(p=>p.life>0&&p.y<H+20&&p.x>-20&&p.x<W+20);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.16;p.vx*=.985;p.r+=p.vr;p.life-=p.dec;ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;if(p.star)star(p.s*1.4);else ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
+ if(parts.length){fxRaf=requestAnimationFrame(tick)}else{fxRaf=0;ctx.clearRect(0,0,W,H);fx.style.display="none"}};
 const rel=el=>{const a=el.getBoundingClientRect(),s=scr.getBoundingClientRect(),k=s.width/scr.offsetWidth;return{x:(a.left-s.left+a.width/2)/k,y:(a.top-s.top+a.height/2)/k}};
 let cRaf=0;const countTo=to=>{cancelAnimationFrame(cRaf);const el=$("bal"),from=+el.textContent;if(RM){el.textContent=to;return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/650);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)cRaf=requestAnimationFrame(f)};cRaf=requestAnimationFrame(f)};
 const flyGems=(fromEl,amount)=>{const pill=$("balpill");if(RM){countTo(st.bal);return}const a=rel(fromEl),b=rel(pill.querySelector("img"));
@@ -634,10 +636,10 @@ $("cPlus").onclick=()=>{if(st.plus){st.plus=false;st.claimed=new Set([...st.clai
 $("cSound").onclick=()=>{st.sound=!st.sound;sfx("tap");renderTop()};
 $("cRM").onclick=()=>{RM=!RM;scr.classList.toggle("rm",RM);renderTop()};
 $("c60").onclick=()=>{st.day=60;st.tier=60;st.sel=60;render();setShow(D[59],true);scrollTo(60);say("Tier 60! The sun's all the way up!")};
-$("cReset").onclick=()=>{cancelAnimationFrame(cRaf);closeSheet();closeReveal();init();render();setShow(D[st.sel-1],false);scrollTo(st.tier,false);say("Morning! Look how high we've climbed.")};
+$("cReset").onclick=()=>{parts=[];cancelAnimationFrame(cRaf);closeSheet();closeReveal();init();render();setShow(D[st.sel-1],false);scrollTo(st.tier,false);say("Morning! Look how high we've climbed.")};
 
 /* ---------- boot ---------- */
-const tickCd=()=>{$("cd").textContent=st.tier>=66?"See you in Season 2":"Next in "+fmtCount()};setInterval(tickCd,1000);tickCd();
+const tickCd=()=>{$("cd").textContent=st.tier>=66?"See you in Season 2":"Next in "+fmtCount()};setInterval(tickCd,15000);tickCd();
 const boot=()=>{placeNodes();sizeFx();render();setShow(D[st.sel-1],false);scrollTo(st.tier,false);onScroll()};
 document.fonts.ready.then(boot);boot();
 addEventListener("resize",()=>{fit();sizeFx()});
