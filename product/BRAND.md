@@ -52,6 +52,7 @@ In both cases, one monkey stepped out of her comfort zone, tried something new, 
 5. **Real hands.** They are a selling point: Jiko can hold items, wave and high-five.
 6. **One silhouette family.** Each life stage is clearly the same character, getting bigger and fluffier.
 7. **Built for dressing up.** The body proportions must support all 12 Item slots without redrawing the base for each item.
+8. **Back items peek from behind.** Capes, wings and backpacks sit behind the body and peek out past the shoulders and sides. They are subtle from the front but always visibly there, and never cover Jiko.
 
 ### Life stages
 
@@ -71,7 +72,7 @@ In both cases, one monkey stepped out of her comfort zone, tried something new, 
 - In the app, scale each to its true height relative to Trailblazer: **Snowdrop 38%, Scamp 55%, Wanderer 70%, Trailblazer 100%**.
 - Raster, not vector. For crisp high-resolution versions, an illustrator redraws them using these as the exact reference. The v1 poses are archived in `archive/poses-v1/`.
 
-**Character sheet v2:** `product/brand/character/character-sheet-v2.html` shows every fur colour (`appearance/body-colour/`), the six appearance parts with four options each (`appearance/<part>/`) and the 12 item-slot fit tests plus a scale test (`items/`), all built from the v2 masters.
+**Character sheet v2:** `product/brand/character/character-sheet-v2.html` shows every fur colour (`appearance/body-colour/`), the six appearance parts with four options each, **all shipping at launch** (`appearance/<part>/`) the 12 item-slot fit tests, three Back slot examples (wings, cape, backpack) and a scale test (`items/`), all built from the v2 masters.
 
 Earlier reference art: `product/brand/character/reference/life-stages.png` (the 4 stages are Snowdrop, Scamp, Wanderer and Trailblazer from that sheet; ignore Snowball and Climber, which were cut).
 

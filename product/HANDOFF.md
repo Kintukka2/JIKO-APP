@@ -8,7 +8,7 @@
 | Market research (≈250 apps, store datasets) | `research/` |
 | Product spec v1: loop, Fear Forecast, quests, Jiko, home, season pass, economy, data model | `product/JIKO_SPEC_v1.md` |
 | Jiko = Japanese snow monkey; 4 life stages Snowdrop → Scamp → Wanderer → Trailblazer; core look = expressions sheet | Spec §6, BRAND §2, `product/brand/character/reference/` |
-| Character sheet v2: 4 life-stage masters redrawn in the expressions-sheet style and locked (Snowdrop 18, Scamp 5, Wanderer 24, Trailblazer 14), cut-out poses, 6 fur colours, 24 appearance options across 6 parts, 12 item-slot fit tests + scale test | BRAND §2, `product/brand/character/character-sheet-v2.html` (source in `character/src/`), masters in `character/reference/masters-v2/`, old poses in `character/archive/poses-v1/` |
+| Character sheet v2: 4 life-stage masters redrawn in the expressions-sheet style and locked (Snowdrop 18, Scamp 5, Wanderer 24, Trailblazer 14), cut-out poses, 6 fur colours, 24 appearance options across 6 parts (all ship at launch), 12 item-slot fit tests, Back slot examples (wings, cape, backpack: back items peek from behind) + scale test | BRAND §2, `product/brand/character/character-sheet-v2.html` (source in `character/src/`), masters in `character/reference/masters-v2/`, old poses in `character/archive/poses-v1/` |
 | Tagline: "Every brave tradition started with one monkey who went first." | BRAND §1 |
 | Art style: Finch-style flat 2D, front-on | BRAND §4 |
 | Colour: Onsen Dawn v2 + tokens | BRAND §5, `product/tokens/colors.*` |
@@ -21,8 +21,6 @@
 
 ## Next up
 1. **Character sheet follow-ups** (v2 is done; see `character-sheet-v2.html`):
-   - owner picks the launch set of appearance options (the sheet marks a suggested set);
-   - the Back item slot needs a turned or over-the-shoulder design, since front-on it only shows straps;
    - re-cut the season pass prototype with the new poses (`build_season_pass_v2.py` reads `poses/png/`, so a rebuild picks them up).
 2. Still open in the brand: final sound files, Jiko sprite high-res pass (an illustrator redraws the v2 masters), and real per-item reward art for production (the prototype shares 24 icons). Locked: Spark gem, Season 1 "First Light", the pass screen v2 design, pass behaviour, motion and sound specs (BRAND §5.6, §8–10).
 3. Then: tech stack and build.

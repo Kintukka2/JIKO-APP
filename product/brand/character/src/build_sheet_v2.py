@@ -25,11 +25,11 @@ PARTS = [
     ("head", "Head feature", "Trailblazer", "trailblazer", [("short", "Short ruff"), ("tuft", "Crown tuft"), ("frost", "Frost mane"), ("none", "No mane")]),
 ]
 DEFAULT = {"eyes": "Glossy brown", "cheeks": "Soft ovals", "markings": "None", "mouth": "Curved smile", "belly": "Light chest", "head": "Snow mane"}
-PICK = {"eyes": {"default", "amber", "sparkle"}, "cheeks": {"default", "hearts", "freckles"}, "markings": {"default", "crown", "brows"},
-        "mouth": {"default", "teeth", "o"}, "belly": {"default", "heart", "bib"}, "head": {"default", "short", "tuft", "frost"}}
+PICK = {k: set() for k in DEFAULT}   # owner: every option ships at launch
 ITEMS = [("outfit", "Outfit"), ("top", "Top"), ("bottom", "Bottom"), ("hat", "Hat"), ("eyewear", "Eyewear"), ("neck", "Neck"),
          ("shoes", "Shoes"), ("held", "Held item"), ("back", "Back"), ("hair", "Hair"), ("aura", "Aura"), ("pal", "Pal")]
-WEAK = {"back"}
+WEAK = set()
+BACK = [("back-wings", "Wings"), ("back-cape", "Cape"), ("back", "Backpack")]
 
 pose = lambda st: R / f"reference/masters-v2/{st}.png"
 
@@ -45,6 +45,7 @@ for key, name, stage, st, opts in PARTS:
     parts += f'<section class="part"><header><h3>{name}</h3><span>Unlocks at {stage}</span></header><div class="ops">{cells}</div></section>'
 
 items = "".join(f'<figure class="it{" weak" if k in WEAK else ""}"><img src="{uri(R / f"items/{k}.webp", 360)}" alt="{n} slot test"><figcaption><b>{i + 1}</b> {n}</figcaption></figure>' for i, (k, n) in enumerate(ITEMS))
+back = "".join(f'<figure class="it"><img src="{uri(R / f"items/{k}.webp", 360)}" alt="Back slot: {n}"><figcaption>{n}</figcaption></figure>' for k, n in BACK)
 allimg = uri(R / "items/all.webp", 640)
 scale = "".join(f'<figure><img src="{uri(R / f"items/scale/{k}.webp", 360)}" alt="{n} in hat and scarf"><figcaption>{n}</figcaption></figure>' for k, n, d in STAGES)
 
@@ -53,7 +54,7 @@ b64 = lambda f: base64.b64encode(f.read_bytes()).decode()
 fonts = "".join(f"@font-face{{font-family:{n};src:url(data:font/woff2;base64,{b64(F / f'{n}-Variable.woff2')}) format('woff2');font-weight:100 900;font-display:block}}" for n in ("Mallow", "Beacon"))
 html = (pathlib.Path(__file__).parent / "sheet_v2.template.html").read_text().replace("{{FONTS}}", fonts)
 html = html.replace("{{HERO}}", hero).replace("{{FURHEAD}}", furhead).replace("{{FUR}}", fur).replace("{{PARTS}}", parts) \
-           .replace("{{ITEMS}}", items).replace("{{ALL}}", allimg).replace("{{SCALE}}", scale)
+           .replace("{{ITEMS}}", items).replace("{{ALL}}", allimg).replace("{{BACK}}", back).replace("{{SCALE}}", scale)
 out = R / "character-sheet-v2.html"
 out.write_text(html)
 print(out, round(out.stat().st_size / 1e6, 2), "MB")

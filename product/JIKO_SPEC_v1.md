@@ -236,7 +236,7 @@ The Jiko editor has two tabs: **Items** and **Appearance**. Jiko is drawn **fron
 | 6 | Neck | Necklaces, scarves, bow ties |
 | 7 | Shoes | |
 | 8 | Held item | Off-hand item, e.g. lantern, book, flower |
-| 9 | Back | Capes, wings, backpacks |
+| 9 | Back | Capes, wings, backpacks. Always worn **behind** the body and peeks out past the shoulders and sides: subtle from the front but clearly there (wing tips, cape edges and clasp, backpack straps) |
 | 10 | Hair | |
 | 11 | Aura | Sparkles and ambient effects |
 | 12 | Pal | Companion creature that follows Jiko (§6.7) |
@@ -611,3 +611,4 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 40 | Season pass: behaviour, states, motion and sound locked via prototype; high-fidelity visual design still to come |
 | 41 | Bonus check-ins shown as **Afterglow tiers 61–66** on the main track (no separate row); pass v2 design proposed (BRAND §8) |
 | 42 | Tiers advance only when the user taps **Step forward** after opening the app (one step per day, not banked). Level packs become **Skip ahead**: +5 for $2.99, +10 for $4.99 |
+| 43 | Jiko character v2 locked: four life-stage masters in the expressions-sheet style (BRAND §2). All 24 appearance options ship at launch. Back items always peek out from behind the body |
