@@ -52,6 +52,7 @@ In both cases, one monkey stepped out of her comfort zone, tried something new, 
 5. **Real hands.** They are a selling point: Jiko can hold items, wave and high-five.
 6. **One silhouette family.** Each life stage is clearly the same character, getting bigger and fluffier.
 7. **Built for dressing up.** The body proportions must support all 12 Item slots without redrawing the base for each item.
+8. **Back items peek from behind.** Capes, wings and backpacks sit behind the body and peek out past the shoulders and sides. They are subtle from the front but always visibly there, and never cover Jiko.
 
 ### Life stages
 
@@ -62,11 +63,16 @@ In both cases, one monkey stepped out of her comfort zone, tried something new, 
 | **Wanderer** (adolescent) | 30 | Longer limbs, on all fours, curious posture |
 | **Trailblazer** (adult) | 66 | Fully grown, with the full snowy-white mane (head feature unlocks) |
 
-**Master poses (in-app sprites):** `product/brand/character/poses/`. These are the four characters cut **directly from the original life-stage sheet** (the poses and style the owner chose), on transparent backgrounds:
-- `png/jiko-<stage>.png`: full-resolution cutout (upscaled 4x from the sheet)
-- `png/jiko-<stage>-1024.png` / `-512.png`: square canvases, bottom-aligned
+**Master poses (in-app sprites), v2, locked:** `product/brand/character/poses/`. The four stages were redrawn in the expressions-sheet style (same face, flat fur, mitten paws with pink toe-bean pads) and picked by the owner over seven rounds. Sources: `reference/masters-v2/<stage>.png` (cream background).
+- **Snowdrop:** big head, sitting low with both paws on the ground; large eyes with a thin white rim.
+- **Scamp:** sitting and waving one paw.
+- **Wanderer:** sturdier, bigger belly, on all fours with one paw raised; a lighter tan ruff that previews Trailblazer's mane.
+- **Trailblazer:** broad and sitting, with the full snowy-white mane, the same heart-shaped face and one pink paw pad showing.
+- `png/jiko-<stage>.png`: tight cut-out on transparency; `png/jiko-<stage>-1024.png` / `-512.png`: square canvases, bottom-aligned (`src/cutout.py`).
 - In the app, scale each to its true height relative to Trailblazer: **Snowdrop 38%, Scamp 55%, Wanderer 70%, Trailblazer 100%**.
-- They are raster, not vector: auto-tracing lost the soft fur texture. For crisp high-resolution versions later, an illustrator redraws them (or they're upscaled) using these as the exact reference.
+- Raster, not vector. For crisp high-resolution versions, an illustrator redraws them using these as the exact reference. The v1 poses are archived in `archive/poses-v1/`.
+
+**Character sheet v2:** `product/brand/character/character-sheet-v2.html` shows every fur colour (`appearance/body-colour/`), the six appearance parts with four options each, **all shipping at launch** (`appearance/<part>/`) the 12 item-slot fit tests, three Back slot examples (wings, cape, backpack) and a scale test (`items/`), all built from the v2 masters.
 
 Earlier reference art: `product/brand/character/reference/life-stages.png` (the 4 stages are Snowdrop, Scamp, Wanderer and Trailblazer from that sheet; ignore Snowball and Climber, which were cut).
 

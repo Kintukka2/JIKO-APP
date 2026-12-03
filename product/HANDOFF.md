@@ -8,6 +8,7 @@
 | Market research (≈250 apps, store datasets) | `research/` |
 | Product spec v1: loop, Fear Forecast, quests, Jiko, home, season pass, economy, data model | `product/JIKO_SPEC_v1.md` |
 | Jiko = Japanese snow monkey; 4 life stages Snowdrop → Scamp → Wanderer → Trailblazer; core look = expressions sheet | Spec §6, BRAND §2, `product/brand/character/reference/` |
+| Character sheet v2: 4 life-stage masters redrawn in the expressions-sheet style and locked (Snowdrop 18, Scamp 5, Wanderer 24, Trailblazer 14), cut-out poses, 6 fur colours, 24 appearance options across 6 parts (all ship at launch), 12 item-slot fit tests, Back slot examples (wings, cape, backpack: back items peek from behind) + scale test | BRAND §2, `product/brand/character/character-sheet-v2.html` (source in `character/src/`), masters in `character/reference/masters-v2/`, old poses in `character/archive/poses-v1/` |
 | Tagline: "Every brave tradition started with one monkey who went first." | BRAND §1 |
 | Art style: Finch-style flat 2D, front-on | BRAND §4 |
 | Colour: Onsen Dawn v2 + tokens | BRAND §5, `product/tokens/colors.*` |
@@ -16,14 +17,12 @@
 | Season pass screen v2 (signed off): living sunrise sky, single track with Afterglow tiers 61–66, rarity backdrops and gems, CLAIM/UNLOCK footers on the tiles, border beam on claimable tiles, daily **Step forward** button, **Skip ahead** sheet (+5 $2.99 / +10 $4.99), Plus sheet | BRAND §8, spec §8 and decisions #41–43, `product/brand/prototypes/season-pass-v2.html` (source in `prototypes/src/`), reward icons in `product/brand/rewards/` |
 
 ## Image generation
-`GEMINI_API_KEY` is set in the "Mobile" environment, but **API image generation needs billing enabled** (the free tier gives image models zero quota). Until billing is on, either the owner runs prompts manually in the Gemini app, or (with the owner's approval) Figma's `generate_image` / `generate_vector_illustration` are used. Note: Figma is the owner's work account (WiseTech Global organisation); the exploration file "JIKO Logo Exploration" lives in its drafts. Picked art is converted to vector by auto-tracing (`pip install vtracer`), never by hand-coding SVG. Old vector sketches are archived in `product/brand/archive/`.
+`GEMINI_API_KEY` is set in the "Mobile" environment and **billing is on**, so API image generation works. Helper: `product/brand/character/src/gem.py OUT PROMPT REF...` (model via `GM`; `gemini-3-pro-image-preview` for new art and faithful edits, `gemini-2.5-flash-image` drifts on small edits). Running more than ~8 jobs at once hits rate limits: rerun failures one at a time. Never print the key. Picked art is converted to vector by auto-tracing (`pip install vtracer`), never by hand-coding SVG. Old vector sketches are archived in `product/brand/archive/`.
 
 ## Next up
-1. **Jiko character sheet**, starting from the logo master (`product/brand/logo/source/icon-a-original.png`, `lockup-peek-original.png`). Deliver:
-   - ~~the 4 life stages as master poses~~ done: `product/brand/character/poses/`
-   - the 7 appearance parts (body colour, eyes, cheeks, markings, mouth, belly, head feature)
-   - Item-slot fit tests (outfit, hat, back, held item)
-2. Still open in the brand: final sound files, Jiko sprite high-res pass, and real per-item reward art for production (the prototype shares 24 icons). Locked: Spark gem, Season 1 "First Light", the pass screen v2 design, pass behaviour, motion and sound specs (BRAND §5.6, §8–10).
+1. **Character sheet follow-ups** (v2 is done; see `character-sheet-v2.html`):
+   - re-cut the season pass prototype with the new poses (`build_season_pass_v2.py` reads `poses/png/`, so a rebuild picks them up).
+2. Still open in the brand: final sound files, Jiko sprite high-res pass (an illustrator redraws the v2 masters), and real per-item reward art for production (the prototype shares 24 icons). Locked: Spark gem, Season 1 "First Light", the pass screen v2 design, pass behaviour, motion and sound specs (BRAND §5.6, §8–10).
 3. Then: tech stack and build.
 
 ## Working preferences
