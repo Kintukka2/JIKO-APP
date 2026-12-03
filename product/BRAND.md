@@ -310,6 +310,8 @@ Top-right corner rule: a lock means locked; an empty corner means it's yours. Th
 
 Jiko's speech bubble follows the selected tile: claimed items get their item line ("It'll look perfect in the hut."), CLAIM tiles "Ooh, that one's ready for us!", UNLOCK tiles "Plus would open that one up.", future tiles how many check-ins away they are.
 
+**Speech bubble:** a cream bubble anchored just above Jiko's head with a tail pointing down at him; it grows out of the tail when Jiko speaks. One line at a time: a new line replaces the old one (rapid taps never stack or flicker), and repeating the same line gives the bubble a small nudge instead. It rests (fades out) after about 4–6 seconds so the scene stays clean. Tap the bubble to dismiss it; tap Jiko (or focus him and press Enter) and he hops and says a friendly line. The bubble is a polite live region, so screen readers announce what Jiko says.
+
 Gem amounts are stroked game numerals (white with an ink outline), on the tile and in the showcase ("×75"), never in a pill.
 
 **Feedback moments:**

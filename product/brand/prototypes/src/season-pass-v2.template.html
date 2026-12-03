@@ -71,8 +71,16 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 @keyframes breathe{50%{transform:scaleY(1.025) scaleX(.99)}}
 .jiko.hop{animation:hop .6s var(--spring)}
 @keyframes hop{0%{transform:none}25%{transform:translateY(4px) scale(1.05,.94)}55%{transform:translateY(-22px) scale(.96,1.05)}80%{transform:translateY(2px) scale(1.03,.97)}100%{transform:none}}
-.say{position:absolute;left:16px;top:14px;max-width:158px;background:#fffcf8;color:var(--ink);font:600 13px/1.3 Beacon;padding:8px 11px;border-radius:14px 14px 14px 4px;box-shadow:0 6px 18px rgba(19,36,42,.18);transform-origin:0 100%;transition:opacity .2s,transform .25s var(--spring)}
-.say.out{opacity:0;transform:scale(.85)}
+.jiko{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40px}
+.jiko:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* speech bubble: sits just above Jiko's head, tail points down at him; grows out of the tail */
+.say{position:absolute;left:12px;bottom:146px;z-index:3;width:max-content;max-width:164px;background:#fffcf8;color:var(--ink);font:600 13.5px/1.32 Beacon;padding:9px 13px 10px;border-radius:18px;
+ box-shadow:0 3px 0 rgba(19,36,42,.10),0 10px 22px -6px rgba(19,36,42,.35);transform-origin:56px calc(100% + 10px);cursor:pointer;-webkit-tap-highlight-color:transparent;
+ transition:opacity .18s ease,transform .32s var(--spring)}
+.say::after{content:"";position:absolute;left:46px;bottom:-9px;width:20px;height:11px;background:inherit;clip-path:path("M0 0H20C15 1 12 4 9 11 8 5 4 1 0 0Z")}
+.say.out{opacity:0;transform:translateY(6px) scale(.82);transition-duration:.14s,.16s;pointer-events:none}
+.say.nudge{animation:sayNudge .38s var(--spring)}
+@keyframes sayNudge{40%{transform:scale(1.06)}}
 .show{position:absolute;right:10px;bottom:6px;width:226px;height:226px;perspective:600px;cursor:grab}
 .halo{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--rc) 60%,#fff) 0%,color-mix(in oklab,var(--rc) 30%,transparent) 45%,transparent 72%);transition:--rc .5s}
 .rays{position:absolute;inset:-30px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in oklab,var(--rc) 45%,transparent) 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 75%);mask:radial-gradient(closest-side,#000 25%,transparent 75%);animation:spin 24s linear infinite;opacity:0;transition:opacity .5s}
@@ -405,8 +413,8 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
  </div>
 
  <div class="stage">
-  <div class="jiko" id="jiko"><img src="__JIKO__" alt="Jiko"></div>
-  <div class="say" id="say">Morning! Look how high we've climbed.</div>
+  <div class="jiko" id="jiko" role="button" tabindex="0" aria-label="Say hi to Jiko"><img src="__JIKO__" alt="Jiko"></div>
+  <div class="say" id="say" role="status" aria-live="polite" title="Tap to dismiss">Morning! Look how high we've climbed.</div>
   <div class="show" id="show" data-rar="common">
    <div class="rays"></div><div class="halo"></div><div class="plinth"></div>
    <div class="item" id="item"><div class="bob"><img id="itemimg" alt=""></div></div>
@@ -536,9 +544,20 @@ const stackHTML=(list,n,total)=>{const shown=list.slice(0,n),rest=total-shown.le
 const pickShow=e=>{const rk={legendary:0,epic:1,rare:2,common:3};return e.filter(d=>!d.gems).sort((a,b)=>rk[a.rar]-rk[b.rar]||b.t-a.t)};
 const status=d=>d.t>st.tier?(open(d)?"future":"futurelock"):(!open(d)?"locked":st.claimed.has(d.t)?"claimed":"claimable");
 const art=d=>I[d.icon];
-const say=(t)=>{const s=$("say");s.classList.add("out");setTimeout(()=>{s.textContent=t;s.classList.remove("out")},RM?0:180)};
+/* Jiko's speech bubble: one line at a time, newest wins (no flicker on rapid taps), rests after a while so the scene stays clean */
+let sayT=0,sayRest=0;
+const say=(t,hold)=>{const s=$("say");clearTimeout(sayT);clearTimeout(sayRest);
+ const show=()=>{s.textContent=t;s.classList.remove("out");sayRest=setTimeout(()=>s.classList.add("out"),hold||Math.max(4200,t.length*110))};
+ if(s.classList.contains("out")||RM)show();
+ else if(s.textContent===t){s.classList.remove("nudge");void s.offsetWidth;s.classList.add("nudge");sayRest=setTimeout(()=>s.classList.add("out"),4200)}
+ else{s.classList.add("out");sayT=setTimeout(show,150)}};
+const PET=["Hi! Ready for today?","Hehe, that tickles!","Every step counts.","Look how high we are!","We're a good team, you and me.","I like it up here."];let petI=0;
+sayRest=setTimeout(()=>$("say").classList.add("out"),6500);
 const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600);$("live").textContent=t};
 const hop=()=>{const j=$("jiko");j.classList.remove("hop");void j.offsetWidth;j.classList.add("hop")};
+{const j=$("jiko"),pet=()=>{hop();sfx("sel");haptic(10);say(PET[petI++%PET.length])};
+ j.onclick=pet;j.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pet()}};
+ $("say").onclick=()=>{clearTimeout(sayRest);$("say").classList.add("out")}}
 const LOCKB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8.2a4 4 0 0 1 8 0V11" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round"/><rect x="3.5" y="9" width="17" height="13.5" rx="4.4" fill="#fff"/><path d="M8 11V8.2a4 4 0 0 1 8 0V11" fill="none" stroke="#2a1e1a" stroke-width="2.6" stroke-linecap="round"/><rect x="5.2" y="10.7" width="13.6" height="10.1" rx="3" fill="#2a1e1a"/><circle cx="12" cy="14.9" r="1.7" fill="#ffd877"/><path d="M12 15.4v2.4" stroke="#ffd877" stroke-width="1.9" stroke-linecap="round"/></svg>';
 const LOCK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
