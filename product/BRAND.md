@@ -262,11 +262,12 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 **Layout, top to bottom:**
 - **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
 - **Showcase** (TFT): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
-- **Reward line:** the item name (Mallow 24) over a small rarity diamond and the rarity word in its colour ("Legendary"). No type label: the art has to say what the item is. On the right, a quiet status in text: "Ready", "Collected" (teal check), "Plus" (lock) or "In N days" (clock). There is no action button: the tile is the button.
-- **Season progress card** (dark onsen card, dusk purple in the Afterglow). Three rows:
-  1. A sun icon and "Tier 36" on the left, and a gold **Skip ahead** button (fast-forward icon plus words, so it says what it does) on the right.
-  2. A gold bar labelled "36 / 60" (the Afterglow counts "2 / 6").
-  3. The daily step. When today's step is open, a persimmon **Take the next step** button fills the row: a paw icon on an ink tile, a "→ 37" chip, a shine sweep, and a small hop every few seconds. Tapping it moves Jiko one tier along the track. Once the step is taken, the row becomes a dashed "✓ Step taken · Next in 13h 53m" slot of the same height, so nothing jumps.
+- **Reward line:** just the item name (Mallow 24) followed by a faceted rarity gem in the rarity colour: sage for Common, teal for Rare, rose for Epic, gold for Legendary, lilac for Afterglow. The gem pops when the rarity changes. There's no rarity word, type label or status text: the art says what the item is, and the tile shows its state.
+- **Season progress card** (dark onsen card, dusk purple in the Afterglow). No icon and no title, just two rows:
+  1. A gold bar labelled "20 / 60" (the Afterglow counts "2 / 6").
+  2. Two buttons, split about 2/3 to 1/3:
+     - **Step forward:** persimmon, with a paw icon on an ink tile, a shine sweep, and a small hop every few seconds. Tapping it moves Jiko one tier along the track. Once today's step is taken, this slot becomes a dashed "✓ Next step in 13h 53m" slot of the same size, so nothing jumps.
+     - **Skip:** gold, with a fast-forward icon. It opens the Skip ahead sheet, and is hidden from tier 60 onwards, when Step forward takes the full row.
 - **Skip ahead sheet** (same bottom sheet as Plus, tailored to skipping):
   - Title "Skip ahead", with the line "Jiko knows a shortcut up the mountain".
   - A route line from the current tier to the target tier: a marching dashed trail with Jiko hiking along it.

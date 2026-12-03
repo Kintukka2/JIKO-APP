@@ -313,7 +313,7 @@ Stat milestones unlock new **slots and rooms**. That is how real-world bravery g
 
 ### 8.1 Structure (TFT-style single track)
 - **Season length:** 66 days.
-- **Track:** **60 tiers on one shared track.** You gain one tier per day you check in. Opening the app unlocks that day's step, and you tap **Take the next step** to move Jiko up one tier; tiers never advance on their own. A missed day's step is not banked (a day runs on local time and rolls over at 4:00 am).
+- **Track:** **60 tiers on one shared track.** You gain one tier per day you check in. Opening the app unlocks that day's step, and you tap **Step forward** to move Jiko up one tier; tiers never advance on their own. A missed day's step is not banked (a day runs on local time and rolls over at 4:00 am).
 - **Grace:** 6 missed days still allow a full completion.
 - **Free users:** tiers **4, 8, 12 … 60** are open to them (**15 rewards**). All other tiers show the reward with a 🔒 lock.
 - **Premium users:** **every tier is open (60 rewards).**
@@ -609,4 +609,4 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 39 | Season 1 name: **First Light** |
 | 40 | Season pass: behaviour, states, motion and sound locked via prototype; high-fidelity visual design still to come |
 | 41 | Bonus check-ins shown as **Afterglow tiers 61–66** on the main track (no separate row); pass v2 design proposed (BRAND §8) |
-| 42 | Tiers advance only when the user taps **Take the next step** after opening the app (one step per day, not banked). Level packs become **Skip ahead**: +5 for $2.99, +10 for $4.99 |
+| 42 | Tiers advance only when the user taps **Step forward** after opening the app (one step per day, not banked). Level packs become **Skip ahead**: +5 for $2.99, +10 for $4.99 |
