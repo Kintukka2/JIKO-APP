@@ -19,7 +19,7 @@ FUR = [("classic", "Classic"), ("snow", "Snow"), ("honey", "Honey"), ("frost", "
 PARTS = [
     ("eyes", "Eyes", "Scamp", "scamp", [("almond", "Almond"), ("amber", "Amber"), ("green", "Moss green"), ("sparkle", "Sparkle")]),
     ("cheeks", "Cheeks", "Scamp", "scamp", [("rosy", "Rosy"), ("hearts", "Hearts"), ("freckles", "Freckles"), ("none", "None")]),
-    ("markings", "Markings", "Wanderer", "wanderer", [("crown", "Crown patch"), ("brows", "Brow tufts"), ("socks", "Light paws"), ("stripe", "Dark shoulders")]),
+    ("markings", "Markings", "Wanderer", "wanderer", [("crown", "Crown patch"), ("brows", "Brow tufts"), ("socks", "Light paws"), ("stripe", "Dark saddle")]),
     ("mouth", "Mouth", "Wanderer", "wanderer", [("teeth", "Tiny teeth"), ("o", "Little o"), ("open", "Big grin"), ("blep", "Blep")]),
     ("belly", "Belly", "Wanderer", "wanderer", [("oval", "Oval"), ("heart", "Heart"), ("bib", "Snow bib"), ("none", "Plain")]),
     ("head", "Head feature", "Trailblazer", "trailblazer", [("short", "Short ruff"), ("tuft", "Crown tuft"), ("frost", "Frost mane"), ("none", "No mane")]),
@@ -31,9 +31,10 @@ ITEMS = [("outfit", "Outfit"), ("top", "Top"), ("bottom", "Bottom"), ("hat", "Ha
          ("shoes", "Shoes"), ("held", "Held item"), ("back", "Back"), ("hair", "Hair"), ("aura", "Aura"), ("pal", "Pal")]
 WEAK = {"back"}
 
-pose = lambda st: R / f"poses/png/jiko-{st}-1024.png"
+pose = lambda st: R / f"reference/masters-v2/{st}.png"
 
-hero = "".join(f'<figure class="st st-{k}"><img src="{uri(pose(k), 520, True)}" alt="{n}"><figcaption><b>{n}</b> {d}</figcaption></figure>' for k, n, d in STAGES)
+tight = lambda st: R / f"poses/png/jiko-{st}.png"
+hero = "".join(f'<figure class="st st-{k}"><img src="{uri(tight(k), 560, True)}" alt="{n}"><figcaption><b>{n}</b> {d}</figcaption></figure>' for k, n, d in STAGES)
 fur = "".join(f'<tr><th scope="row">{n}</th>' + "".join(f'<td><img src="{uri(R / f"appearance/body-colour/{k}-{c}.webp", 220, True)}" alt="{n}, {cn} fur"></td>' for c, cn in FUR) + "</tr>" for k, n, d in STAGES)
 furhead = "".join(f"<th>{cn}</th>" for c, cn in FUR)
 
@@ -47,7 +48,10 @@ items = "".join(f'<figure class="it{" weak" if k in WEAK else ""}"><img src="{ur
 allimg = uri(R / "items/all.webp", 640)
 scale = "".join(f'<figure><img src="{uri(R / f"items/scale/{k}.webp", 360)}" alt="{n} in hat and scarf"><figcaption>{n}</figcaption></figure>' for k, n, d in STAGES)
 
-html = (pathlib.Path(__file__).parent / "sheet_v2.template.html").read_text()
+F = R.parent / "fonts"
+b64 = lambda f: base64.b64encode(f.read_bytes()).decode()
+fonts = "".join(f"@font-face{{font-family:{n};src:url(data:font/woff2;base64,{b64(F / f'{n}-Variable.woff2')}) format('woff2');font-weight:100 900;font-display:block}}" for n in ("Mallow", "Beacon"))
+html = (pathlib.Path(__file__).parent / "sheet_v2.template.html").read_text().replace("{{FONTS}}", fonts)
 html = html.replace("{{HERO}}", hero).replace("{{FURHEAD}}", furhead).replace("{{FUR}}", fur).replace("{{PARTS}}", parts) \
            .replace("{{ITEMS}}", items).replace("{{ALL}}", allimg).replace("{{SCALE}}", scale)
 out = R / "character-sheet-v2.html"

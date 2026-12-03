@@ -1,0 +1,133 @@
+<title>Jiko Character Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday: a studio model sheet pinned up for sign-off
+   IDEA the animator's model sheet: the four locked stages on one snow line, then every swappable part laid out like a turnaround
+   PICTURE the life-stage lineup at true relative height, standing on a snowy ground band
+   COLOUR Onsen Dawn: snow #fffcf8 ground, ink #2a1e1a, persimmon #f2803c for picks, teal #2ba8a0 for locked; onsen night in dark mode
+   TYPE Mallow (display) + Beacon (text), the brand pair
+   LAYOUT laptop: title and lede across the top, lineup full width below; parts as rows of five; phone: same order, rows scroll sideways */
+{{FONTS}}
+:root{color-scheme:light dark;--bg:light-dark(#fffcf8,#13242a);--surface:light-dark(#fff,#1b3037);--alt:light-dark(#fff4ea,#172c33);--line:light-dark(#ede4dc,#2c474f);--ink:light-dark(#2a1e1a,#f4ede6);--muted:light-dark(#6b5a52,#afc0c0);--per:#f2803c;--perd:light-dark(#c25a1c,#f2a066);--teal:light-dark(#1b7f78,#5cc9c0);--snow:light-dark(#eef4f6,#1f3a43);--card:#fdf6ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Beacon,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--alt)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Mallow,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 10px;max-width:68ch}
+.lede{font-size:17px;color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font:700 14px Beacon;white-space:nowrap}
+.chip b{font:800 15px Mallow;color:var(--teal)}
+/* hero lineup */
+.lineup{position:relative;display:grid;grid-template-columns:.39fr .45fr .59fr .88fr;align-items:end;gap:clamp(4px,2vw,28px);height:clamp(280px,40vw,480px);padding:0 clamp(8px,2vw,24px) 46px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,light-dark(#ffe9d6,#2b3f5c) 0%,light-dark(#fff6ec,#1d3140) 70%)}
+.lineup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;background:var(--snow);border-radius:50% 50% 0 0/28px 28px 0 0}
+.st{position:relative;z-index:1;margin:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.st img{display:block;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 0 #00000012)}
+.st-snowdrop img{height:38%}.st-scamp img{height:55%}.st-wanderer img{height:70%}.st-trailblazer img{height:100%}
+.st figcaption{position:absolute;bottom:-38px;left:0;right:0;text-align:center;font-size:14px;color:var(--muted);white-space:nowrap}
+.st figcaption b{display:block;font:800 17px/1.1 Mallow;color:var(--ink)}
+/* tables and grids */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:8px;margin:0 -8px;min-width:640px;width:calc(100% + 16px)}
+th{font:800 15px Mallow;text-align:center;padding:2px}
+th[scope=row]{text-align:left;width:110px}
+td{background:var(--card);border-radius:16px;padding:6px;text-align:center}
+td img{width:100%;max-width:170px;aspect-ratio:1;object-fit:contain;display:block;margin:0 auto}
+.part{margin-top:26px}
+.part header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.part header span{font-size:14px;color:var(--muted)}
+.ops,.its{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.its{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0}
+.op,.it{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 6px 10px}
+.op img,.it img{width:100%;aspect-ratio:1;object-fit:contain;display:block;border-radius:13px;background:var(--card)}
+.op figcaption,.it figcaption{font-size:14px;font-weight:700;padding:8px 4px 0;line-height:1.3}
+.op figcaption i{font-style:normal;font-weight:400;color:var(--muted)}
+.it figcaption b{font:800 15px Mallow;color:var(--perd);margin-right:4px}
+.weak{border:2px dashed var(--line)}
+.weak figcaption::after{content:" (needs a back view)";font-weight:400;color:var(--muted)}
+.pick{border:2px solid var(--per);box-shadow:0 3px 0 color-mix(in srgb,var(--per) 45%,transparent)}
+.pick::after{content:"Launch pick";position:absolute;top:12px;left:12px;height:22px;padding:0 9px;border-radius:99px;background:var(--per);color:#2a1e1a;font:800 12px/22px Mallow}
+.key{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;color:var(--muted);margin-top:6px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--per)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:30px}
+.big{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:8px}
+.big img{width:100%;display:block;border-radius:16px;background:var(--card)}
+.scale{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;margin-top:10px}
+.scale figure{text-align:center;font-size:14px;font-weight:700}
+.scale img{width:100%;aspect-ratio:1;object-fit:contain;display:block;border-radius:14px;background:var(--card);margin-bottom:6px}
+ul{margin:6px 0 0;padding-left:20px;max-width:70ch}li{margin-bottom:6px}
+.foot{font-size:14px;color:var(--muted)}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:900px){.ops{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.ops>*{scroll-snap-align:start}.its{grid-template-columns:repeat(3,minmax(0,1fr))}.duo{grid-template-columns:1fr}}
+@media(max-width:600px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:1fr}.facts{justify-content:flex-start}.its{grid-template-columns:repeat(2,minmax(0,1fr))}.lineup{padding-bottom:50px}.st figcaption{font-size:12px}.st figcaption b{font-size:14px}.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Jiko character sheet v2</h1>
+    <p class="lede">The four life stages, redrawn in the expressions-sheet style and locked. Below them, every fur colour, appearance option and item slot, built from those same masters.</p>
+   </div>
+   <div class="facts"><span class="chip"><b>4</b> stages locked</span><span class="chip"><b>6</b> fur colours</span><span class="chip"><b>24</b> appearance options</span><span class="chip"><b>12</b> item slots</span></div>
+  </div>
+  <div class="lineup" role="img" aria-label="Snowdrop, Scamp, Wanderer and Trailblazer side by side at their in-app heights: 38, 55, 70 and 100 percent">{{HERO}}</div>
+  <p class="foot" style="margin-top:12px">Shown at in-app height relative to Trailblazer: Snowdrop 38%, Scamp 55%, Wanderer 70%, Trailblazer 100%.</p>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Fur colours</h2>
+  <p>A pixel recolour of each master: only fur changes, while the face, ears and Trailblazer's snow mane (its own Head feature part) stay as drawn. Classic is the default; Snow, Honey and Frost ship at launch; Charcoal and Cocoa unlock later.</p>
+  <div class="scroll"><table><thead><tr><th></th>{{FURHEAD}}</tr></thead><tbody>{{FUR}}</tbody></table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Appearance parts</h2>
+  <p>Six parts, each shown on the stage where it unlocks: the default first, then four options. Highlighted tiles are the suggested launch set; the rest stay in the bank for later drops.</p>
+  <div class="key"><span>Launch pick</span></div>
+  {{PARTS}}
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Item slot fit tests</h2>
+  <p>One test item per slot on Scamp, to prove the body takes all twelve slots without redrawing the base. Back items are the one weak spot: front-on, a backpack only shows as straps, so that slot needs a turned pose or a peek-over-the-shoulder design.</p>
+  <div class="its">{{ITEMS}}</div>
+  <div class="duo">
+   <div>
+    <h3>Everything at once</h3>
+    <p class="foot">Hoodie, shorts, boots, scarf, beanie and backpack together: the slots layer without fighting each other.</p>
+    <div class="big"><img src="{{ALL}}" alt="Scamp wearing a hoodie, shorts, boots, scarf, beanie and backpack together"></div>
+   </div>
+   <div>
+    <h3>One item, every stage</h3>
+    <p class="foot">The same beanie and scarf on each life stage: items must scale with the body.</p>
+    <div class="scale">{{SCALE}}</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>How this was made</h2>
+  <ul>
+   <li>Masters: generated from the expressions sheet (<code>reference/expressions.png</code>), picked over seven rounds, and kept in <code>reference/masters-v2/</code>. Cut-outs are in <code>poses/png/</code>; the previous poses are archived in <code>archive/poses-v1/</code>.</li>
+   <li>Fur colours: <code>src/body_colour.py</code>. Parts and items: reference-based edits of the masters, <code>src/generate_sheet.py</code>. This page: <code>src/build_sheet_v2.py</code>.</li>
+   <li>All art is raster. For crisp high-resolution sprites, an illustrator redraws the masters using these as the exact reference.</li>
+  </ul>
+ </div>
+</section>

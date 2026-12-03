@@ -4,17 +4,17 @@ The outputs were converted to WebP into appearance/<part>/ and items/."""
 import subprocess,os,sys,concurrent.futures as cf
 import pathlib
 ROOT=pathlib.Path(__file__).resolve().parent.parent
-P=str(ROOT/"poses/png/jiko-{}-1024.png")
+P=str(ROOT/"reference/masters-v2/{}.png")   # locked v2 masters, cream background
 GEM=str(ROOT/"src/gem.py")
 OUT=pathlib.Path(os.environ.get("OUT","gen"));OUT.mkdir(exist_ok=True)
 BASE=("Edit this image of Jiko, a cute Japanese snow monkey mascot. Keep the exact same character, pose, proportions, camera, framing, "
- "soft flat 2D painted style and fur colour. Keep the face exactly as it is unless told otherwise: heart-shaped pink face, curved smile, two tiny nose dots, "
- "big glossy dark-brown eyes with white highlights, soft pink blush. Plain flat cream background (#fdf6ee), no text. Only change: ")
+ "clean flat 2D vector style (smooth fur shapes, soft subtle shading, no outlines) and fur colour. Keep the face exactly as it is unless told otherwise: heart-shaped pink face, curved smile, two tiny nose dots, "
+ "the same dark-brown eyes with the same white highlights, both eyes identical, soft pink blush. Plain flat cream background (#fdf6ee), no text. Only change: ")
 J={
 # appearance parts
 "eyes-amber":("scamp","make the eyes warm amber-brown irises with a darker pupil and the same white highlights, same size and shape."),
 "eyes-sparkle":("scamp","make the eyes extra sparkly: same size, with three white highlights each and a tiny star-shaped glint."),
-"eyes-almond":("scamp","make the eyes a gentle almond shape, slightly narrower and softer, still glossy dark brown with highlights."),
+"eyes-almond":("scamp","make BOTH eyes the same gentle almond shape, slightly narrower ovals tilted up at the outer corners, both eyes identical and open, no eyelashes, still dark brown with the same white highlights."),
 "eyes-green":("scamp","make the eyes soft mossy green irises with dark pupils and the same white highlights."),
 "cheeks-none":("scamp","remove the pink blush ovals from the cheeks completely."),
 "cheeks-rosy":("scamp","make the two soft blush ovals slightly bigger and a warmer rosy pink, same soft flat style with soft edges, not dark."),
@@ -22,8 +22,8 @@ J={
 "cheeks-hearts":("scamp","make each blush a small soft pink heart shape instead of an oval."),
 "markings-crown":("wanderer","add a lighter cream patch of fur on the top of the head, like a little crown."),
 "markings-brows":("wanderer","add two darker brown fur tufts above the eyes on the fur around the face, like eyebrows."),
-"markings-socks":("wanderer","make the fur on the hands and feet a lighter cream colour, same fluffy fur texture and same shape, as if it has natural light-coloured paws. No clothing."),
-"markings-stripe":("wanderer","make the fur on the top of the head and the shoulders a slightly darker warm brown, blending softly into the body fur, a subtle natural fur pattern."),
+"markings-socks":("wanderer","recolour only the four paws (the raised hand and the three feet on the ground) to a soft light cream fur colour, keeping exactly their current shape, size and the pink pad on the raised paw. It is natural fur colour, not gloves or socks, no clothing."),
+"markings-stripe":("wanderer","make the fur on the back and shoulders a darker chocolate brown as one clean flat colour shape with a soft edge, like a saddle; the face, mane and belly stay as they are. Clean flat vector look, no messy texture."),
 "mouth-teeth":("wanderer","change the smile to a wider grin showing two tiny white front teeth."),
 "mouth-o":("wanderer","change the mouth to a small round open 'o' shape, surprised and curious."),
 "mouth-open":("wanderer","change the mouth to a big happy open smile with a little pink tongue inside."),
@@ -49,7 +49,7 @@ J={
 "item-hair":("scamp","add a little top knot of fur on the head tied with a small orange ribbon bow."),
 "item-aura":("scamp","add a soft aura effect: small golden sparkles and gentle glowing light motes floating around the whole body."),
 "item-pal":("scamp","add a tiny round fluffy white snow bunny pal sitting on the ground next to its feet, looking up at it, same art style, about one fifth of its size."),
-"item-all":("scamp","keep the exact same soft flat painted style with no outlines; dress it in a cream hoodie, teal shorts, small red rubber boots, an orange knitted scarf, a teal beanie with orange pompom and a small brown backpack."),
+"item-all":("scamp","keep the exact same clean flat vector style with no outlines; dress it in a cream hoodie, teal shorts, small red rubber boots, an orange knitted scarf, a teal beanie with orange pompom and a small brown backpack."),
 # scale tests: hat + scarf on every stage
 "scale-snowdrop":("snowdrop","add a small teal knitted beanie with an orange pompom and a chunky orange knitted scarf around the neck."),
 "scale-scamp":("scamp","add a small teal knitted beanie with an orange pompom and a chunky orange knitted scarf around the neck."),
@@ -60,7 +60,7 @@ only=sys.argv[1:]
 def run(k):
     st,ch=J[k];out=str(OUT/f"{k}.png")
     if os.path.exists(out) and not only: return k,"skip"
-    r=subprocess.run(["python3",GEM,out,BASE+ch,P.format(st)],capture_output=True,text=True)
+    r=subprocess.run(["python3",GEM,out,BASE+ch,P.format(st)],capture_output=True,text=True,env=dict(os.environ,GM=os.environ.get("GM","gemini-3-pro-image-preview")))
     return k,r.stdout.strip()[-80:]
-with cf.ThreadPoolExecutor(6) as ex:
+with cf.ThreadPoolExecutor(10) as ex:
     for k,res in ex.map(run,only or list(J)): print(k,res)
