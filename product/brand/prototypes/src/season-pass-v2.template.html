@@ -95,7 +95,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 /* ---- sheet ---- */
 .sheet{position:absolute;left:0;right:0;top:344px;bottom:0;z-index:4;background:var(--snow);border-radius:30px 30px 0 0;box-shadow:0 -10px 30px rgba(19,36,42,.16);display:flex;flex-direction:column}
 /* reward line: name + kind on the left, action on the right, one baseline */
-.info{display:flex;align-items:center;gap:14px;padding:18px 20px 0;min-height:76px}
+.info{display:flex;align-items:center;gap:14px;padding:14px 20px 0;min-height:68px}
 .it{flex:1;min-width:0}
 .info h3{font:800 24px/1.1 Mallow;margin:0;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .info p{margin:5px 0 0;font:600 14px/1.25 Beacon;color:var(--mut);display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden}
@@ -115,23 +115,50 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .cta.wait{background:transparent;box-shadow:inset 0 0 0 2px #efe5dc;cursor:default;font:800 15px Mallow!important}
 
 /* season progress: one bar, Finch-style */
-.adv{display:flex;align-items:center;gap:12px;margin:16px 20px 0;padding:12px 12px 12px 14px;border-radius:22px;background:#1d3a40;color:#fff}
-.adv.ag{background:linear-gradient(120deg,#3b2a55,#5a2f4f)}
-.advsun{width:30px;height:30px;flex:none;color:#ffd877}
-.advm{flex:1;min-width:0}
-.advt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}
-.advt b{font:800 16px Mallow;white-space:nowrap}
-.advt span{font:600 12px Beacon;opacity:.75;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pbar{position:relative;height:20px;border-radius:10px;background:#ffffff1f;overflow:hidden}
+.pbar{position:relative;height:18px;border-radius:10px;background:#ffffff1f;overflow:hidden}
 .pbar i{position:absolute;inset:0 auto 0 0;border-radius:10px;background:linear-gradient(90deg,#f2b33d,#ffd877);transition:width .7s var(--ease);box-shadow:inset 0 -3px 0 #0000001a}
 .adv.ag .pbar i{background:linear-gradient(90deg,#ee7c8e,#ffd877)}
 .pbar span{position:absolute;inset:0;display:grid;place-items:center;font:800 12px Mallow;color:#2a1e1a;font-variant-numeric:tabular-nums;mix-blend-mode:normal}
 .pbar span,.pbar span.lt{color:#fff;-webkit-text-stroke:3.5px #1d3a40;paint-order:stroke}
 .adv.ag .pbar span{-webkit-text-stroke-color:#3b2a55}
-.boost{flex:none;width:46px;height:46px;border-radius:15px;border:0;background:linear-gradient(180deg,#ffd877,#f2b33d);box-shadow:0 4px 0 #c48a17;cursor:pointer;display:grid;place-items:center;align-content:center;gap:0;color:#3b2600!important;font:800 11px/1 Mallow!important}
-.boost svg{width:18px;height:18px}
-.boost:active{transform:translateY(3px);box-shadow:0 1px 0 #c48a17}
-.boost[hidden]{display:none}
+.adv{display:grid;gap:9px;margin:14px 20px 0;padding:12px 12px 12px;border-radius:22px;background:#1d3a40;color:#fff;box-shadow:inset 0 2px 0 #ffffff14}
+.adv.ag{background:linear-gradient(120deg,#3b2a55,#5a2f4f)}
+.advh{display:flex;align-items:center;gap:8px;height:32px;padding-left:2px}
+.advsun{width:26px;height:26px;flex:none;color:#ffd877}
+.advh b{font:800 17px Mallow;white-space:nowrap;flex:1}
+.skip{flex:none;height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 10px;border:0;border-radius:11px;cursor:pointer;background:linear-gradient(180deg,#ffe28f,#f6c445);box-shadow:0 3px 0 #c9901d,inset 0 2px 0 #ffffffa0;color:#4a3000!important;font:800 13px Mallow!important;transition:transform .12s}
+.skip svg{width:15px;height:15px}
+.skip:active{transform:translateY(2px);box-shadow:0 1px 0 #c9901d}
+.skip[hidden]{display:none}
+.skip:hover svg{animation:ffn .5s ease-in-out}
+@keyframes ffn{50%{transform:translateX(3px)}}
+.step{position:relative;overflow:hidden;height:48px;border:0;border-radius:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;
+ background:linear-gradient(180deg,#ff9d5c,#f2803c);box-shadow:0 4px 0 #b84d18,inset 0 2px 0 #ffffff59;color:#2a1e1a!important;font:800 16px Mallow!important;transition:transform .12s;animation:stepbob 2.6s ease-in-out infinite}
+.step::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,#ffffff4d 50%,transparent 62%);background-size:250% 100%;animation:sweep 3s ease-in-out infinite;pointer-events:none}
+.step:active{transform:translateY(3px);box-shadow:0 1px 0 #b84d18}
+.step .paw{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#2a1e1a;color:#ffb07a}
+.step .paw svg{width:17px;height:17px}
+.step .to{font:800 12px/1 Mallow;padding:5px 8px;border-radius:8px;background:#2a1e1a24;font-variant-numeric:tabular-nums}
+.step .to::before{content:"→ "}
+.step[hidden]{display:none}
+@keyframes stepbob{0%,80%,100%{transform:none}88%{transform:translateY(-2px)}}
+.step.go .paw{animation:pawgo .5s var(--spring)}
+@keyframes pawgo{40%{transform:translateY(-5px) rotate(-12deg)}}
+.wait{height:48px;border-radius:15px;border:2px dashed #ffffff2e;display:flex;align-items:center;justify-content:center;gap:7px;font:700 14px Beacon;color:#ffffffc7;font-variant-numeric:tabular-nums}
+.wait[hidden]{display:none}
+.wait svg{width:15px;height:15px}
+.wait .dn{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff}
+.wait .dn svg{width:12px;height:12px}
+.wait i{width:4px;height:4px;border-radius:50%;background:#ffffff59;margin:0 3px}
+/* skip sheet: route line */
+.route{display:flex;align-items:center;gap:10px;margin:2px 2px 14px}
+.rn{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:800 17px Mallow;background:#f3ebe3;color:#8b7a6c;font-variant-numeric:tabular-nums}
+.rn.on{background:linear-gradient(180deg,#ff9d5c,#f2803c);color:#2a1e1a;box-shadow:0 3px 0 #b84d18}
+.rpath{position:relative;flex:1;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#e4d3c4 0 8px,transparent 8px 14px);animation:march .6s linear infinite}
+@keyframes march{to{background-position:14px 0}}
+.rpath b{position:absolute;top:50%;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fbe9da url(__JIKO__) 50% 8%/190% auto no-repeat;border:2px solid #fff;box-shadow:0 0 0 2px #f2803c,0 4px 10px #0003;animation:hike 2.4s var(--ease) infinite}
+@keyframes hike{0%{left:0}70%,100%{left:100%}}
+#bs2 .stk2{margin-bottom:16px}
 
 .today{position:absolute;z-index:3;top:58px;width:50px;height:50px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;background:#fbe9da url(__JIKO__) 50% 8%/190% auto no-repeat;box-shadow:0 0 0 3px var(--per),0 8px 18px rgba(19,36,42,.3);transition:opacity .2s,transform .25s var(--spring)}
 .today.l{left:10px}.today.r{right:10px}
@@ -396,9 +423,14 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
    <span class="ist" id="ist"></span>
   </div>
   <div class="adv" id="adv">
-   <svg class="advsun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="20" r="7" fill="currentColor"/><path d="M16 5v4M6 10l2.6 2.6M26 10l-2.6 2.6M2 20h4M26 20h4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M2 27h28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
-   <div class="advm"><div class="advt"><b id="ptitle">Tier 21</b><span id="cd"></span></div><div class="pbar" role="progressbar" aria-label="Season progress" aria-valuemin="0" aria-valuemax="60" id="pbarw"><i id="pbar"></i><span id="pbt">21 / 60</span></div></div>
-   <button class="boost" id="boost" aria-label="Level pack: skip ahead 5 tiers"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>+5</button>
+   <div class="advh">
+    <svg class="advsun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="20" r="7" fill="currentColor"/><path d="M16 5v4M6 10l2.6 2.6M26 10l-2.6 2.6M2 20h4M26 20h4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M2 27h28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
+    <b id="ptitle">Tier 21</b>
+    <button class="skip" id="boost" aria-label="Skip ahead: buy extra steps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 6.2v11.6c0 .8.9 1.3 1.6.8l7.4-5.8c.5-.4.5-1.2 0-1.6L5.1 5.4c-.7-.5-1.6 0-1.6.8zm9 0v11.6c0 .8.9 1.3 1.6.8l7.4-5.8c.5-.4.5-1.2 0-1.6l-7.4-5.8c-.7-.5-1.6 0-1.6.8z"/></svg><span>Skip ahead</span></button>
+   </div>
+   <div class="pbar" role="progressbar" aria-label="Season progress" aria-valuemin="0" aria-valuemax="60" id="pbarw"><i id="pbar"></i><span id="pbt">21 / 60</span></div>
+   <button class="step" id="step"><span class="paw"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="4.6" ry="4"/><circle cx="6.3" cy="10.2" r="1.9"/><circle cx="9.8" cy="6.9" r="2"/><circle cx="14.2" cy="6.9" r="2"/><circle cx="17.7" cy="10.2" r="1.9"/></svg></span><span>Take the next step</span><span class="to" id="stepto">22</span></button>
+   <div class="wait" id="wait" hidden><span class="dn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Step taken</span><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="cd"></span></div>
   </div>
   <div class="tw">
    <button class="today r" id="today" hidden aria-label="Back to today's tier"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></i></button>
@@ -423,6 +455,18 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
   <button class="later" id="later">Not now</button>
  </div>
 
+ <div class="bs" id="bs2" role="dialog" aria-modal="true" aria-labelledby="bs2h">
+  <div class="grab"></div>
+  <h3 id="bs2h">Skip ahead</h3>
+  <p class="sub" id="bs2sub">Jiko knows a shortcut up the mountain. Everything on the way is reached at once.</p>
+  <div class="route" aria-hidden="true"><span class="rn" id="rfrom">21</span><i class="rpath"><b id="rjiko"></b></i><span class="rn on" id="rto">26</span></div>
+  <div class="stk2" id="skipstk"></div>
+  <button class="opt" role="radio" aria-checked="true" data-n="5" data-p="2.99"><span class="rd"></span><span><b>+5 steps</b><small id="o5">Tier 21 to 26</small></span><span class="pr">$2.99</span></button>
+  <button class="opt" role="radio" aria-checked="false" data-n="10" data-p="4.99"><span class="tag">Best value</span><span class="rd"></span><span><b>+10 steps</b><small id="o10">Tier 21 to 31</small></span><span class="pr">$4.99</span></button>
+  <button class="buy" id="buy2"><span>Skip 5 steps for $2.99</span></button>
+  <button class="later" id="later2">Not now</button>
+ </div>
+
  <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="rvh"><div class="rays2"></div><div class="rv" id="rv"></div></div>
  <canvas class="fx" id="fx"></canvas>
  <div class="toast" id="toast"></div>
@@ -433,14 +477,14 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
  <div class="panel">
   <h2>Play with it</h2>
   <div class="ctl">
-   <button class="wide" id="cNext">Check in (next day)</button>
+   <button class="wide" id="cNext">New day (open the app)</button>
    <button id="cPlus" aria-pressed="false">Plus member</button>
    <button id="cSound" aria-pressed="false">Sound</button>
    <button id="c60">Jump to day 60</button>
    <button id="cRM" aria-pressed="false">Reduced motion</button>
    <button id="cReset" style="grid-column:1/-1;justify-content:center">Reset to day 21</button>
   </div>
-  <p class="note">Drag or scroll the track, tap any tile to preview it, move your pointer over the reward to tilt it. Check in to watch the sun rise; keep going past day 60 for the Afterglow.</p>
+  <p class="note">Drag or scroll the track, tap any tile to preview it, move your pointer over the reward to tilt it. Each new day opens one step: press <b>Take the next step</b> to move Jiko up a tier. Miss a day and that step is gone (Skip ahead buys extra steps).</p>
  </div>
  <div class="cols">
   <div class="card"><h2>Borrowed from the best</h2><ul>
@@ -472,7 +516,7 @@ const scr=$("scr"), lane=$("lane"), track=$("track");
 let RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const RAR={common:["Common","#8fa9a6"],rare:["Rare","#2ba8a0"],epic:["Epic","#ee7c8e"],legendary:["Legendary","#f2b33d"]};
 const st={};
-const init=()=>Object.assign(st,{day:21,tier:21,plus:false,bal:356,sel:20,sound:st.sound||false,claimed:new Set([4,8,12,16])});
+const init=()=>Object.assign(st,{day:21,tier:20,stepped:false,plus:false,bal:356,sel:20,sound:st.sound||false,claimed:new Set([4,8,12,16])});
 init();
 document.querySelectorAll("[data-ic]").forEach(i=>i.src=I[i.dataset.ic]);
 
@@ -561,6 +605,8 @@ const renderTop=()=>{$("bal").textContent=st.bal;
  const pv=ag?(st.tier-60)/6:st.tier/60;$("pbar").style.width=pv*100+"%";$("pbt").textContent=ag?`${st.tier-60} / 6`:`${st.tier} / 60`;$("pbt").classList.toggle("lt",pv<.42);
  $("pbarw").setAttribute("aria-valuenow",Math.min(st.tier,60));
  $("boost").hidden=st.tier>=60;
+ const canStep=!st.stepped&&st.tier<66&&!(st.tier>=60&&st.day<=60);
+ $("step").hidden=!canStep;$("wait").hidden=canStep;$("stepto").textContent=st.tier>=60?`Afterglow ${st.tier-59}`:st.tier+1;
  const cl=D.filter(d=>status(d)==="claimable");$("claimall").hidden=cl.length<2;$("ctx").textContent=`Claim all ${cl.length}`;$("cstk").innerHTML=cl.slice(0,3).map(d=>`<img src="${art(d)}" alt="">`).join("");
  const earned=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
  $("pon").textContent=st.tier>=60?"The whole track is yours":`All 60 rewards are yours as you climb`;
@@ -654,7 +700,7 @@ const openSheet=()=>{const earned=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
  $("earned").innerHTML=stackHTML(pickShow(earned),6,earned.length);
  bs.classList.add("on");bso.classList.add("on");sfx("open");setTimeout(()=>$("buy").focus(),60)};
 const closeSheet=()=>{bs.classList.remove("on");bso.classList.remove("on")};
-$("plusbar").onclick=openSheet;bso.onclick=closeSheet;$("later").onclick=closeSheet;
+$("plusbar").onclick=openSheet;bso.onclick=()=>{closeSheet();bs2.classList.remove("on")};$("later").onclick=closeSheet;
 document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===o));$("buy").firstChild.textContent=`Unlock for $${o.dataset.p}${o.dataset.p==="24.99"?"/yr":""}`;sfx("tap")});
 const upgrade=()=>{if(st.plus)return;st.plus=true;closeSheet();
  const ts=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
@@ -669,23 +715,42 @@ bs.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});ov.addEvent
 
 /* ---------- check-in / packs ---------- */
 const checkin=()=>{if(st.day>=66){toast("Season complete. Season 2 starts tomorrow!");return}
- st.day++;const moved=st.tier<60||st.day>60;if(moved)st.tier=Math.min(66,st.tier+1);
- const d=D[st.tier-1];render();sfx("checkin");haptic(10);hop();
- if(moved){const el=tileOf(st.tier);if(!RM){el.classList.remove("wave");void el.offsetWidth;el.classList.add("wave")}
-  st.sel=st.tier;setTimeout(()=>{renderTrack();renderInfo();setShow(d,true)},10);scrollTo(st.tier);setTimeout(()=>{const r=rel(el);burst(r.x,r.y,14,3)},RM?0:500)}
+ st.day++;st.stepped=false;renderTop();sfx("open");toast("A new day: your next step is ready");say("Morning! Ready for today's step?");
+ const b=$("step");b.classList.remove("go");void b.offsetWidth;b.classList.add("go")};
+const takeStep=()=>{if(st.stepped||st.tier>=66)return;st.stepped=true;const b=$("step");b.classList.remove("go");void b.offsetWidth;b.classList.add("go");
+ st.tier++;const d=D[st.tier-1];st.sel=st.tier;render();sfx("checkin");haptic(10);hop();
+ const el=tileOf(st.tier);if(!RM){el.classList.remove("wave");void el.offsetWidth;el.classList.add("wave")}
+ setTimeout(()=>{renderTrack();renderInfo();setShow(d,true)},10);scrollTo(st.tier);setTimeout(()=>{const r=rel(el);burst(r.x,r.y,16,3)},RM?0:500);
  const s=status(d);
  say(st.tier===60?"Tier 60! The sun's all the way up!":st.tier>60?`Afterglow day ${st.tier-60}. Bonus gems!`:s==="claimable"?`Tier ${st.tier}! Something for us.`:open(d)?`Tier ${st.tier}. Nice to see you!`:`Tier ${st.tier}. Plus has a ${d.kind.toLowerCase()} here.`)};
+$("step").onclick=takeStep;
 $("cNext").onclick=checkin;
-$("boost").onclick=()=>{if(st.tier>=60)return;const from=st.tier;st.tier=Math.min(60,st.tier+5);st.sel=st.tier;render();scrollTo(st.tier);setShow(D[st.tier-1],true);sfx("unlock");hop();toast(`Level pack: +${st.tier-from} tiers`);say("Whoosh! We skipped ahead.");
- if(!RM)for(let t=from+1;t<=st.tier;t++)setTimeout(()=>{const el=tileOf(t);el.classList.remove("wave");void el.offsetWidth;el.classList.add("wave")},(t-from)*80)};
+const bs2=$("bs2");let skipN=5;
+const skipCap=n=>Math.min(n,60-st.tier);
+const fillSkip=()=>{const n=skipCap(skipN),to=st.tier+n;
+ $("rfrom").textContent=st.tier;$("rto").textContent=to;
+ $("o5").textContent=`Shortcut · tier ${st.tier} to ${st.tier+skipCap(5)}`;$("o10").textContent=`Summit dash · tier ${st.tier} to ${st.tier+skipCap(10)}`;
+ const ahead=D.slice(st.tier,to);$("skipstk").innerHTML=stackHTML(ahead,6,ahead.length);
+ const o=bs2.querySelector('.opt[aria-checked="true"]');$("buy2").firstChild.textContent=`Skip ${n} step${n>1?"s":""} for $${o.dataset.p}`;
+ $("bs2sub").textContent=st.plus?"Jiko knows a shortcut up the mountain. Every reward on the way is yours to claim.":`Jiko knows a shortcut up the mountain. Free rewards on the way are yours to claim; Plus ones wait for Plus.`};
+const openSkip=()=>{if(st.tier>=60)return;fillSkip();
+ bs2.classList.add("on");bso.classList.add("on");sfx("open");setTimeout(()=>$("buy2").focus(),60)};
+const closeSkip=()=>{bs2.classList.remove("on");bso.classList.remove("on")};
+bs2.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{bs2.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===o));skipN=+o.dataset.n;fillSkip();sfx("tap")});
+$("later2").onclick=closeSkip;bs2.addEventListener("keydown",e=>{if(e.key==="Escape")closeSkip()});
+$("boost").onclick=openSkip;
+$("buy2").onclick=()=>{const n=skipCap(skipN);if(n<1)return;closeSkip();const from=st.tier;st.tier+=n;st.sel=st.tier;
+ setTimeout(()=>{render();scrollTo(st.tier);setShow(D[st.tier-1],true);sfx("unlock");haptic(30);hop();toast(`Skipped ahead ${n} steps`);say(n>=10?"Summit dash! Look how far we came!":"Whoosh! A shortcut.");
+  const r=rel($("show"));burst(r.x,r.y,50,7);
+  if(!RM)for(let t=from+1;t<=st.tier;t++)setTimeout(()=>{const el=tileOf(t);el.classList.remove("wave");void el.offsetWidth;el.classList.add("wave")},(t-from)*70)},RM?0:280)};
 $("cPlus").onclick=()=>{if(st.plus){st.plus=false;st.claimed=new Set([...st.claimed].filter(t=>D[t-1].free||D[t-1].bonus));render();setShow(D[st.sel-1],false)}else{upgrade()}};
 $("cSound").onclick=()=>{st.sound=!st.sound;sfx("tap");renderTop()};
 $("cRM").onclick=()=>{RM=!RM;scr.classList.toggle("rm",RM);renderTop()};
 $("c60").onclick=()=>{st.day=60;st.tier=60;st.sel=60;render();setShow(D[59],true);scrollTo(60);say("Tier 60! The sun's all the way up!")};
-$("cReset").onclick=()=>{parts=[];cancelAnimationFrame(cRaf);closeSheet();closeReveal();init();render();setShow(D[st.sel-1],false);scrollTo(st.tier,false);say("Morning! Look how high we've climbed.")};
+$("cReset").onclick=()=>{parts=[];cancelAnimationFrame(cRaf);closeSheet();bs2.classList.remove("on");closeReveal();init();render();setShow(D[st.sel-1],false);scrollTo(st.tier,false);say("Morning! Look how high we've climbed.")};
 
 /* ---------- boot ---------- */
-const tickCd=()=>{$("cd").textContent=st.tier>=66?"See you in Season 2":"Next in "+fmtCount()};setInterval(tickCd,15000);tickCd();
+const tickCd=()=>{$("cd").textContent=st.tier>=66?"See you in Season 2":st.tier>=60&&st.day<60?"Afterglow after day 60":"Next in "+fmtCount()};setInterval(tickCd,15000);tickCd();
 const boot=()=>{placeNodes();sizeFx();render();setShow(D[st.sel-1],false);scrollTo(st.tier,false);onScroll()};
 document.fonts.ready.then(boot);boot();
 addEventListener("resize",()=>{fit();sizeFx()});

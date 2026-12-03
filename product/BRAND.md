@@ -263,7 +263,17 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 - **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
 - **Showcase** (TFT): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
 - **Reward line:** the item name (Mallow 24) over a small rarity diamond and the rarity word in its colour ("Legendary"). No type label: the art has to say what the item is. On the right, a quiet status in text: "Ready", "Collected" (teal check), "Plus" (lock) or "In N days" (clock). There is no action button: the tile is the button.
-- **Season progress** (Finch's adventure bar): one dark onsen card with a sun icon, "Tier 36", the countdown to the next tier in hours and minutes, a gold bar labelled "36 / 60", and a square gold **+5** level-pack button. In the Afterglow it turns dusk purple and counts "2 / 6".
+- **Season progress card** (dark onsen card, dusk purple in the Afterglow). Three rows:
+  1. A sun icon and "Tier 36" on the left, and a gold **Skip ahead** button (fast-forward icon plus words, so it says what it does) on the right.
+  2. A gold bar labelled "36 / 60" (the Afterglow counts "2 / 6").
+  3. The daily step. When today's step is open, a persimmon **Take the next step** button fills the row: a paw icon on an ink tile, a "→ 37" chip, a shine sweep, and a small hop every few seconds. Tapping it moves Jiko one tier along the track. Once the step is taken, the row becomes a dashed "✓ Step taken · Next in 13h 53m" slot of the same height, so nothing jumps.
+- **Skip ahead sheet** (same bottom sheet as Plus, tailored to skipping):
+  - Title "Skip ahead", with the line "Jiko knows a shortcut up the mountain".
+  - A route line from the current tier to the target tier: a marching dashed trail with Jiko hiking along it.
+  - An overlapping square stack of the rewards that skip would reach.
+  - Two options with the border beam on the selected one: **+5 steps** (Shortcut, $2.99) and **+10 steps** (Summit dash, $4.99, *Best value*).
+  - The golden-hour button "Skip 5 steps for $2.99".
+  - On purchase, Jiko runs ahead, the tiles passed ripple, and a confetti burst plays on the showcase. The skip doesn't use up today's step.
 - **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
 - **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
 - **Dock:** "Claim all N" (with a stack of the waiting rewards) when 2+ are waiting. Otherwise the dark Plus card counting the Plus rewards you've *already earned* (Clash Royale), which opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr).
