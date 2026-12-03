@@ -692,7 +692,7 @@ const openSheet=()=>{const earned=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
  bs.classList.add("on");bso.classList.add("on");sfx("open");setTimeout(()=>$("buy").focus(),60)};
 const closeSheet=()=>{bs.classList.remove("on");bso.classList.remove("on")};
 $("plusbar").onclick=openSheet;bso.onclick=()=>{closeSheet();bs2.classList.remove("on")};$("later").onclick=closeSheet;
-document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===o));$("buy").firstChild.textContent=`Unlock for $${o.dataset.p}${o.dataset.p==="24.99"?"/yr":""}`;sfx("tap")});
+bs.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{bs.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===o));$("buy").firstChild.textContent=`Unlock for $${o.dataset.p}${o.dataset.p==="24.99"?"/yr":""}`;sfx("tap")});
 const upgrade=()=>{if(st.plus)return;st.plus=true;closeSheet();
  const ts=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
  renderTop();renderInfo();setShow(D[st.sel-1],false);
