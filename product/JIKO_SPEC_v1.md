@@ -359,6 +359,7 @@ Season 1 is named **First Light** (locked). Rows in **bold** are free tiers. Eve
 | 10 | Dawn Goggles (outfit) | | **40** | **150 Spark Gems** |
 | 11 | 50 Spark Gems | | 41 | Wall Art: Horizon |
 | **12** | **Title: "First Light"** | | 42 | Emote: Victory Dance |
+| 43 | Season pass screen **v2 signed off** (BRAND §8, `product/brand/prototypes/season-pass-v2.html`); production swaps in real per-item reward art |
 | 13 | Plant: Morning Glory | | 43 | 100 Spark Gems |
 | 14 | Frame: Sunrise | | **44** | **Dawn Dresser (home)** |
 | 15 | Pal: Glowmoth | | 45 | Sunrise Cape (outfit) |

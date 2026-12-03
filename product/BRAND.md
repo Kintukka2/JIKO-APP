@@ -253,7 +253,7 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 
 ## 8. Season pass screen 🟡
 
-**Status:** v2 high-fidelity design, proposed and waiting for sign-off. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded).
+**Status:** v2 high-fidelity design, **signed off**. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded).
 
 Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `prototypes/src/build_season_pass_v2.py` from the template next to it). Reward art: `product/brand/rewards/` (24 illustrated items, GPT Image via Figma, cut out with rembg).
 
@@ -364,6 +364,5 @@ The prototype synthesises these in the browser as placeholders. Final sounds sho
 
 | # | Decision | Notes / seeds |
 |---|---|---|
-| 2 | **Pass screen: sign off v2** | v2 design in §8 and `prototypes/season-pass-v2.html`; real per-item art replaces the shared reward icons in production |
 | 3 | **Final sound files** | Record or license kalimba, bell and chime sounds to match §10 |
 | 5 | **Jiko sprites: high-res pass** | Poses locked (cut from the original sheet); a later illustrator or upscale pass for crisp large sizes |
