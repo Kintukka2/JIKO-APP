@@ -145,7 +145,11 @@ Reviewed board: `product/brand/palette-board-v2.html`. Tokens: `product/tokens/c
 1–3 `#2ba8a0` teal (calm) → 4–6 `#f2b33d` gold → 7–10 `#f2803c` persimmon (spicy). **Never red**: fear is not an error.
 
 ### 5.6 Spark Gem
-Lantern gold `#ffd36b` → onsen teal `#2fb5a8`, a hexagonal gem with a white four-point spark. It must stay visually distinct from the persimmon buttons, so gems never look tappable.
+Lantern gold `#ffd36b` → onsen teal `#2fb5a8`, with a white four-point glint. It must stay visually distinct from the persimmon buttons, so gems never look tappable.
+
+**Illustration ✅ Spark** (`product/brand/gem/gem-spark-512.png`): a plump flame-shaped gem with a gold core, teal glow and a white glint. A little flame of courage, tied to the Daily Spark. Transparent 512px PNG, readable down to 20px.
+The runner-up **Hex** (`gem-hex-512.png`) is kept for reference only.
+Concept sheet with all four first ideas: `source/gem-concepts.png`.
 
 ### 5.7 Rules
 1. Persimmon leads: about 60% of colour moments are snow and ink, 30% persimmon, 10% teal, gold and stat colours.
@@ -247,12 +251,119 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 
 ---
 
-## 8. Open decisions 🔲
+## 8. Season pass screen 🟡
+
+**Status:** v2 high-fidelity design, proposed and waiting for sign-off. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded).
+
+Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `prototypes/src/build_season_pass_v2.py` from the template next to it). Reward art: `product/brand/rewards/` (24 illustrated items, GPT Image via Figma, cut out with rembg).
+
+**Concept: the season is a sunrise.** The sky behind Jiko goes from onsen night at tier 0, through dawn rose around tier 30, to full morning at tier 60. Tiers 61–66 are the **Afterglow**: a pink-gold dusk sky.
+
+**Layout, top to bottom:**
+- **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
+- **Showcase** (TFT): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
+- **Reward line:** just the item name (Mallow 24) followed by a faceted rarity gem in the rarity colour: sage for Common, teal for Rare, rose for Epic, gold for Legendary, lilac for Afterglow. The gem pops when the rarity changes. There's no rarity word, type label or status text: the art says what the item is, and the tile shows its state.
+- **Season progress card** (dark onsen card, dusk purple in the Afterglow). No icon and no title, just two rows:
+  1. A gold bar labelled "20 / 60" (the Afterglow counts "2 / 6").
+  2. Two buttons, split about 2/3 to 1/3:
+     - **Step forward:** persimmon, with a paw icon on an ink tile, a shine sweep, and a small hop every few seconds. Tapping it moves Jiko one tier along the track. Once today's step is taken, this slot becomes a dashed "✓ Next step in 13h 53m" slot of the same size, so nothing jumps.
+     - **Skip:** gold, with a fast-forward icon. It opens the Skip ahead sheet, and is hidden from tier 60 onwards, when Step forward takes the full row.
+- **Skip ahead sheet** (same bottom sheet as Plus, tailored to skipping):
+  - Title "Skip ahead", with the line "Jiko knows a shortcut up the mountain".
+  - A route line from the current tier to the target tier: a marching dashed trail with Jiko hiking along it.
+  - An overlapping square stack of the rewards that skip would reach.
+  - Two options with the border beam on the selected one: **+5 steps** (Shortcut, $2.99) and **+10 steps** (Summit dash, $4.99, *Best value*).
+  - The golden-hour button "Skip 5 steps for $2.99".
+  - On purchase, Jiko runs ahead, the tiles passed ripple, and a confetti burst plays on the showcase. The skip doesn't use up today's step.
+- **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
+- **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
+- **Dock:** "Claim all N" (with a stack of the waiting rewards) when 2+ are waiting. Otherwise the dark Plus card counting the Plus rewards you've *already earned* (Clash Royale), which opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr).
+- **Reward stack** (AvatarCircles pattern, squared): overlapping rounded-square frames, each on its rarity backdrop, best rarity first, separated by a ring in the surface colour. The dock shows 3; the Plus sheet shows 6 plus a "+N" square. They pop in one after another when the sheet opens.
+- **Plus active:** the dock becomes a "First Light Plus" panel styled like the Unlock button: the same golden-hour border and glow, a gold star tile, and "All 60 rewards are yours as you climb" ("The whole track is yours" from tier 60).
+- **Plus sheet effects:** the selected plan has a border beam (a gold-persimmon-rose light and a teal light travelling round the edge). The Unlock button is dark with a moving golden-hour border (gold, persimmon, rose, teal), a soft glow underneath and a light sweep across it.
+
+**Tiles (Finch shop style): rarity is the backdrop, not a label.**
+
+| Rarity | Backdrop |
+|---|---|
+| Common | Warm sand with a fine dot grid |
+| Rare | Onsen teal with light dots |
+| Epic | Jiko rose with small sparkles |
+| Legendary | Gold sunburst |
+| Afterglow bonus | Dusk gradient with stars |
+
+| State | Look |
+|---|---|
+| Claimable | The tile grows a persimmon **CLAIM** footer: a 30px strip painted as the tile's own bottom background layer (so it can never clip or fringe against the rarity backdrop). The footer runs to the tile's bottom edge, and the 3D lip under the tile takes the footer's dark shade, so no rarity colour shows below it. A Border Beam runs around the whole card: two orange comets (persimmon to a white-gold head) on one rotating conic angle, half a turn apart, 4.5s per lap, with no start or end point, so the loop never cuts. A soft persimmon glow sits under the tile. Tapping the tile claims it |
+| Claimed | Full colour, no badge on the tile. The tier number on the track turns into a teal tick |
+| Plus, locked (reached) | Lightly faded (lighter than not reached), with a gold **UNLOCK** footer that runs to the bottom edge and stays at full strength. The lock in the top-right corner is the only lock. Tapping the tile opens the Plus sheet |
+| Not reached | Most faded: snow wash, desaturated, art shrunk slightly; lock badge if Plus |
+| Selected | Lifted, with an ink outline |
+
+Top-right corner rule: a lock means locked; an empty corner means it's yours. The lock is a sticker-style glyph (ink body, gold keyhole, white outline), with no disc behind it. The showcase uses the same lock, larger.
+
+Jiko's speech bubble follows the selected tile: claimed items get their item line ("It'll look perfect in the hut."), CLAIM tiles "Ooh, that one's ready for us!", UNLOCK tiles "Plus would open that one up.", future tiles how many check-ins away they are.
+
+Gem amounts are stroked game numerals (white with an ink outline), on the tile and in the showcase ("×75"), never in a pill.
+
+**Feedback moments:**
+- **Claim item:** the tile pops, a sparkle burst plays, then a full-screen reveal (spinning rays, item springs in, rarity, name, "Lovely!").
+- **Claim gems:** gems arc to the balance pill, "+N" floats up, the pill bumps and counts up.
+- **Claim all:** a reveal grid of what was claimed. All gems merge into one tile with the total; the grid shows at most 12 tiles (the last becomes "+N"), so the button always stays on screen.
+- **Plus purchase:** reached Plus tiles lift and unlock left to right, with gold sparkles.
+- **Check in:** the rail fills, Jiko's marker springs to the next tier, the sky brightens and the sun rises.
+
+## 9. Motion ✅
+
+**Soft, springy, never punishing.** Nothing shakes, flashes red or snaps back for a missed day or a skip.
+
+| Token | Duration | Easing | Use |
+|---|---|---|---|
+| `tap` | 120 ms | ease-out | Press feedback (scale 0.96) |
+| `standard` | 220 ms | cubic-bezier(.2,.8,.2,1) | Cards, sheets, tile states |
+| `exit` | 160 ms | ease-in | Anything leaving; always faster than its entrance |
+| `bounce` | 450–500 ms | cubic-bezier(.34,1.56,.64,1) | Claim pop, tier-up, Jiko reactions |
+| `celebrate` | 700–900 ms | staggered springs, 40 ms apart | Plus cascade, season finale, life-stage up |
+
+**Key moments and haptics**
+
+| Moment | Motion | Haptic |
+|---|---|---|
+| Check in | Bar fills, tier counts up, reached tile breathes gold | Light |
+| Claim | Tile pops, gems arc to the balance, balance counts up | Success |
+| Plus upgrade | Locked tiles lift and un-grey left to right | Medium, then light per tile (capped) |
+| Quest complete | Jiko cheers and hops, sparkle confetti | Success |
+| Fear Forecast reveal | Forecast and actual bars slide in, gap glows teal | Light |
+| Life-stage up | White bloom, squash-and-stretch sprite swap, title card | Heavy, once |
+| Missed day or skip | None: Jiko just greets you | None |
+
+**Reduced motion:** when the system setting is on, pops, cascades and flying gems become cross-fades, and looping glows stop.
+
+## 10. Sound ✅
+
+**Palette: "onsen bells".**
+- **Instruments and tuning:** soft kalimba, small bells and wind chimes, all in a major pentatonic scale, so any two sounds harmonise.
+- **Volume:** quiet by default.
+- **Controls:** the app honours the phone's silent switch, and one toggle in Settings turns sound off.
+- **Never** plays a sound for failure, skips or missed days.
+
+| Sound | Character | Length |
+|---|---|---|
+| Tap | Tiny wooden tick | 40 ms |
+| Check in | Single soft bell | 250 ms |
+| Claim | Three-note rising kalimba | 450 ms |
+| Gems land | Light sparkle ticks | 300 ms |
+| Plus unlock | Rising wind-chime run | 900 ms |
+| Quest complete / tier 60 | Warm chord with a shimmer tail | 1.2 s |
+
+The prototype synthesises these in the browser as placeholders. Final sounds should be recorded or licensed in the same palette and mastered quiet.
+
+---
+
+## 11. Open decisions 🔲
 
 | # | Decision | Notes / seeds |
 |---|---|---|
-| 1 | **Spark Gem final illustration** | Colours locked (§5.6); final drawing to follow |
-| 2 | **Pass screen visual design** | TFT single-track reference |
-| 3 | **Motion, sound, haptics** | Soft, bouncy and cosy; onsen-steam ambience |
-| 4 | **Season 1 naming** | "First Light" is a placeholder; may shift to a snow or onsen theme |
+| 2 | **Pass screen: sign off v2** | v2 design in §8 and `prototypes/season-pass-v2.html`; real per-item art replaces the shared reward icons in production |
+| 3 | **Final sound files** | Record or license kalimba, bell and chime sounds to match §10 |
 | 5 | **Jiko sprites: high-res pass** | Poses locked (cut from the original sheet); a later illustrator or upscale pass for crisp large sizes |

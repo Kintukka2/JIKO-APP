@@ -22,7 +22,7 @@
    - ~~the 4 life stages as master poses~~ done: `product/brand/character/poses/`
    - the 7 appearance parts (body colour, eyes, cheeks, markings, mouth, belly, head feature)
    - Item-slot fit tests (outfit, hat, back, held item)
-2. Still open in the brand: Spark Gem final illustration, pass screen design, motion, sound and haptics, Season 1 name.
+2. Still open in the brand: sign-off of the pass screen v2 (`product/brand/prototypes/season-pass-v2.html`), final sound files, Jiko sprite high-res pass. Locked: Spark gem, Season 1 "First Light", pass behaviour, motion and sound specs (BRAND §5.6, §8–10).
 3. Then: tech stack and build.
 
 ## Working preferences
