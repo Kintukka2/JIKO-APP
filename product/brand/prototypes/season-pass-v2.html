@@ -32,7 +32,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
  position:relative;height:844px;border-radius:46px;overflow:hidden;overflow:clip;background:var(--snow);color:var(--ink);isolation:isolate;user-select:none;-webkit-user-select:none}
 .scr button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-.scr .plus{color:#fff}.scr .rvbtn,.scr .claimall,.scr .cta.claim{color:#2a1e1a}.scr .buy,.scr .cta.gold{color:#3b2600}.scr .cta.soft{color:#16645f}.scr .cta.wait{color:#6b5a52}
+.scr .plus{color:#fff}.scr .rvbtn,.scr .claimall,.scr .cta.claim{color:#2a1e1a}.scr .cta.gold{color:#3b2600}.scr .cta.soft{color:#16645f}.scr .cta.wait{color:#6b5a52}
 .scr :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 
 /* ---- sky scene ---- */
@@ -156,10 +156,10 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
  box-shadow:inset 0 0 0 2px #ffffff80,inset 0 -5px 0 #00000014,0 3px 0 var(--edge,#e6d6c6);transition:transform .2s var(--spring),box-shadow .25s,filter .3s}
 .tile:hover{transform:translateY(-3px)}
 .tile:active{transform:scale(.94)}
-.tile.r-common{--edge:#e2cdb4;background:radial-gradient(#e8d5bd 1.1px,transparent 1.5px) 0 0/11px 11px,radial-gradient(circle at 50% 42%,#fffaf2,#f4e5d1 75%)}
-.tile.r-rare{--edge:#1f8b84;background:radial-gradient(#ffffff40 1.2px,transparent 1.6px) 0 0/12px 12px,radial-gradient(circle at 50% 38%,#9fe3dc,#3bb3aa 70%,#2a9e96)}
-.tile.r-epic{--edge:#c4566e;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M8 3l1.2 3.3L12.5 7.5 9.2 8.7 8 12 6.8 8.7 3.5 7.5 6.8 6.3z' fill='%23ffffff40'/%3E%3Cpath d='M23 17l.8 2.2 2.2.8-2.2.8L23 23l-.8-2.2L20 20l2.2-.8z' fill='%23ffffff33'/%3E%3C/svg%3E") 0 0/30px 30px,radial-gradient(circle at 50% 38%,#ffc3cf,#ee7c8e 70%,#dc6680)}
-.tile.r-legendary{--edge:#d98f1e;background:repeating-conic-gradient(from 0deg at 50% 44%,#ffffff38 0 9deg,transparent 9deg 24deg),radial-gradient(circle at 50% 44%,#fff4c9,#ffcf5c 55%,#f2a23a)}
+.tile.r-common,.sq.r-common{--edge:#e2cdb4;background:radial-gradient(#e8d5bd 1.1px,transparent 1.5px) 0 0/11px 11px,radial-gradient(circle at 50% 42%,#fffaf2,#f4e5d1 75%)}
+.tile.r-rare,.sq.r-rare{--edge:#1f8b84;background:radial-gradient(#ffffff40 1.2px,transparent 1.6px) 0 0/12px 12px,radial-gradient(circle at 50% 38%,#9fe3dc,#3bb3aa 70%,#2a9e96)}
+.tile.r-epic,.sq.r-epic{--edge:#c4566e;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M8 3l1.2 3.3L12.5 7.5 9.2 8.7 8 12 6.8 8.7 3.5 7.5 6.8 6.3z' fill='%23ffffff40'/%3E%3Cpath d='M23 17l.8 2.2 2.2.8-2.2.8L23 23l-.8-2.2L20 20l2.2-.8z' fill='%23ffffff33'/%3E%3C/svg%3E") 0 0/30px 30px,radial-gradient(circle at 50% 38%,#ffc3cf,#ee7c8e 70%,#dc6680)}
+.tile.r-legendary,.sq.r-legendary{--edge:#d98f1e;background:repeating-conic-gradient(from 0deg at 50% 44%,#ffffff38 0 9deg,transparent 9deg 24deg),radial-gradient(circle at 50% 44%,#fff4c9,#ffcf5c 55%,#f2a23a)}
 .tile .art{position:relative;z-index:1;width:72px;height:72px;object-fit:contain;margin-top:-6px;filter:drop-shadow(0 3px 3px #0000002a);transition:opacity .4s,transform .3s var(--spring);pointer-events:none}
 .tile.gems .art{width:58px;height:58px;margin-top:-24px}
 .tile .amt{position:absolute;z-index:2;bottom:28px;left:0;right:0;text-align:center;font:800 18px Mallow;font-variant-numeric:tabular-nums;color:#fff;-webkit-text-stroke:5px #2a1e1a;paint-order:stroke}
@@ -210,12 +210,21 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .plus{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 10px 10px 12px;border-radius:20px;background:linear-gradient(120deg,#2b2350,#13242a);color:#fff;border:0;text-align:left;cursor:pointer;width:100%}
 .plus::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff2e 50%,transparent 65%);transform:translateX(-100%);animation:sheen 4.5s ease-in-out infinite 1s}
 @keyframes sheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.plus .stack{display:flex}
-.plus .stack img{width:36px;height:36px;border-radius:12px;background:#ffffff1f;padding:3px;margin-left:-16px;border:2px solid #2b2350;object-fit:contain}
-.plus .stack img:first-child{margin-left:0}
-.plus b{font:800 15px/1.2 Mallow;display:block;color:#ffd877;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* reward stack: overlapping square frames (AvatarCircles pattern, squared) */
+.stk2{display:flex;align-items:center;--s:38px;--ring:#241f45}
+.sq{position:relative;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.3);margin-left:calc(var(--s)*-.3);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2.5px var(--ring),0 4px 10px #00000030;transition:transform .25s var(--spring)}
+.sq:first-child{margin-left:0}
+.sq img{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 2px 2px #0003)}
+.sq.more{background:#2a1e1a;color:#fff;font:800 calc(var(--s)*.34)/1 Mallow;font-variant-numeric:tabular-nums}
+.plus .stk2{--s:34px}
+.plus .sq.more{background:#ffd877;color:#3b2600}
+.bs .stk2{--s:54px;--ring:#fffcf8;margin:4px 0 18px 2px}
+.bs .sq:hover{transform:translateY(-5px) rotate(-3deg);z-index:2}
+.bs.on .sq{animation:sqin .5s var(--spring) both}
+@keyframes sqin{from{opacity:0;transform:translateY(16px) scale(.6)}}
+.plus b{font:800 14px/1.2 Mallow;display:block;color:#ffd877;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plus small{font-size:12.5px;opacity:.85;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plus .go{height:42px;padding:0 14px;border-radius:14px;background:linear-gradient(180deg,#ffd877,#f2b33d);color:#3b2600;font:800 14px Mallow;display:flex;align-items:center;white-space:nowrap}
+.plus .go{height:42px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#ffd877,#f2b33d);color:#3b2600;font:800 14px Mallow;display:flex;align-items:center;white-space:nowrap}
 .plus[hidden]{display:none}
 .plusOn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;color:#9a6a00;font:800 14px Beacon}
 .plusOn[hidden]{display:none}
@@ -252,10 +261,6 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .bs .grab{width:40px;height:5px;border-radius:9px;background:#e3d6cb;margin:0 auto 12px}
 .bs h3{font:800 24px/1.15 Mallow;margin:0 0 4px}
 .bs .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
-.earned{display:flex;gap:6px;margin-bottom:14px}
-.earned div{width:46px;height:46px;border-radius:14px;background:#fff4dc;display:grid;place-items:center;position:relative}
-.earned img{width:36px;height:36px;object-fit:contain}
-.earned .more{font:800 13px Mallow;color:#7a5200}
 .opt{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:18px;border:2px solid #efe5dc;background:#fff;cursor:pointer;margin-bottom:10px;position:relative}
 .opt[aria-checked=true]{border-color:var(--per);background:#fff7f0}
 .opt .rd{width:22px;height:22px;border-radius:50%;border:2px solid #d8c8bb;display:grid;place-items:center}
@@ -264,8 +269,23 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
 .opt b{font:800 16px Mallow;display:block}.opt small{color:var(--mut);font-size:12.5px;line-height:1.3;display:block}
 .opt .pr{font:800 17px Mallow}
 .opt .tag{position:absolute;top:-1px;right:16px;font:800 10px/1 Beacon;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:#fff;padding:5px 8px 6px;border-radius:0 0 8px 8px}
-.buy{width:100%;height:56px;border:0;border-radius:18px;background:linear-gradient(180deg,#ffd877,#f2b33d);color:#3b2600;font:800 18px Mallow!important;cursor:pointer;box-shadow:0 6px 0 #c48a17;margin-top:4px}
-.buy:active{transform:translateY(4px);box-shadow:0 2px 0 #c48a17}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes beam{to{--ang:360deg}}
+.opt[aria-checked=true]{border-color:#f8d6bd}
+.opt[aria-checked=true]::before,.opt[aria-checked=true]::after{content:"";position:absolute;inset:-2px;border-radius:18px;padding:2.5px;pointer-events:none;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam 3.6s linear infinite}
+.opt[aria-checked=true]::before{background:conic-gradient(from var(--ang),transparent 0 62%,#f2b33d 76%,#f2803c 86%,#ee7c8e 93%,transparent 100%)}
+.opt[aria-checked=true]::after{background:conic-gradient(from var(--ang),transparent 0 70%,#2ba8a0 86%,#9fe3dc 94%,transparent 100%);animation-delay:-1.8s}
+.opt .tag{z-index:1}
+@keyframes hour{to{background-position:0 0,200% 0}}
+@keyframes hourglow{to{background-position:200% 0}}
+.buy{position:relative;isolation:isolate;width:100%;height:58px;border:2.5px solid transparent;border-radius:18px;cursor:pointer;margin-top:6px;font:800 18px Mallow!important;
+ background:linear-gradient(180deg,#2f2756,#1a2a33) padding-box,linear-gradient(90deg,#ffd877,#f2803c,#ee7c8e,#2ba8a0,#ffd877) border-box;background-size:100% 100%,200% 100%;animation:hour 4s linear infinite;transition:transform .12s}
+.buy::before{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:-10px;height:22px;border-radius:50%;background:linear-gradient(90deg,#ffd877,#f2803c,#ee7c8e,#2ba8a0,#ffd877);background-size:200% 100%;filter:blur(14px);opacity:.5;animation:hourglow 4s linear infinite}
+.buy::after{content:"";position:absolute;inset:0;border-radius:15px;background:linear-gradient(105deg,transparent 38%,#ffffff26 50%,transparent 62%);background-size:250% 100%;animation:sweep 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.buy span{background:linear-gradient(90deg,#fff1c4,#ffd877);-webkit-background-clip:text;background-clip:text;color:transparent}
+.buy:active{transform:scale(.97)}
 .later{width:100%;height:44px;border:0;background:none;color:var(--mut)!important;font:700 14px Beacon!important;cursor:pointer;margin-top:6px}
 .fine{font-size:11.5px;color:var(--mut);text-align:center;margin:4px 0 0}
 
@@ -345,7 +365,7 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
   </div>
   <div class="dock">
    <button class="claimall" id="claimall" hidden><span class="stk" id="cstk"></span><span id="ctx">Claim all</span></button>
-   <button class="plus" id="plusbar"><span class="stack" id="stack"></span><span><b id="pb">Plus</b><small id="ps"></small></span><span class="go">Unlock</span></button>
+   <button class="plus" id="plusbar"><span class="stk2" id="stack"></span><span><b id="pb">Plus</b><small id="ps"></small></span><span class="go">Unlock</span></button>
    <div class="plusOn" id="plusOn" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Plus is on. Every tier is yours.</div>
   </div>
  </div>
@@ -355,10 +375,10 @@ p{margin:0 0 10px;max-width:68ch}.lede{font-size:17px;color:var(--muted)}
   <div class="grab"></div>
   <h3 id="bsh">Unlock First Light Plus</h3>
   <p class="sub" id="bssub"></p>
-  <div class="earned" id="earned"></div>
+  <div class="stk2" id="earned"></div>
   <button class="opt" role="radio" aria-checked="true" data-p="4.99"><span class="rd"></span><span><b>Season Pass</b><small>All 60 tiers of First Light</small></span><span class="pr">$4.99</span></button>
   <button class="opt" role="radio" aria-checked="false" data-p="24.99"><span class="tag">Best value</span><span class="rd"></span><span><b>JIKO Plus</b><small>Every season pass for a year, plus Plus-only shop items and deeper Fear Insights</small></span><span class="pr">$24.99<small>/yr</small></span></button>
-  <button class="buy" id="buy">Unlock for $4.99</button>
+  <button class="buy" id="buy"><span>Unlock for $4.99</span></button>
   <button class="later" id="later">Not now</button>
   <p class="fine">Afterglow bonus days stay free for everyone.</p>
  </div>
@@ -432,6 +452,8 @@ const haptic=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 /* ---------- helpers ---------- */
 const open=d=>d.free||d.bonus||st.plus;
+const stackHTML=(list,n,total)=>{const shown=list.slice(0,n),rest=total-shown.length;return shown.map((d,i)=>`<span class="sq r-${d.rar}" style="animation-delay:${80+i*55}ms"><img src="${art(d)}" alt="" style="${d.f?`filter:${d.f}`:""}"></span>`).join("")+(rest>0?`<span class="sq more" style="animation-delay:${80+shown.length*55}ms">+${rest}</span>`:"")};
+const pickShow=e=>{const rk={legendary:0,epic:1,rare:2,common:3};return e.filter(d=>!d.gems).sort((a,b)=>rk[a.rar]-rk[b.rar]||b.t-a.t)};
 const status=d=>d.t>st.tier?(open(d)?"future":"futurelock"):(!open(d)?"locked":st.claimed.has(d.t)?"claimed":"claimable");
 const art=d=>I[d.icon];
 const say=(t)=>{const s=$("say");s.classList.add("out");setTimeout(()=>{s.textContent=t;s.classList.remove("out")},RM?0:180)};
@@ -500,7 +522,7 @@ const renderTop=()=>{$("bal").textContent=st.bal;
  const earned=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
  $("plusbar").hidden=st.plus||cl.length>=2;$("plusOn").hidden=!st.plus||cl.length>=2;
  $("pb").textContent=`${earned.length} rewards earned`;$("ps").textContent=45-earned.length?`Unlock them + ${45-earned.length} more`:"Unlock them all now";
- $("stack").innerHTML=earned.filter(d=>!d.gems).slice(-3).reverse().map(d=>`<img src="${art(d)}" alt="">`).join("");
+ $("stack").innerHTML=stackHTML(pickShow(earned),3,0);
  $("cPlus").setAttribute("aria-pressed",st.plus);$("cSound").setAttribute("aria-pressed",st.sound);$("cRM").setAttribute("aria-pressed",RM)};
 const render=(anim)=>{renderTrack();renderInfo();renderTop();sky()};
 
@@ -581,11 +603,11 @@ $("claimall").onclick=()=>{const ts=D.filter(d=>status(d)==="claimable");let g=0
 const bs=$("bs"),bso=$("sheetov");
 const openSheet=()=>{const earned=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
  $("bssub").textContent=`You've already earned ${earned.length} Plus rewards. They unlock the moment you upgrade${45-earned.length?`, and the other ${45-earned.length} unlock as you climb`:""}.`;
- const show=earned.filter(d=>!d.gems).slice(-5);$("earned").innerHTML=show.map(d=>`<div><img src="${art(d)}" alt=""></div>`).join("")+(earned.length>show.length?`<div><span class="more">+${earned.length-show.length}</span></div>`:"");
+ $("earned").innerHTML=stackHTML(pickShow(earned),6,earned.length);
  bs.classList.add("on");bso.classList.add("on");sfx("open");setTimeout(()=>$("buy").focus(),60)};
 const closeSheet=()=>{bs.classList.remove("on");bso.classList.remove("on")};
 $("plusbar").onclick=openSheet;bso.onclick=closeSheet;$("later").onclick=closeSheet;
-document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===o));$("buy").textContent=`Unlock for $${o.dataset.p}${o.dataset.p==="24.99"?"/yr":""}`;sfx("tap")});
+document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===o));$("buy").firstChild.textContent=`Unlock for $${o.dataset.p}${o.dataset.p==="24.99"?"/yr":""}`;sfx("tap")});
 const upgrade=()=>{if(st.plus)return;st.plus=true;closeSheet();
  const ts=D.filter(d=>!d.free&&!d.bonus&&d.t<=st.tier);
  renderTop();renderInfo();setShow(D[st.sel-1],false);

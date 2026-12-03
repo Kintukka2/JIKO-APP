@@ -267,6 +267,8 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 - **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
 - **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
 - **Dock:** "Claim all N" (with a stack of the waiting rewards) when 2+ are waiting. Otherwise the dark Plus card counting the Plus rewards you've *already earned* (Clash Royale), which opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr).
+- **Reward stack** (AvatarCircles pattern, squared): overlapping rounded-square frames, each on its rarity backdrop, best rarity first, separated by a ring in the surface colour. The dock shows 3; the Plus sheet shows 6 plus a "+N" square. They pop in one after another when the sheet opens.
+- **Plus sheet effects:** the selected plan has a border beam (a gold-persimmon-rose light and a teal light travelling round the edge). The Unlock button is dark with a moving golden-hour border (gold, persimmon, rose, teal), a soft glow underneath and a light sweep across it.
 
 **Tiles (Finch shop style): rarity is the backdrop, not a label.**
 
