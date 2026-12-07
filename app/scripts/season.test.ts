@@ -67,5 +67,6 @@ assert.equal(tileState(track[7], s), 'future');
 const lines = track.flatMap((r) => [lineFor(r, s), lineFor(r, { ...s, tier: 66, plus: true }), stepLine(r, s)]);
 for (const l of lines) assert.ok((l.match(/!/g) ?? []).length <= 1, l);
 assert.equal(lineFor(track[3], s), 'That one’s tomorrow!');
+assert.equal(stepLine(track[0], { ...s, tier: 1 }), 'Tier 1. Plus has an outfit here.');
 
 console.log(`season: ${track.length} tiers valid, all checks passed`);

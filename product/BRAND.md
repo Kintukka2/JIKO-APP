@@ -259,7 +259,7 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 
 ## 8. Season pass screen 🟡
 
-**Status:** v2 high-fidelity design, **signed off**. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded).
+**Status:** v2 high-fidelity design, **signed off**. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded). **In the app the track is a vertical path, not a horizontal row** (decision #48); see *Track (app)* below. The prototype still shows the horizontal row.
 
 Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `prototypes/src/build_season_pass_v2.py` from the template next to it). Reward art: `product/brand/rewards/` (24 illustrated items, GPT Image via Figma, cut out with rembg).
 
@@ -281,7 +281,8 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
   - Two options with the border beam on the selected one: **+5 steps** (Shortcut, $2.99) and **+10 steps** (Summit dash, $4.99, *Best value*).
   - The golden-hour button "Skip 5 steps for $2.99".
   - On purchase, Jiko runs ahead, the tiles passed ripple, and a confetti burst plays on the showcase. The skip doesn't use up today's step.
-- **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
+- **Track (app, decision #48):** a vertical path of reward rows under the progress card, with the dock (Claim all or Plus) between them. On the left is a rail with numbered tier nodes: persimmon once reached, a tick once claimed, and Jiko's face on the current tier (tap it to step). Each row shows the art on its rarity backdrop, the item name, then "FREE" or "PLUS" and the rarity word. On the right: a persimmon **Claim** pill, a gold outline **🔒 Plus** pill for reached Plus rewards, a teal tick once claimed, **NEXT** on tomorrow's tier (persimmon outline), or a small lock for later tiers. Milestones get a gold outline; the selected row gets an ink outline. Afterglow rows follow an "Afterglow" heading. Tapping a row selects it for the showcase, claims it, or opens the Plus sheet, as tiles do.
+- **Track (prototype)** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
 - **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
 - **Dock:** "Claim all N" (with a stack of the waiting rewards) when 2+ are waiting. Otherwise the dark Plus card counting the Plus rewards you've *already earned* (Clash Royale), which opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr).
 - **Reward stack** (AvatarCircles pattern, squared): overlapping rounded-square frames, each on its rarity backdrop, best rarity first, separated by a ring in the surface colour. The dock shows 3; the Plus sheet shows 6 plus a "+N" square. They pop in one after another when the sheet opens.

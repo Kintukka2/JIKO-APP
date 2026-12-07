@@ -116,7 +116,10 @@ export function stepLine(r: Reward, s: Season) {
   if (r.afterglow) return `Afterglow day ${r.tier - TIERS}. Bonus gems!`;
   const state = tileState(r, s);
   if (state === 'claimable') return `Tier ${r.tier}! Something for us.`;
-  if (state === 'locked') return `Tier ${r.tier}. Plus has a ${r.kind.toLowerCase()} here.`;
+  if (state === 'locked') {
+    const kind = r.kind.toLowerCase();
+    return `Tier ${r.tier}. Plus has ${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind} here.`;
+  }
   return `Tier ${r.tier}. Nice to see you!`;
 }
 

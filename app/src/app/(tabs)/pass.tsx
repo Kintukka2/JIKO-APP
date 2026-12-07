@@ -1,8 +1,8 @@
-// Season 1 "First Light" (spec §8, BRAND §8): one Step forward a day, rewards to claim along a 60-tier track.
+// Season 1 "First Light" (spec §8, BRAND §8, decision #48): the sky and showcase up top, one Step forward a day, rewards to claim down the path.
 import { Image } from 'expo-image';
-import { Check, ChevronLeft, ChevronRight, FastForward, PawPrint, Star, Timer } from 'lucide-react-native';
+import { Check, FastForward, PawPrint, Star, Timer } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeInUp,
@@ -28,12 +28,10 @@ import {
   RARITY,
   RarityGem,
   rarityName,
-  RewardTile,
+  RewardRow,
   showcase,
   Sky,
   skyFor,
-  TILE_GAP,
-  TILE_W,
 } from '@/components/season';
 import { PlusSheet, RevealSheet, SkipSheet } from '@/components/season-sheets';
 import { Text } from '@/components/text';
@@ -66,15 +64,12 @@ const FACE: Record<LifeStage, number> = {
   trailblazer: require('../../../assets/images/tabIcons/face-trailblazer.png'),
 };
 const SKY_H = 330;
-const PITCH = TILE_W + TILE_GAP;
-const AFTERGLOW_GAP = 48;
 const CARD = '#1f3b41';
 
 export default function Pass() {
   const p = usePalette();
   const game = useGame();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
   useEffect(ensureSeason, []);
 
   const season = game.season;
@@ -110,28 +105,8 @@ export default function Pass() {
     return () => clearTimeout(id);
   }, [say]);
 
-  // ---------- track geometry ----------
-  const track = useRef<ScrollViewInstance>(null);
-  const [trackW, setTrackW] = useState(width);
-  const [scrollX, setScrollX] = useState(0);
-  const pad = trackW / 2 - TILE_W / 2;
-  const cx = (t: number) => pad + (t - 1) * PITCH + (t > TIERS ? AFTERGLOW_GAP : 0) + TILE_W / 2;
-  const scrollTo = (t: number, animated = true) => track.current?.scrollTo({ x: cx(t) - trackW / 2, animated });
-  const markerX = tier ? cx(tier) : cx(1) - PITCH / 2;
-  const marker = useSharedValue(markerX);
-  useEffect(() => marker.set(withSpring(markerX, { damping: 16, stiffness: 140 })), [markerX, marker]);
   const shake = useSharedValue(0);
-  const markerStyle = useAnimatedStyle(() => ({ transform: [{ translateX: marker.value - 26 + shake.value }] }));
-  const fillStyle = useAnimatedStyle(() => ({ width: Math.max(0, marker.value) }));
-
-  const first = useRef(true);
-  useEffect(() => {
-    if (!season || !trackW) return;
-    scrollTo(sel, !first.current);
-    first.current = false;
-    // Centre the selected tile when the track is measured.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trackW, !!season]);
+  const faceStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
 
   const states = useMemo(() => (season ? TRACK.map((r) => tileState(r, season)) : []), [season]);
   if (!season) return <View style={{ flex: 1, backgroundColor: p.bg }} />;
@@ -147,7 +122,6 @@ export default function Pass() {
   const stepping = canStep(season, now);
   const afterglow = tier > TIERS || (tier >= TIERS && day > TIERS);
   const progress = afterglow ? (tier - TIERS) / 6 : tier / TIERS;
-  const todayOff = tier > 0 && Math.abs(cx(tier) - scrollX - trackW / 2) > trackW / 2;
 
   const select = (t: number, quiet?: boolean) => {
     setSel(t);
@@ -161,7 +135,6 @@ export default function Pass() {
     feel.thud();
     setSel(r.tier);
     setSay(stepLine(r, { ...season, tier: r.tier }));
-    scrollTo(r.tier);
   };
 
   const rest = () => {
@@ -191,7 +164,7 @@ export default function Pass() {
 
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: space.lg }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: space.xxl * 2 }}>
         {/* ---------- sky ---------- */}
         <View style={{ height: SKY_H + insets.top }}>
           <Sky tier={tier} height={SKY_H + insets.top} />
@@ -301,84 +274,7 @@ export default function Pass() {
             </View>
           </View>
 
-          {/* ---------- track ---------- */}
-          <View onLayout={(e) => setTrackW(e.nativeEvent.layout.width)}>
-            <ScrollView
-              ref={track}
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              onScroll={(e) => setScrollX(e.nativeEvent.contentOffset.x)}
-              scrollEventThrottle={64}
-              accessibilityLabel="Season rewards">
-              <View style={{ paddingHorizontal: pad, paddingTop: 10 }}>
-                <View style={styles.lane}>
-                  {TRACK.map((r, i) => (
-                    <View key={r.tier} style={{ flexDirection: 'row', alignItems: 'center' }}>
-                      {r.tier === TIERS + 1 && (
-                        <View style={styles.ag}>
-                          <Text style={styles.agText}>AFTERGLOW</Text>
-                        </View>
-                      )}
-                      <RewardTile reward={r} state={states[i]} selected={r.tier === sel} ring={p.ink} onPress={() => tapTile(r)} />
-                    </View>
-                  ))}
-                </View>
-                <View style={styles.rail}>
-                  <View style={[styles.railLine, { backgroundColor: p.line, left: -pad, right: -pad }]} />
-                  <Animated.View style={[styles.railLine, styles.railFill, { left: -pad }, fillStyle]} />
-                  {TRACK.map((r, i) => {
-                    const on = r.tier <= tier;
-                    const done = states[i] === 'claimed';
-                    return (
-                      <View
-                        key={r.tier}
-                        style={[
-                          styles.node,
-                          { left: cx(r.tier) - pad - 12, backgroundColor: on ? CLAIM : p.surface, borderColor: on ? CLAIM : p.line },
-                        ]}>
-                        {done ? (
-                          <Check size={12} color="#fff" strokeWidth={3.6} />
-                        ) : (
-                          <Text style={[styles.nodeText, { color: on ? '#fff' : p.muted }]}>{r.tier}</Text>
-                        )}
-                      </View>
-                    );
-                  })}
-                  <Animated.View style={[styles.marker, { marginLeft: -pad }, markerStyle]}>
-                    <Pressable
-                      onPress={stepping ? step : rest}
-                      accessibilityRole="button"
-                      accessibilityLabel={stepping ? 'Step forward one tier' : 'Today’s step is done'}
-                      style={[styles.face, { borderColor: stepping ? CLAIM : p.line, backgroundColor: p.surface }]}>
-                      <Image source={FACE[stage]} style={{ width: 40, height: 40 }} contentFit="cover" />
-                    </Pressable>
-                  </Animated.View>
-                </View>
-              </View>
-            </ScrollView>
-            {todayOff && (
-              <Pressable
-                onPress={() => {
-                  select(tier, true);
-                  scrollTo(tier);
-                }}
-                accessibilityRole="button"
-                accessibilityLabel="Back to today’s tier"
-                style={[
-                  styles.today,
-                  cx(tier) < scrollX + trackW / 2 ? { left: 8 } : { right: 8 },
-                  { backgroundColor: p.surface, borderColor: p.line },
-                ]}>
-                {cx(tier) < scrollX + trackW / 2 ? (
-                  <ChevronLeft size={20} color={p.ink} strokeWidth={3} />
-                ) : (
-                  <ChevronRight size={20} color={p.ink} strokeWidth={3} />
-                )}
-              </Pressable>
-            )}
-          </View>
-
-          {/* ---------- dock ---------- */}
+          {/* ---------- Claim all, or Plus ---------- */}
           <View style={styles.inner}>
             {claimable.length >= 2 ? (
               <Pressable onPress={claimAll} accessibilityRole="button" style={[styles.dock, { backgroundColor: CLAIM }]}>
@@ -424,6 +320,66 @@ export default function Pass() {
               </Pressable>
             )}
           </View>
+          {/* ---------- the path ---------- */}
+          <View style={[styles.inner, { gap: 0 }]} accessibilityLabel="Season rewards">
+            {TRACK.map((r, i) => {
+              const reached = r.tier <= tier;
+              const isHere = r.tier === Math.max(1, tier);
+              const done = states[i] === 'claimed';
+              return (
+                <View key={r.tier}>
+                  {r.tier === TIERS + 1 && (
+                    <View style={styles.agHead}>
+                      <Text variant="label" style={{ color: '#8a63d2', letterSpacing: 1.2 }}>
+                        AFTERGLOW
+                      </Text>
+                      <Text variant="caption" tone="muted">
+                        Bonus gems for everyone, from day 61
+                      </Text>
+                    </View>
+                  )}
+                  <View style={styles.tier}>
+                    <View style={styles.rail}>
+                      {i > 0 && <View style={[styles.line, styles.lineTop, { backgroundColor: reached ? p.primary : p.line }]} />}
+                      {i < TRACK.length - 1 && (
+                        <View style={[styles.line, styles.lineBottom, { backgroundColor: r.tier < tier ? p.primary : p.line }]} />
+                      )}
+                      {isHere ? (
+                        <Animated.View style={faceStyle}>
+                          <Pressable
+                            onPress={stepping ? step : rest}
+                            accessibilityRole="button"
+                            accessibilityLabel={stepping ? 'Step forward one tier' : 'Today’s step is done'}
+                            style={[styles.face, { borderColor: stepping ? p.primary : p.line, backgroundColor: p.surface }]}>
+                            <Image source={FACE[stage]} style={{ width: 38, height: 38 }} contentFit="cover" />
+                          </Pressable>
+                        </Animated.View>
+                      ) : (
+                        <View
+                          style={[
+                            styles.node,
+                            { backgroundColor: reached ? p.primary : p.surface, borderColor: reached ? p.primary : p.line },
+                          ]}>
+                          {done ? (
+                            <Check size={13} color={p.onPrimary} strokeWidth={3.4} />
+                          ) : (
+                            <Text style={[styles.nodeText, { color: reached ? p.onPrimary : p.muted }]}>{r.tier}</Text>
+                          )}
+                        </View>
+                      )}
+                    </View>
+                    <RewardRow
+                      reward={r}
+                      state={states[i]}
+                      next={r.tier === tier + 1}
+                      selected={r.tier === sel}
+                      onPress={() => tapTile(r)}
+                    />
+                  </View>
+                </View>
+              );
+            })}
+          </View>
         </View>
       </ScrollView>
 
@@ -451,7 +407,6 @@ export default function Pass() {
           feel.win();
           setSel(tier + n);
           setSay(n >= 10 ? 'Summit dash! Look how far we came.' : 'Whoosh! A shortcut.');
-          setTimeout(() => scrollTo(tier + n), 250);
         }}
       />
       <RevealSheet got={got} onClose={() => setGot(null)} />
@@ -527,43 +482,15 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.35)',
   },
   done: { width: 20, height: 20, borderRadius: 10, backgroundColor: '#7fd0c8', alignItems: 'center', justifyContent: 'center' },
-  lane: { flexDirection: 'row', gap: TILE_GAP, alignItems: 'center', height: 150 },
-  ag: { width: AFTERGLOW_GAP - TILE_GAP, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch' },
-  agText: {
-    fontFamily: 'Beacon-Bold',
-    fontSize: 11,
-    letterSpacing: 1.4,
-    color: '#8a63d2',
-    transform: [{ rotate: '-90deg' }],
-    width: 110,
-    textAlign: 'center',
-  },
-  rail: { height: 56, justifyContent: 'center' },
-  railLine: { position: 'absolute', height: 5, borderRadius: 3, top: 26 },
-  railFill: { backgroundColor: CLAIM },
-  node: {
-    position: 'absolute',
-    top: 16,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 2.5,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  nodeText: { fontFamily: 'Beacon-Bold', fontSize: 10 },
-  marker: { position: 'absolute', top: 2, left: 0 },
-  face: { width: 52, height: 52, borderRadius: 26, borderWidth: 3.5, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
-  today: {
-    position: 'absolute',
-    top: 60,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  agHead: { paddingLeft: 52, paddingTop: space.md, paddingBottom: space.xs, gap: 2 },
+  tier: { flexDirection: 'row', alignItems: 'center', minHeight: 84 },
+  rail: { width: 44, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', marginRight: space.sm },
+  line: { position: 'absolute', width: 4, borderRadius: 2 },
+  lineTop: { top: 0, bottom: '50%' },
+  lineBottom: { top: '50%', bottom: 0 },
+  node: { width: 28, height: 28, borderRadius: 14, borderWidth: 2.5, alignItems: 'center', justifyContent: 'center' },
+  nodeText: { fontFamily: 'Beacon-Bold', fontSize: 12 },
+  face: { width: 46, height: 46, borderRadius: 23, borderWidth: 3, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   dock: { flexDirection: 'row', alignItems: 'center', gap: space.sm + 4, borderRadius: radius.lg, padding: space.md - 4, minHeight: 64 },
   plusBar: { backgroundColor: '#22264a' },
   star: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },

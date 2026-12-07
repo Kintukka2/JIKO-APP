@@ -1,12 +1,13 @@
 // Pieces of the season pass (BRAND §8): the sunrise sky, the reward tiles, the rarity gem and small art stacks.
 import { Image } from 'expo-image';
-import { Check } from 'lucide-react-native';
+import { Check, Lock } from 'lucide-react-native';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import type { Rarity, Reward, TileState } from '@/lib/season';
 import { TIERS } from '@/lib/season';
+import { usePalette } from '@/theme';
 
 import { REWARD_ART } from './reward-art';
 import { Text } from './text';
@@ -156,11 +157,7 @@ export function LockBadge({ size = 22 }: { size?: number }) {
   );
 }
 
-// ---------- tiles ----------
-
-export const TILE_W = 100;
-export const TILE_H = 134;
-export const TILE_GAP = 10;
+// ---------- rows ----------
 
 const BACKDROP: Record<Rarity | 'afterglow', string[]> = {
   common: ['#fffaf2', '#f4e5d1'],
@@ -191,22 +188,22 @@ function Backdrop({ reward, w, h, id }: { reward: Reward; w: number | string; h:
   );
 }
 
-export function RewardTile({
+/** One reward on the season path: art, name, and what you can do with it now. */
+export function RewardRow({
   reward,
   state,
+  next,
   selected,
-  ring = INK,
   onPress,
 }: {
   reward: Reward;
   state: TileState;
+  /** The tier tomorrow's step reaches. */
+  next: boolean;
   selected: boolean;
-  /** Selection outline: the theme's ink, so it shows in dark mode too. */
-  ring?: string;
   onPress: () => void;
 }) {
-  const future = state === 'future' || state === 'futurelock';
-  const band = state === 'claimable' ? 'Claim' : state === 'locked' ? 'Unlock' : null;
+  const p = usePalette();
   const label = {
     future: 'not reached yet',
     futurelock: 'Plus, not reached yet',
@@ -214,37 +211,65 @@ export function RewardTile({
     claimed: 'claimed',
     claimable: 'ready to claim',
   }[state];
+  const tag = reward.afterglow
+    ? { text: 'AFTERGLOW', color: '#8a63d2' }
+    : reward.free
+      ? { text: 'FREE', color: p.secondary }
+      : { text: 'PLUS', color: p.muted };
+  const future = state === 'future' || state === 'futurelock';
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected }}
       accessibilityLabel={`Tier ${reward.tier}, ${reward.name}, ${label}`}
-      style={[
-        styles.tile,
-        { borderColor: selected ? ring : reward.milestone ? '#f2b33d' : 'rgba(42,30,26,0.08)' },
-        selected && styles.selected,
+      style={({ pressed }) => [
+        styles.row,
+        { marginVertical: 5 },
+        {
+          backgroundColor: p.surface,
+          borderColor: selected ? p.ink : next ? p.primary : reward.milestone ? '#f2b33d' : p.line,
+          opacity: pressed ? 0.85 : 1,
+        },
       ]}>
-      <Backdrop reward={reward} w={TILE_W} h={TILE_H} id={`t${reward.tier}`} />
-      <View style={styles.tileArt}>
-        <Image source={REWARD_ART[reward.art]} style={{ width: 72, height: 72 }} contentFit="contain" />
-        {reward.gems ? <Text style={styles.amt}>{reward.gems}</Text> : null}
+      <View style={[styles.rowArt, future && { opacity: 0.8 }]}>
+        <Backdrop reward={reward} w={56} h={56} id={`r${reward.tier}`} />
+        <Image source={REWARD_ART[reward.art]} style={{ width: 46, height: 46 }} contentFit="contain" />
       </View>
-      {future && <View style={[StyleSheet.absoluteFill, styles.veil]} />}
-      {band && (
-        <View style={[styles.band, { backgroundColor: band === 'Claim' ? CLAIM : GOLD }]}>
-          <Text style={styles.bandText}>{band.toUpperCase()}</Text>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text variant="label" style={{ fontSize: 15 }} numberOfLines={2}>
+          {reward.name}
+        </Text>
+        <View style={styles.tagRow}>
+          <Text variant="caption" style={{ color: tag.color, fontFamily: 'Beacon-Bold' }}>
+            {tag.text}
+          </Text>
+          <Text
+            variant="caption"
+            style={{ color: reward.afterglow ? '#a88ae6' : RARITY[reward.rarity][p.scheme === 'dark' ? 'color' : 'ink'] }}>
+            · {rarityName(reward)}
+          </Text>
         </View>
-      )}
-      {(state === 'locked' || state === 'futurelock') && (
-        <View style={styles.corner}>
-          <LockBadge />
+      </View>
+      {state === 'claimable' ? (
+        <View style={[styles.pill, { backgroundColor: CLAIM }]}>
+          <Text style={styles.pillText}>Claim</Text>
         </View>
-      )}
-      {state === 'claimed' && (
-        <Animated.View entering={ZoomIn.springify().damping(10)} style={[styles.corner, styles.check]}>
-          <Check size={14} color="#fff" strokeWidth={3.6} />
+      ) : state === 'locked' ? (
+        <View style={[styles.pill, styles.soft, { borderColor: GOLD }]}>
+          <Lock size={13} color={p.scheme === 'dark' ? GOLD : '#9a6a00'} strokeWidth={2.8} />
+          <Text style={[styles.pillText, { color: p.scheme === 'dark' ? GOLD : '#9a6a00' }]}>Plus</Text>
+        </View>
+      ) : state === 'claimed' ? (
+        <Animated.View entering={ZoomIn.springify().damping(10)} style={styles.check}>
+          <Check size={15} color="#fff" strokeWidth={3.4} />
         </Animated.View>
+      ) : next ? (
+        <Text variant="caption" tone="primary" style={{ fontFamily: 'Beacon-Bold' }}>
+          NEXT
+        </Text>
+      ) : (
+        <Lock size={16} color={p.muted} strokeWidth={2.4} accessibilityLabel={state === 'futurelock' ? 'Plus' : 'Not reached yet'} />
       )}
     </Pressable>
   );
@@ -291,30 +316,13 @@ export const showcase = (list: Reward[]) => {
 
 const styles = StyleSheet.create({
   mtn: { position: 'absolute', left: 0, right: 0, width: '100%' },
-  tile: {
-    width: TILE_W,
-    height: TILE_H,
-    borderRadius: 22,
-    borderWidth: 2.5,
-    overflow: 'hidden',
-    backgroundColor: '#fffaf2',
-  },
-  selected: { borderWidth: 3.5, transform: [{ scale: 1.05 }] },
-  tileArt: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 26 },
-  amt: {
-    marginTop: -14,
-    fontFamily: 'Mallow-ExtraBold',
-    fontSize: 22,
-    color: '#fff',
-    textShadowColor: 'rgba(42,30,26,0.55)',
-    textShadowOffset: { width: 0, height: 1.5 },
-    textShadowRadius: 3,
-  },
-  veil: { backgroundColor: 'rgba(236,242,244,0.5)' },
-  band: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 30, alignItems: 'center', justifyContent: 'center' },
-  bandText: { fontFamily: 'Beacon-Bold', fontSize: 13, letterSpacing: 1.4, color: INK },
-  corner: { position: 'absolute', top: 7, right: 7 },
-  check: { width: 22, height: 22, borderRadius: 11, backgroundColor: '#2ba8a0', alignItems: 'center', justifyContent: 'center' },
+  row: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 2, borderRadius: 18, padding: 8, paddingRight: 14 },
+  rowArt: { width: 56, height: 56, borderRadius: 14, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  tagRow: { flexDirection: 'row', gap: 4, alignItems: 'center' },
+  pill: { borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  soft: { borderWidth: 2, paddingHorizontal: 10, paddingVertical: 5 },
+  pillText: { fontFamily: 'Beacon-Bold', fontSize: 14, color: INK },
+  check: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#2ba8a0', alignItems: 'center', justifyContent: 'center' },
   stack: { flexDirection: 'row', alignItems: 'center' },
   sq: {
     width: 36,
