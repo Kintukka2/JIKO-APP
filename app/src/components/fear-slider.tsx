@@ -103,11 +103,12 @@ export function FearSlider({
             <Animated.View
               entering={FadeIn.duration(motion.base)}
               pointerEvents="none"
-              style={[styles.ghost, { left: at(ghost) + THUMB / 2 - 40 }]}>
-              <Text variant="caption" tone="muted" style={styles.ghostLabel}>
-                your guess
-              </Text>
-              <View style={[styles.ghostDot, { borderColor: p.surface, backgroundColor: fearColor(ghost) }]} />
+              style={[styles.ghost, { left: at(ghost) + THUMB / 2 - 50 }]}>
+              <View style={[styles.flag, { backgroundColor: p.surface, borderColor: fearColor(ghost) }]}>
+                <Text style={[styles.flagText, { color: fearInk(ghost, p.scheme) }]}>your guess</Text>
+              </View>
+              <View style={[styles.flagTip, { backgroundColor: p.surface, borderColor: fearColor(ghost) }]} />
+              <View style={[styles.tick, { backgroundColor: fearInk(ghost, p.scheme), borderColor: p.surface }]} />
             </Animated.View>
           )}
           {value != null && w > 0 && (
@@ -120,7 +121,7 @@ export function FearSlider({
           {/* End labels sit right under the bar, lined up with its two ends. */}
           <View style={styles.ends} pointerEvents="none">
             <Text variant="caption" tone="muted">
-              A breeze
+              Easy
             </Text>
             <Text variant="caption" tone="muted">
               Terrifying
@@ -151,8 +152,11 @@ const styles = StyleSheet.create({
     boxShadow: '0 3px 8px rgba(42,30,26,0.25)',
   },
   thumbText: { color: '#fff', fontSize: 18, lineHeight: 22 },
-  ghost: { position: 'absolute', top: 9, width: 80, alignItems: 'center', gap: 5 },
-  ghostDot: { width: 20, height: 20, borderRadius: 10, borderWidth: 3, boxShadow: '0 1px 4px rgba(42,30,26,0.22)' },
-  ghostLabel: { fontFamily: 'Beacon-SemiBold', fontSize: 12 },
+  // Flag sits above the bar; its tip and a slim tick point at the guessed notch (track spans y 37–55).
+  ghost: { position: 'absolute', top: 4, width: 100, alignItems: 'center' },
+  flag: { borderWidth: 2, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
+  flagText: { fontFamily: 'Beacon-SemiBold', fontSize: 12, lineHeight: 15 },
+  flagTip: { width: 8, height: 8, marginTop: -5, borderRightWidth: 2, borderBottomWidth: 2, transform: [{ rotate: '45deg' }] },
+  tick: { width: 6, height: 26, marginTop: 1, borderRadius: 3, borderWidth: 1.5 },
   ends: { position: 'absolute', top: 64, left: THUMB / 2 - 9, right: THUMB / 2 - 9, flexDirection: 'row', justifyContent: 'space-between' },
 });

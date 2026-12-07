@@ -70,7 +70,7 @@ export function ForecastSheet({
   const [value, setValue] = useState<number | null>(null);
   return (
     <Sheet open={open} label="Fear Forecast">
-      <SheetHead stage={stage} title="Fear Forecast" body={`How scary will “${quest.title}” be? Guess now, and see the gap after.`} />
+      <SheetHead stage={stage} title="Fear Forecast" say={`How scary will “${quest.title}” be?\nGuess now, see the gap after.`} />
       <FearSlider label="Fear Forecast" value={value} onChange={setValue} />
       <Button label={value ? 'Log Spark' : 'Slide to guess'} icon={Check} disabled={!value} onPress={() => onDone(value)} />
       <Button kind="ghost" label="Skip the guess" onPress={() => onDone(null)} />
