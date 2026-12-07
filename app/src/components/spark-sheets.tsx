@@ -189,10 +189,7 @@ export function CelebrateSheet({
   const value = shown ?? 0;
   const tint = value ? fearColor(value) : p.primary;
   const head = {
-    lighter: [
-      `${(forecast ?? 0) - (actual ?? 0)} less scary than you feared!`,
-      'Your brain turned the volume up. You turned it back down.',
-    ],
+    lighter: ['Less scary than you feared!', 'The worry was bigger than the real thing. Let’s remember that next time.'],
     heavier: ['Tougher than you thought', 'And you still did it. That’s what brave really is, and it gets easier each time.'],
     same: ['Spot on!', 'You know yourself well. That’s a superpower.'],
     none: ['You did it!', 'Every brave day counts.'],
