@@ -62,3 +62,6 @@ export function shade(hex: string, amount: number) {
   const [r, g, b] = [ch(n >> 16), ch((n >> 8) & 255), ch(n & 255)];
   return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
 }
+
+/** A fear colour as text: darker on light backgrounds, lighter on dark, so it stays readable. */
+export const fearInk = (n: number, scheme: 'light' | 'dark') => shade(fearColor(n), scheme === 'dark' ? 0.25 : -0.38);

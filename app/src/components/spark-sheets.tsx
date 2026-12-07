@@ -1,5 +1,5 @@
 // The three Spark popups: the Fear Forecast after accepting, the real rating after doing it, and the celebration.
-import { Check, Flame, Heart, Lock } from 'lucide-react-native';
+import { Check, Flame, Heart } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, {
@@ -35,14 +35,14 @@ export const STAGE_NAME: Record<LifeStage, string> = {
 
 function SheetHead({ stage, title, body }: { stage: LifeStage; title: string; body: string }) {
   return (
-    <View style={styles.head}>
-      <Jiko stage={stage} size={72} label="Jiko" />
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="title" accessibilityRole="header" style={{ lineHeight: 30 }}>
-          {title}
-        </Text>
-        <Text tone="muted">{body}</Text>
-      </View>
+    <View style={styles.sheetHead}>
+      <Jiko stage={stage} size={64} label="Jiko" />
+      <Text variant="title" accessibilityRole="header" style={styles.centerText}>
+        {title}
+      </Text>
+      <Text tone="muted" style={styles.centerText}>
+        {body}
+      </Text>
     </View>
   );
 }
@@ -64,7 +64,7 @@ export function ForecastSheet({
     <Sheet open={open} label="Fear Forecast">
       <SheetHead stage={stage} title="Fear Forecast" body={`How scary will “${quest.title}” be? Guess now, and see the gap after.`} />
       <FearSlider label="Fear Forecast" value={value} onChange={setValue} />
-      <Button label={value ? 'Save my guess' : 'Slide to guess'} icon={Lock} disabled={!value} onPress={() => onDone(value)} />
+      <Button label={value ? 'Log Spark' : 'Slide to guess'} icon={Check} disabled={!value} onPress={() => onDone(value)} />
       <Button kind="ghost" label="Skip the guess" onPress={() => onDone(null)} />
     </Sheet>
   );
@@ -91,26 +91,23 @@ export function ReflectSheet({
   const [note, setNote] = useState('');
   return (
     <Sheet open={open} onClose={onClose} label="How scary was it, really?">
-      <SheetHead stage={stage} title="How scary was it, really?" body="Be honest. There’s no wrong answer." />
+      <SheetHead stage={stage} title="How scary was it, really?" body="Be honest, there’s no wrong answer." />
       <FearSlider label="How scary it really was" value={actual} onChange={setActual} ghost={forecast} />
-      <View style={{ gap: space.xs }}>
-        <Text variant="label">{quest.reflection_prompt}</Text>
+      <View style={styles.note}>
+        <Text variant="label" tone="muted">
+          {quest.reflection_prompt}
+        </Text>
         <TextInput
           value={note}
           onChangeText={setNote}
-          placeholder="One line, if you like (optional)"
+          placeholder="A line, if you like. Optional."
           placeholderTextColor={p.muted}
           maxLength={200}
           accessibilityLabel="Reflection"
           style={[styles.input, { color: p.ink, borderColor: note ? p.primary : p.line, backgroundColor: p.surface }]}
         />
       </View>
-      <Button
-        label={actual ? 'Save my brave day' : 'Slide to rate it first'}
-        icon={Check}
-        disabled={!actual}
-        onPress={() => actual && onSave(actual, note)}
-      />
+      <Button label="Continue" disabled={!actual} onPress={() => actual && onSave(actual, note)} />
     </Sheet>
   );
 }
@@ -292,6 +289,8 @@ function Scale({ forecast, shown }: { forecast: number; shown: number }) {
 
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  sheetHead: { alignItems: 'center', gap: 2 },
+  note: { gap: space.xs + 2 },
   input: {
     borderWidth: 2,
     borderRadius: radius.md,

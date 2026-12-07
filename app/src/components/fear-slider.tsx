@@ -8,7 +8,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { feel, motion } from '@/lib/feel';
 import { colors, space, usePalette } from '@/theme';
 
-import { FEAR_WORDS, fearColor } from './meta';
+import { FEAR_WORDS, fearColor, fearInk, shade } from './meta';
 import { Text } from './text';
 
 const THUMB = 46;
@@ -61,11 +61,11 @@ export function FearSlider({
   return (
     <View style={styles.wrap}>
       <View style={styles.readout} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Text variant="wrapped" style={[styles.big, { color: tint }]}>
+        <Text variant="wrapped" style={{ color: value ? shade(tint, p.scheme === 'dark' ? 0.1 : -0.12) : p.line }}>
           {value ?? '?'}
         </Text>
-        <Text variant="heading" style={{ color: value ? p.ink : p.muted }}>
-          {value ? FEAR_WORDS[value - 1] : ghost != null ? 'Slide to rate it' : 'Slide to guess'}
+        <Text variant="heading" style={{ color: value ? fearInk(value, p.scheme) : p.muted }}>
+          {value ? FEAR_WORDS[value - 1] : 'Slide or tap the bar'}
         </Text>
       </View>
 
@@ -104,9 +104,9 @@ export function FearSlider({
               entering={FadeIn.duration(motion.base)}
               pointerEvents="none"
               style={[styles.ghost, { left: at(ghost) + THUMB / 2 - 40 }]}>
-              <View style={[styles.ghostRing, { borderColor: p.ink, backgroundColor: fearColor(ghost) }]} />
-              <Text variant="caption" style={[styles.ghostLabel, { color: p.ink }]}>
-                guessed {ghost}
+              <View style={[styles.ghostDot, { borderColor: p.surface, backgroundColor: fearColor(ghost) }]} />
+              <Text variant="caption" tone="muted" style={styles.ghostLabel}>
+                your guess
               </Text>
             </Animated.View>
           )}
@@ -133,8 +133,7 @@ export function FearSlider({
 
 const styles = StyleSheet.create({
   wrap: { gap: space.xs },
-  readout: { flexDirection: 'row', alignItems: 'baseline', gap: space.md, minHeight: 60 },
-  big: { minWidth: 44 },
+  readout: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', gap: space.sm + 4, minHeight: 60 },
   hit: { height: 92, justifyContent: 'center' },
   track: { height: 18, borderRadius: 9, marginHorizontal: THUMB / 2 - 9, justifyContent: 'center' },
   notches: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 5 },
@@ -151,8 +150,8 @@ const styles = StyleSheet.create({
     boxShadow: '0 3px 8px rgba(42,30,26,0.25)',
   },
   thumbText: { color: '#fff', fontSize: 18, lineHeight: 22 },
-  ghost: { position: 'absolute', top: 35, width: 80, alignItems: 'center', gap: 6 },
-  ghostRing: { width: 22, height: 22, borderRadius: 11, borderWidth: 3 },
-  ghostLabel: { fontFamily: 'Beacon-Bold', fontSize: 12 },
+  ghost: { position: 'absolute', top: 36, width: 80, alignItems: 'center', gap: 7 },
+  ghostDot: { width: 20, height: 20, borderRadius: 10, borderWidth: 3, boxShadow: '0 1px 4px rgba(42,30,26,0.22)' },
+  ghostLabel: { fontFamily: 'Beacon-SemiBold', fontSize: 12 },
   ends: { flexDirection: 'row', justifyContent: 'space-between' },
 });
