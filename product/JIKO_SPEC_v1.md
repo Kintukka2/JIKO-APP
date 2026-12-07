@@ -555,6 +555,22 @@ WrappedSnapshot user_id, season_id, payload(json)
 - Gentle notifications
 - iOS and Android
 
+### 17.1 Tech stack
+Board: `product/tech/stack-board.html`. Code: `app/`.
+
+| Layer | Choice |
+|---|---|
+| App | Expo + React Native, TypeScript, Expo Router; builds, store submits and over-the-air updates through EAS |
+| Motion and art | Reanimated + Skia; Rive considered later for Jiko's rig |
+| Purchases | RevenueCat over StoreKit 2 and Play Billing, receipts checked server side |
+| Notifications | Expo Notifications: local daily reminders, push for Wanderings and season events |
+| Data and accounts | Supabase: Postgres with row-level security, anonymous sign-in upgraded to Apple or Google, edge functions, cron |
+| Quest pipeline (§4.6) | Claude Opus 5.5 via the Anthropic SDK in edge functions: structured output, zod schema check, a Claude reviewer pass, pool cache in Postgres. Pool fills run ahead of demand |
+| App data | Zustand for screen state, TanStack Query for server data, zod schemas shared by app and backend |
+| Monitoring | Sentry for crashes, PostHog for the funnel and quest ratings |
+
+Build order: M0 skeleton, M1 first Spark (onboarding, Daily Spark, Fear Forecast), M2 season pass, M3 quest loop, M4 Jiko and home, M5 store ready.
+
 **Later:**
 - Onsen Garden and Attic (scaffolded, unlocked in Season 2)
 - Allies, Visits and shared quests
@@ -612,3 +628,4 @@ WrappedSnapshot user_id, season_id, payload(json)
 | 42 | Tiers advance only when the user taps **Step forward** after opening the app (one step per day, not banked). Level packs become **Skip ahead**: +5 for $2.99, +10 for $4.99 |
 | 43 | Season pass screen **v2 signed off** (BRAND §8, `product/brand/prototypes/season-pass-v2.html`); production swaps in real per-item reward art |
 | 44 | Jiko character v2 locked: four life-stage masters in the expressions-sheet style (BRAND §2). All 24 appearance options ship at launch. Back items always peek out from behind the body |
+| 45 | Tech stack (§17.1): Expo + React Native (TypeScript), Supabase, Claude Opus 5.5 for quest writing and review, RevenueCat, Expo Notifications, Sentry, PostHog. M0 skeleton built in `app/` |

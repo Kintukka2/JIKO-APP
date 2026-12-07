@@ -1,0 +1,178 @@
+<title>JIKO Tech Stack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a decision board for the owner, finding first
+   IDEA a cross-section of the snowy mountain: each layer of the stack is a stratum, Jiko stands on top where the user is
+   PICTURE the layered stack drawn as full-width strata, phone at the summit, Claude at the bedrock
+   COLOUR Onsen Dawn: snow ground, ink, persimmon for the pick, teal for checks; onsen night in dark mode
+   TYPE Mallow display + Beacon text, the brand pair
+   LAYOUT laptop: title and verdict chips across the top, strata full width beneath; phone: same order, strata stack */
+{{FONTS}}
+:root{color-scheme:light dark;--bg:light-dark(#fffcf8,#13242a);--surface:light-dark(#fff,#1e343b);--alt:light-dark(#fff4ea,#172c33);--line:light-dark(#ede4dc,#2c474f);--ink:light-dark(#2a1e1a,#f4ede6);--muted:light-dark(#6b5a52,#afc0c0);--per:#f2803c;--perd:light-dark(#b8521a,#f5a46e);--teal:light-dark(#1b7f78,#5cc9c0);--no:light-dark(#a9998f,#6f8a8e);--s1:light-dark(#ffffff,#24414a);--s2:light-dark(#fde7d4,#2a3d52);--s3:light-dark(#f8d2b4,#304457);--s4:light-dark(#cdebe7,#1d4a4c);--s5:light-dark(#9fd6cf,#16393c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Beacon,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--alt)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Mallow,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:8px}
+h3{font-size:19px;font-weight:800}
+p{margin:0 0 10px;max-width:68ch}
+.lede{font-size:17px;color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;align-items:end;margin-bottom:26px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.num b{display:block;font:800 clamp(24px,3vw,32px)/1 Mallow;color:var(--perd);white-space:nowrap}
+.num span{font-size:14px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+/* strata */
+.mtn{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.peak{position:relative;height:150px;background:linear-gradient(180deg,light-dark(#ffe9d6,#2b3f5c),light-dark(#fff6ec,#1d3140))}
+.peak svg{position:absolute;inset:0;width:100%;height:100%}
+.peak img{position:absolute;left:50%;bottom:0;height:128px;transform:translateX(-50%)}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.25fr);gap:6px 22px;align-items:center;padding:16px clamp(14px,2.4vw,28px)}
+.layer .k{font:800 14px Beacon;color:var(--muted)}
+.layer .pick{font:800 clamp(19px,2vw,23px)/1.1 Mallow}
+.layer .pick small{display:block;font:600 14px Beacon;color:var(--muted);margin-top:3px;letter-spacing:0}
+.layer p{margin:0;font-size:15px}
+.l1{background:var(--s1)}.l2{background:var(--s2)}.l3{background:var(--s3)}.l4{background:var(--s4)}.l5{background:var(--s5)}
+/* compare */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+thead th{font:800 18px Mallow;border-bottom:2px solid var(--ink)}
+thead th.win{color:var(--perd)}
+thead th small{display:block;font:600 13px Beacon;color:var(--muted)}
+td:first-child,th:first-child{width:22%;font-weight:700}
+td.win{background:color-mix(in srgb,var(--per) 9%,transparent)}
+.m{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-4px;margin-right:6px}
+.y{background:var(--teal)}.h{background:linear-gradient(90deg,var(--teal) 50%,var(--no) 50%)}.n{background:var(--no)}
+/* pipeline */
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:18px;counter-reset:s}
+.stop{position:relative;padding:0 10px 0 0}
+.stop::before{content:"";position:absolute;left:22px;right:0;top:21px;height:4px;background:var(--per)}
+.stop:last-child::before{display:none}
+.dot{position:relative;width:46px;height:46px;border-radius:50%;background:var(--surface);border:4px solid var(--per);display:grid;place-items:center;font:800 18px Mallow;color:var(--perd)}
+.stop.ok .dot{border-color:var(--teal);color:var(--teal)}
+.stop h3{margin:12px 0 4px;font-size:17px}
+.stop p{font-size:14px;color:var(--muted);margin:0}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--per)}
+.bar i.t{background:var(--teal)}
+.bar b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.ph{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ph.now{border:2px solid var(--per)}
+.ph h3{font-size:18px}
+.ph .tag{font:700 13px Beacon;color:var(--muted)}
+.ph.now .tag{color:var(--perd)}
+.ph ul{margin:8px 0 0;padding-left:18px;font-size:14px}.ph li{margin-bottom:4px}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--ink);color:var(--bg);border-radius:22px;padding:20px 24px}
+.ask h2{color:var(--bg);margin:0 0 4px}.ask p{margin:0;opacity:.85}
+.ask .pill{font:800 16px Mallow;background:var(--per);color:#2a1e1a;border-radius:99px;padding:10px 18px;white-space:nowrap}
+.foot{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.layer{grid-template-columns:120px minmax(0,1fr)}.layer p{grid-column:1/-1}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.stop:nth-child(3)::before{display:none}.cost{grid-template-columns:1fr}.plan{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.layer{grid-template-columns:1fr}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.stop:nth-child(3)::before{display:block}.stop:nth-child(2n)::before{display:none}.plan{grid-template-columns:1fr}.ask{grid-template-columns:1fr}.bar{grid-template-columns:110px minmax(0,1fr) 60px}}
+</style>
+
+<section class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Build JIKO on Expo, Supabase and Claude</h1>
+    <p class="lede">One TypeScript codebase ships the iOS and Android apps, the backend and the quest pipeline. Every v1 feature in spec §17 has a mature, maintained piece for it, and the app skeleton is already running on this stack.</p>
+   </div>
+   <div class="nums">
+    <div class="num"><b>1</b><span>codebase for iOS, Android and the backend</span></div>
+    <div class="num"><b>0</b><span>servers to run: managed Postgres and edge functions</span></div>
+    <div class="num"><b>≈3¢</b><span>per validated quest, made ahead in the pool</span></div>
+    <div class="num"><b>~5 min</b><span>to ship a copy or art fix as an over-the-air update</span></div>
+   </div>
+  </div>
+
+  <div class="mtn" role="img" aria-label="The stack as mountain layers, from the phone at the top to Claude at the bottom">
+   <div class="peak"><svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L0 120 Q220 70 420 96 Q520 40 600 30 Q690 40 790 92 Q990 66 1200 112 L1200 150Z" fill="var(--s1)"/></svg><img src="{{JIKO}}" alt=""></div>
+   <div class="layer l1"><span class="k">On the phone</span><div class="pick">Expo + React Native<small>TypeScript · Expo Router · SDK 58</small></div><p>Native iOS and Android from one codebase. File-based screens, dev builds, store builds and over-the-air updates through EAS, no Mac needed to build.</p></div>
+   <div class="layer l2"><span class="k">Motion and art</span><div class="pick">Reanimated + Skia<small>Rive later for Jiko's rig</small></div><p>60fps tile steps, the rail ping, Jiko's breathe and hop, and the reward reveal all run on the UI thread. Skia draws snow, glows and the Wrapped share card.</p></div>
+   <div class="layer l3"><span class="k">Money and nudges</span><div class="pick">RevenueCat + Expo Notifications<small>StoreKit 2 and Play Billing underneath</small></div><p>Premium pass, Plus, Skip ahead and gem packs in one place, with receipts checked server side. Local daily reminders at the user's chosen time, push for "Jiko's back".</p></div>
+   <div class="layer l4"><span class="k">Data and accounts</span><div class="pick">Supabase<small>Postgres · row-level security · auth · cron</small></div><p>The §16 data model as SQL with each user locked to their own rows. Anonymous sign-in on first open, upgraded to Apple or Google later. Cron rolls seasons and brings Jiko home from Wanderings.</p></div>
+   <div class="layer l5"><span class="k">Quest writing</span><div class="pick">Claude Opus 5.5<small>Anthropic SDK in Supabase edge functions</small></div><p>Writes quests from the seed pool, a second pass reviews them against the Quest Constitution, zod checks the shape. Keys never touch the phone.</p></div>
+  </div>
+  <p class="foot" style="margin-top:12px">Also in: Zustand for screen state, TanStack Query for server data, zod schemas shared by app and backend, Sentry for crashes, PostHog for the funnel and quest ratings. Brand tokens and fonts come straight from <code>product/tokens/</code>.</p>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Why Expo over Flutter or fully native</h2>
+  <p>All three can ship JIKO. Expo wins on the things this app leans on hardest: one language end to end, instant fixes after launch, and the deepest bench of IAP and animation libraries.</p>
+  <div class="scroll"><table>
+   <thead><tr><th></th><th class="win">Expo + React Native<small>recommended</small></th><th>Flutter<small>Dart</small></th><th>Native<small>Swift + Kotlin</small></th></tr></thead>
+   <tbody>
+    <tr><td>Codebases to keep in step</td><td class="win"><span class="m y"></span>One, shared with the backend</td><td><span class="m h"></span>One app; backend in another language</td><td><span class="m n"></span>Two apps plus a backend</td></tr>
+    <tr><td>Season pass and Jiko motion</td><td class="win"><span class="m y"></span>Reanimated + Skia on the UI thread</td><td><span class="m y"></span>Excellent; its own renderer</td><td><span class="m y"></span>Best possible, built twice</td></tr>
+    <tr><td>Fixes after launch</td><td class="win"><span class="m y"></span>Over-the-air updates for JS and art</td><td><span class="m n"></span>Store review for every change</td><td><span class="m n"></span>Store review for every change</td></tr>
+    <tr><td>Purchases and subscriptions</td><td class="win"><span class="m y"></span>RevenueCat first-class SDK</td><td><span class="m y"></span>RevenueCat SDK</td><td><span class="m y"></span>StoreKit and Play Billing direct</td></tr>
+    <tr><td>Builds without a Mac</td><td class="win"><span class="m y"></span>EAS cloud builds and submits</td><td><span class="m h"></span>Needs CI with macOS runners</td><td><span class="m n"></span>Xcode on a Mac for iOS</td></tr>
+    <tr><td>Native feel (haptics, widgets, Live Activities)</td><td class="win"><span class="m h"></span>Native modules where needed</td><td><span class="m h"></span>Platform channels where needed</td><td><span class="m y"></span>Everything, directly</td></tr>
+    <tr><td>Time to a v1 in stores</td><td class="win"><span class="m y"></span>Fastest</td><td><span class="m h"></span>Close behind</td><td><span class="m n"></span>About twice the work</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>How a quest gets made</h2>
+  <p>Spec §4.6, mapped onto the stack. Pool filling runs ahead of demand, so the user never waits on the model.</p>
+  <div class="route">
+   <div class="stop"><div class="dot">1</div><h3>Seed pool</h3><p>~100 hand-written quests in Postgres, used as style anchors and examples.</p></div>
+   <div class="stop"><div class="dot">2</div><h3>Generate</h3><p>Edge function asks Claude for quests for a stat, bravery level, setting and budget.</p></div>
+   <div class="stop ok"><div class="dot">✓</div><h3>Schema check</h3><p>zod validates every field; structured output keeps the JSON clean.</p></div>
+   <div class="stop ok"><div class="dot">✓</div><h3>AI reviewer</h3><p>A second Claude pass checks hard limits, voice and quality bar. Fails are rewritten.</p></div>
+   <div class="stop"><div class="dot">5</div><h3>Pool cache</h3><p>Tagged by stat, level, setting, cost, time, mode. Draws pull from here first.</p></div>
+   <div class="stop"><div class="dot">6</div><h3>Feedback</h3><p>👍/👎, completion and skips. Low scorers retire; high scorers become examples.</p></div>
+  </div>
+  <div class="cost">
+   <div class="box">
+    <h3>Cost per validated quest</h3>
+    <p class="foot">Opus 5.5 at $4 in / $20 out per million tokens; pool fills run through the Batch API at half price, with the seed examples cached.</p>
+    <div class="bar"><span>Writer, live</span><i style="width:72%"></i><b>≈2.0¢</b></div>
+    <div class="bar"><span>Reviewer, live</span><i style="width:44%"></i><b>≈1.2¢</b></div>
+    <div class="bar"><span>Both, batched</span><i class="t" style="width:58%"></i><b>≈1.6¢</b></div>
+   </div>
+   <div class="box">
+    <h3>What that means at launch</h3>
+    <p class="foot">A pool of 3,000 quests covers 5 stats × 10 bravery levels × 3 settings × 3 budgets with about 6 quests in each cell.</p>
+    <div class="bar"><span>First pool fill</span><i class="t" style="width:40%"></i><b>≈$50</b></div>
+    <div class="bar"><span>Top-ups per month</span><i class="t" style="width:20%"></i><b>≈$15</b></div>
+    <div class="bar"><span>Per user per month</span><i class="t" style="width:3%"></i><b>&lt;1¢</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Build order</h2>
+  <p>Each milestone ends in a dev build on a real phone. Milestone 0 is in this pull request.</p>
+  <div class="plan">
+   <div class="ph now"><span class="tag">M0 · this PR</span><h3>Skeleton</h3><ul><li>Expo app in <code>app/</code>, tabs for Home, Pass, Quests, Jiko</li><li>Onsen Dawn tokens, Mallow and Beacon, light and dark</li><li>Jiko art bundled; §16 schema as a Supabase migration</li><li>Quest generator edge function with the reviewer pass</li></ul></div>
+   <div class="ph"><span class="tag">M1</span><h3>First Spark</h3><ul><li>Onboarding: sleeping Snowdrop, three questions, name your Jiko</li><li>Anonymous sign-in, profile saved</li><li>Daily Spark with Fear Forecast and reflection</li></ul></div>
+   <div class="ph"><span class="tag">M2</span><h3>Season pass</h3><ul><li>Port the signed-off v2 screen to native</li><li>Check-ins, Step forward, bonus days</li><li>Reward claims into Inventory</li></ul></div>
+   <div class="ph"><span class="tag">M3</span><h3>Quest loop</h3><ul><li>Weekly 3-card draw, Monthly Trial</li><li>Pool filling on a schedule, feedback and retiring</li><li>Stats, XP and Edge Levels</li></ul></div>
+   <div class="ph"><span class="tag">M4</span><h3>Jiko and home</h3><ul><li>Editor: 12 item slots, 7 parts</li><li>Life stages, reactions, Wanderings, Pals</li><li>Home slots, Shop, gems</li></ul></div>
+   <div class="ph"><span class="tag">M5</span><h3>Store ready</h3><ul><li>RevenueCat purchases and paywall rules</li><li>Notifications, Wrapped and share card</li><li>Sentry, PostHog, TestFlight and Play internal test</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="ask"><div><h2>Lock as decision #45?</h2><p>Expo + React Native (TypeScript), Supabase, Claude Opus 5.5 for quests, RevenueCat, Expo Notifications, Sentry and PostHog. Say the word to swap any layer.</p></div><span class="pill">Recommended</span></div>
+ </div>
+</section>
