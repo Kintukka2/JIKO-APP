@@ -42,9 +42,9 @@ export default function JikoScreen() {
           />
         </Animated.View>
         <Animated.View key={`t${picked}`} entering={FadeIn} style={styles.heroText}>
-          <Text variant="title">{reached ? shown.name : '???'}</Text>
+          <Text variant="title">{reached ? shown.name : 'Mystery stage'}</Text>
           <Text tone="muted">
-            {reached ? shown.blurb : `Grows in ${shown.at - days} more Brave ${shown.at - days === 1 ? 'Day' : 'Days'}.`}
+            {reached ? shown.blurb : `Unlocks in ${shown.at - days} more Brave ${shown.at - days === 1 ? 'Day' : 'Days'}.`}
           </Text>
         </Animated.View>
       </View>
@@ -93,7 +93,7 @@ export default function JikoScreen() {
                     {future ? 'Mystery stage' : s.name}
                   </Text>
                   <Text variant="caption" style={{ color: isNow ? p.primary : p.muted, fontFamily: isNow ? 'Beacon-Bold' : undefined }}>
-                    {isNow ? 'Now' : past ? `Reached at day ${s.at}` : `At ${s.at} Brave Days`}
+                    {isNow ? 'Now' : past ? `Reached at ${s.at} Brave Days` : `At ${s.at} Brave Days`}
                   </Text>
                 </View>
               </View>
@@ -111,7 +111,7 @@ export default function JikoScreen() {
             Wardrobe
           </Text>
           <Text variant="small" tone="muted">
-            12 item slots and 24 looks to mix. Opening soon.
+            Hats, scarves and cosy looks for {name}. Coming soon.
           </Text>
         </View>
         <Lock size={18} color={p.muted} strokeWidth={2.4} />

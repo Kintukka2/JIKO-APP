@@ -41,13 +41,13 @@ export const BUDGET: Record<Budget, { label: string; blurb: string; Icon: Lucide
 
 /** 1–10 in words, for the Fear Forecast. */
 export const FEAR_WORDS = [
-  'A breeze',
   'Easy',
+  'Pretty easy',
   'Mild',
   'A bit wobbly',
   'Wobbly',
-  'Nervy',
   'Butterflies',
+  'Nervy',
   'Scary',
   'Very scary',
   'Terrifying',

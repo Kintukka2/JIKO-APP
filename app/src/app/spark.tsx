@@ -73,11 +73,11 @@ export default function SparkDeck() {
     passSpark();
     x.set(0);
     y.set(0);
-    setLine(left - 1 > 0 ? 'Okay! How about this one instead?' : 'Last one for today. I think this could be the one!');
+    setLine(left - 1 > 0 ? 'Okay! How about this one instead?' : 'That’s the last one for today. I’ve got a good feeling about it!');
   };
   const denied = () => {
     feel.thud();
-    setLine('No passes left today. This one’s ours. You can do it!');
+    setLine('No passes left today. Let’s try this one together!');
   };
 
   const flyRight = () => x.set(withTiming(away, { duration: motion.base }, (f) => f && scheduleOnRN(accept)));
@@ -110,7 +110,7 @@ export default function SparkDeck() {
     line ??
     (first
       ? `I found our very first Spark! Swipe right if you’re in${canPass ? ', or left for a different one' : ''}.`
-      : `A new Spark! Right to accept${canPass ? ', left to pass' : ''}.`);
+      : `Ooh, a new one! Swipe right if you’re in${canPass ? ', or left to pass' : ''}.`);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>

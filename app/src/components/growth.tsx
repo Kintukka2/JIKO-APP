@@ -71,7 +71,7 @@ export function Growth({ days, name, dates }: { days: number; name: string; date
       <View style={styles.weekHead}>
         <Text variant="label">This week</Text>
         <Text variant="caption" tone="muted">
-          {week} of 7 days brave
+          Brave on {week} of 7 days
         </Text>
       </View>
       <WeekStrip dates={dates} />

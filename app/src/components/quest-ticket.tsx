@@ -9,7 +9,7 @@ import { shade, STAT } from './meta';
 import { Text } from './text';
 
 const TIME = { '5min': '5 min', '30min': '30 min', '2hr': '2 hours', half_day: 'Half a day' } as const;
-const COST = { free: 'Free', low: 'Cheap', medium: 'Some cost' } as const;
+const COST = { free: 'Free', low: 'Low cost', medium: 'Some cost' } as const;
 
 export function QuestTicket({
   quest,

@@ -26,7 +26,7 @@ export default function Quests() {
   const status = done
     ? { Icon: CircleCheck, text: 'Done today', color: p.secondary, go: () => router.navigate('/') }
     : spark?.accepted
-      ? { Icon: Hourglass, text: 'In progress: finish it from Home', color: p.primary, go: () => router.navigate('/') }
+      ? { Icon: Hourglass, text: 'In progress · finish it on Home', color: p.primary, go: () => router.navigate('/') }
       : { Icon: ArrowRight, text: 'New! Tap to open', color: p.primary, go: () => router.push('/spark') };
 
   return (
@@ -75,7 +75,7 @@ export default function Quests() {
         <Card style={styles.empty}>
           <Jiko stage="asleep" size={100} label="Jiko napping" />
           <Text tone="muted" style={{ textAlign: 'center' }}>
-            Your brave days land here, with how scary you guessed and how it really felt.
+            Your Brave Days will show up here, with your guess and how it really felt.
           </Text>
         </Card>
       ) : (
@@ -143,7 +143,7 @@ function Entry({ c, last }: { c: Completion; last: boolean }) {
           </View>
           <Text variant="caption" tone="muted">
             {s.label} · guessed {c.forecast ?? '–'}, felt {c.actual ?? '–'}
-            {gap != null && gap > 0 ? ` · ${gap} less scary than feared` : ''}
+            {gap != null && gap > 0 ? ` · ${gap} less scary than you feared` : ''}
           </Text>
           {!!c.reflection && <Text style={{ fontStyle: 'italic' }}>“{c.reflection}”</Text>}
         </Animated.View>

@@ -108,7 +108,7 @@ export function ReflectSheet({
         <TextInput
           value={note}
           onChangeText={setNote}
-          placeholder="A line, if you like. Optional."
+          placeholder="Write a line if you like (optional)"
           placeholderTextColor={p.muted}
           maxLength={200}
           accessibilityLabel="Reflection"
@@ -195,16 +195,16 @@ export function CelebrateSheet({
   const tint = value ? fearColor(value) : p.primary;
   const head = {
     lighter: ['Less scary than you feared!', 'The worry was bigger than the real thing. Let’s remember that next time.'],
-    heavier: ['Tougher than you thought', 'And you still did it. That’s what brave really is, and it gets easier each time.'],
+    heavier: ['Tougher than you thought', 'And you still did it. That’s what brave looks like.'],
     same: ['Spot on!', 'You know yourself well. That’s a superpower.'],
-    none: ['You did it!', 'Every brave day counts.'],
+    none: ['You did it!', 'Every Brave Day counts.'],
   }[mood];
 
   return (
     <Sheet
       open={open}
       onClose={landed ? onClose : undefined}
-      label="Brave day saved"
+      label="Brave Day saved"
       over={<Confetti fire={landed && mood !== 'heavier' ? 1 : 0} />}>
       <View style={styles.head}>
         <Jiko stage={stage} size={80} label={name} />

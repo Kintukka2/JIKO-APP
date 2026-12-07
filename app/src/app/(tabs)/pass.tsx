@@ -14,10 +14,10 @@ import { colors, radius, space, usePalette } from '@/theme';
 const TIERS: { name: string; art: number; free?: boolean }[] = [
   { name: 'Dawn Scarf', art: require('../../../assets/rewards/scarf.png') },
   { name: '50 Spark Gems', art: require('../../../assets/rewards/gem.png') },
-  { name: 'Lantern Shelf Item', art: require('../../../assets/rewards/paper-lantern.png') },
+  { name: 'Paper Lantern', art: require('../../../assets/rewards/paper-lantern.png') },
   { name: 'Firefly Lamp', art: require('../../../assets/rewards/firefly-lamp.png'), free: true },
   { name: 'Title: “Early Riser”', art: require('../../../assets/rewards/title.png') },
-  { name: 'Quest Card Back: Dawn', art: require('../../../assets/rewards/card-back.png') },
+  { name: 'Dawn Card Back', art: require('../../../assets/rewards/card-back.png') },
   { name: '50 Spark Gems', art: require('../../../assets/rewards/gem.png') },
   { name: 'Emote: Happy Hop', art: require('../../../assets/rewards/emote.png'), free: true },
   { name: 'Sunbeam Rug', art: require('../../../assets/rewards/rug.png') },
@@ -46,7 +46,7 @@ export default function Pass() {
         </Svg>
         <View style={{ flex: 1, gap: 2 }}>
           <Text variant="label" style={styles.skyKicker}>
-            YOUR STEP
+            YOU’RE ON STEP
           </Text>
           <Text variant="wrapped" style={{ color: '#2a1e1a' }}>
             {days}

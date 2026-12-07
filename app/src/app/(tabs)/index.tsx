@@ -50,10 +50,10 @@ export default function Home() {
     line >= 0
       ? PET[line]
       : done
-        ? 'We were so brave today! Rest up.'
+        ? 'You were so brave today! See you tomorrow.'
         : waiting
           ? 'Ooh, I think a new Spark just arrived!'
-          : 'Our Spark is waiting. Hold the button when you’ve done it!';
+          : 'Our Spark is waiting! Hold the button once you’ve done it.';
 
   const save = (actual: number, reflection: string) => {
     const before = lifeStage(days);
@@ -90,7 +90,7 @@ export default function Home() {
             <View style={[styles.guess, { borderColor: spark.forecast ? fearColor(spark.forecast) : p.line }]}>
               <View style={[styles.dot, { backgroundColor: spark.forecast ? fearColor(spark.forecast) : p.line }]} />
               <Text variant="caption" style={{ fontFamily: 'Beacon-Bold', color: p.ink }}>
-                {spark.forecast ? `Guess: ${spark.forecast} · ${FEAR_WORDS[spark.forecast - 1]}` : 'No guess'}
+                {spark.forecast ? `Your guess: ${spark.forecast} · ${FEAR_WORDS[spark.forecast - 1]}` : 'No guess'}
               </Text>
             </View>
           </View>
@@ -172,10 +172,10 @@ function SparkNotice({ first, name }: { first: boolean; name: string }) {
             </Text>
           </View>
           <Text variant="label" style={{ fontSize: 16 }}>
-            {first ? `${name} found your first Spark!` : 'A new Spark has arrived'}
+            {first ? `${name} found your first Spark!` : `${name} found a new Spark!`}
           </Text>
           <Text variant="small" tone="muted">
-            Tap to take a look. Swipe right if you’re in.
+            Tap to take a look.
           </Text>
         </View>
         <View style={[styles.badge, { backgroundColor: p.primary }]} />

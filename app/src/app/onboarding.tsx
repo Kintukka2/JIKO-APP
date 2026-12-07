@@ -99,7 +99,7 @@ export default function Onboarding() {
       action: <Button label="Next" icon={ArrowRight} onPress={next} disabled={!setting} />,
     },
     {
-      title: 'What can a quest cost?',
+      title: 'How much can a quest cost?',
       body: 'Most brave things are free anyway.',
       control: grid(
         keys(BUDGET).map((k) => (
@@ -159,14 +159,7 @@ export default function Onboarding() {
           </View>
         </View>
       ),
-      action: (
-        <Button
-          label={name.trim() ? `Meet ${name.trim()}’s first Spark` : 'Meet your first Spark'}
-          icon={ArrowRight}
-          onPress={finish}
-          disabled={!name.trim()}
-        />
-      ),
+      action: <Button label="See your first Spark" icon={ArrowRight} onPress={finish} disabled={!name.trim()} />,
     },
   ];
   const s = steps[step];
