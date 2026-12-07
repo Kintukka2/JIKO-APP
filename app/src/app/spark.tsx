@@ -24,8 +24,8 @@ import { QuestTicket } from '@/components/quest-ticket';
 import { ForecastSheet } from '@/components/spark-sheets';
 import { Text } from '@/components/text';
 import { feel, motion } from '@/lib/feel';
-import { braveDays, lifeStage } from '@/lib/spark';
-import { acceptSpark, questById, swapSpark, useGame } from '@/lib/store';
+import { braveDays, lifeStage, PASSES, passesLeft } from '@/lib/spark';
+import { acceptSpark, passSpark, questById, useGame } from '@/lib/store';
 import { radius, space, usePalette } from '@/theme';
 
 export default function SparkDeck() {
@@ -59,7 +59,8 @@ export default function SparkDeck() {
   const quest = questById(game.spark.questId);
   const stage = lifeStage(braveDays(game.completions));
   const first = !game.completions.length;
-  const canPass = !game.spark.swapped;
+  const left = passesLeft(game.spark);
+  const canPass = left > 0;
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   const accept = () => {
@@ -69,14 +70,14 @@ export default function SparkDeck() {
   };
   const pass = () => {
     feel.tap();
-    swapSpark();
+    passSpark();
     x.set(0);
     y.set(0);
-    setLine('Okay! How about this one instead? That was your one pass today.');
+    setLine(left - 1 > 0 ? 'Okay! How about this one instead?' : 'Last one for today. I think this could be the one!');
   };
   const denied = () => {
     feel.thud();
-    setLine('That was our one pass for today. This one’s ours. You can do it!');
+    setLine('No passes left today. This one’s ours. You can do it!');
   };
 
   const flyRight = () => x.set(withTiming(away, { duration: motion.base }, (f) => f && scheduleOnRN(accept)));
@@ -132,7 +133,7 @@ export default function SparkDeck() {
           <GestureDetector gesture={pan}>
             <Animated.View key={quest.id} entering={ZoomIn.springify().damping(14)}>
               <Animated.View style={card} accessibilityHint="Swipe right to accept, left to pass">
-                <QuestTicket quest={quest} kicker={first ? 'First Spark' : 'Daily Spark'} />
+                <QuestTicket quest={quest} kicker={first ? 'First Spark' : 'Daily Spark'} passes={{ left, of: PASSES }} />
                 <Animated.View style={[styles.stamp, styles.stampYes, { borderColor: p.secondary, backgroundColor: p.surface }, yes]}>
                   <Text variant="title" style={{ color: p.secondary }}>
                     I’M IN
@@ -156,9 +157,6 @@ export default function SparkDeck() {
             <Check size={38} color="#fff" strokeWidth={3.4} />
           </Round>
         </View>
-        <Text variant="caption" tone="muted" style={styles.center}>
-          {canPass ? 'One pass a day' : 'Pass used for today'}
-        </Text>
       </View>
 
       <ForecastSheet

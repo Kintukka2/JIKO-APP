@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { QuestDraft } from '../src/lib/quest.ts';
-import { braveDays, drawSpark, jikoReply, lifeStage, type Profile, type Quest } from '../src/lib/spark.ts';
+import { braveDays, drawSpark, jikoReply, lifeStage, passesLeft, type Profile, type Quest } from '../src/lib/spark.ts';
 
 const seeds: Quest[] = JSON.parse(readFileSync(new URL('../src/data/seed-quests.json', import.meta.url), 'utf8'));
 
@@ -27,6 +27,11 @@ for (let d = 1; d <= 28; d++) {
 // Done quests are skipped while others fit.
 const first = drawSpark(seeds, profile, '2026-12-07', [], false);
 assert.notEqual(drawSpark(seeds, profile, '2026-12-07', [first.id], false).id, first.id);
+
+// Three passes a day (decision #46); older saved Sparks have no passed list.
+const spark = { date: '2026-12-07', questId: 'x', forecast: null };
+assert.equal(passesLeft(spark), 3);
+assert.equal(passesLeft({ ...spark, passed: ['a', 'b', 'c'] }), 0);
 
 // Brave Days count dates, not quests; life stages at 7, 30 and 66.
 const c = (date: string) => ({ questId: 'x', date, forecast: null, actual: null, reflection: '' });

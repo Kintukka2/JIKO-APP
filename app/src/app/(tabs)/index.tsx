@@ -132,7 +132,6 @@ export default function Home() {
           forecast={last?.forecast ?? null}
           actual={last?.actual ?? null}
           name={name}
-          quest={quest}
           reply={party.grewFrom ? `Look at me! I’m a ${STAGE_NAME[stage]} now!` : jikoReply(last?.forecast ?? null, last?.actual ?? null)}
         />
       )}

@@ -35,7 +35,7 @@ export function Growth({ days, name, dates }: { days: number; name: string; date
       <View style={styles.top}>
         <View style={{ flex: 1 }}>
           <Text variant="label" tone="muted" style={styles.kicker}>
-            {next ? `GROWING INTO A ${STAGE_NAME[next.stage].toUpperCase()}` : 'FULLY GROWN'}
+            {next ? `${name.toUpperCase()} IS GROWING` : 'FULLY GROWN'}
           </Text>
           <Text variant="heading" style={{ fontSize: 22, lineHeight: 28 }}>
             {next ? `${left} more Brave ${left === 1 ? 'Day' : 'Days'}` : `${name} is a Trailblazer!`}

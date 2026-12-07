@@ -1,10 +1,19 @@
 // The three Spark popups: the Fear Forecast after accepting, the real rating after doing it, and the celebration.
-import { Check, Lock, Sparkles } from 'lucide-react-native';
+import { Check, Flame, Heart, Lock, Sparkles } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeIn, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withSpring, ZoomIn } from 'react-native-reanimated';
+import Animated, {
+  FadeInUp,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 
-import { motion } from '@/lib/feel';
+import { feel, motion } from '@/lib/feel';
 import type { LifeStage, Quest } from '@/lib/spark';
 import { radius, space, usePalette } from '@/theme';
 
@@ -12,7 +21,8 @@ import { Button } from './button';
 import { Confetti } from './confetti';
 import { FearSlider } from './fear-slider';
 import { Jiko } from './jiko';
-import { fearColor } from './meta';
+import { Bubble } from './bubble';
+import { FEAR_WORDS, fearColor, shade } from './meta';
 import { Sheet } from './sheet';
 import { Text } from './text';
 
@@ -81,11 +91,7 @@ export function ReflectSheet({
   const [note, setNote] = useState('');
   return (
     <Sheet open={open} onClose={onClose} label="How scary was it, really?">
-      <SheetHead
-        stage={stage}
-        title="How scary was it, really?"
-        body={forecast ? `You guessed ${forecast}. Be honest!` : 'Slide to rate it.'}
-      />
+      <SheetHead stage={stage} title="How scary was it, really?" body="Be honest. There’s no wrong answer." />
       <FearSlider label="How scary it really was" value={actual} onChange={setActual} ghost={forecast} />
       <View style={{ gap: space.xs }}>
         <Text variant="label">{quest.reflection_prompt}</Text>
@@ -109,7 +115,12 @@ export function ReflectSheet({
   );
 }
 
-/** +1 Brave Day, the forecast-vs-reality bars, and a new-stage moment. */
+type Mood = 'lighter' | 'heavier' | 'same' | 'none';
+
+/**
+ * The guess appears, then counts to how it really felt.
+ * Lighter than feared: quick, bouncy ticks, confetti. Heavier: slow, soft steps and a warm, supportive landing.
+ */
 export function CelebrateSheet({
   open,
   onClose,
@@ -119,7 +130,6 @@ export function CelebrateSheet({
   forecast,
   actual,
   name,
-  quest,
   reply,
 }: {
   open: boolean;
@@ -130,77 +140,159 @@ export function CelebrateSheet({
   forecast: number | null;
   actual: number | null;
   name: string;
-  quest: Quest;
   reply: string;
 }) {
   const p = usePalette();
+  const reduce = useReducedMotion();
+  const mood: Mood = forecast == null || actual == null ? 'none' : actual < forecast ? 'lighter' : actual > forecast ? 'heavier' : 'same';
+  const instant = reduce || mood === 'none' || mood === 'same';
+  const [shown, setShown] = useState(instant ? actual : forecast);
+  const [landed, setLanded] = useState(instant);
+  const pop = useSharedValue(1);
+  const halo = useSharedValue(0);
+
+  useEffect(() => {
+    if (instant || forecast == null || actual == null) return;
+    const soft = mood === 'heavier';
+    let n = forecast;
+    let t: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      n += soft ? 1 : -1;
+      setShown(n);
+      if (soft) pop.set(withSequence(withTiming(1.05, { duration: 220 }), withTiming(1, { duration: 260 })));
+      else {
+        feel.tick();
+        pop.set(withSequence(withTiming(1.14, { duration: 70 }), withSpring(1, motion.pop)));
+      }
+      if (n === actual) {
+        t = setTimeout(
+          () => {
+            setLanded(true);
+            if (soft) {
+              feel.tap();
+              halo.set(withRepeat(withTiming(1, { duration: 1600 }), -1, true));
+            } else {
+              feel.win();
+              pop.set(withSequence(withTiming(1.28, { duration: 120 }), withSpring(1, { damping: 7, stiffness: 260 })));
+            }
+          },
+          soft ? 300 : 120,
+        );
+      } else t = setTimeout(tick, soft ? 520 : 190); // a slow, even walk up; a quick, bouncy count down
+    };
+    t = setTimeout(tick, 1000); // let the guess sit for a beat first
+    return () => clearTimeout(t);
+  }, [instant, forecast, actual, mood, pop, halo]);
+
+  const num = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
+  const glow = useAnimatedStyle(() => ({ opacity: 0.25 + halo.value * 0.35, transform: [{ scale: 1 + halo.value * 0.08 }] }));
+  const value = shown ?? 0;
+  const tint = value ? fearColor(value) : p.primary;
+  const head = {
+    lighter: [
+      `${(forecast ?? 0) - (actual ?? 0)} less scary than you feared!`,
+      'Your brain turned the volume up. You turned it back down.',
+    ],
+    heavier: ['Tougher than you thought', 'And you still did it. That’s what brave really is, and it gets easier each time.'],
+    same: ['Spot on!', 'You know yourself well. That’s a superpower.'],
+    none: ['You did it!', 'Every brave day counts.'],
+  }[mood];
+
   return (
-    <Sheet open={open} onClose={onClose} label="Brave day saved" over={<Confetti fire={open ? 1 : 0} />}>
-      <View style={styles.celebrateTop}>
-        <Animated.View entering={ZoomIn.springify().damping(9).delay(150)}>
-          <Jiko stage={stage} size={120} label={name} />
-        </Animated.View>
-        <Animated.View entering={ZoomIn.springify().damping(9).delay(260)} style={styles.plusOne}>
-          <Sparkles size={24} color={p.primary} strokeWidth={2.4} />
-          <Text variant="wrapped" style={{ color: p.primary }}>
-            +1
-          </Text>
-          <Text variant="heading">Brave Day</Text>
-        </Animated.View>
-        <Animated.Text entering={FadeIn.delay(400)} style={[styles.sub, { color: p.muted }]}>
-          {days} in total
-        </Animated.Text>
+    <Sheet
+      open={open}
+      onClose={landed ? onClose : undefined}
+      label="Brave day saved"
+      over={<Confetti fire={landed && mood !== 'heavier' ? 1 : 0} />}>
+      <View style={styles.head}>
+        <Jiko stage={stage} size={80} label={name} />
+        <Bubble
+          text={landed ? reply : forecast != null ? `You guessed ${forecast}… let’s see!` : 'Let’s see…'}
+          style={{ flex: 1, marginBottom: space.md }}
+        />
       </View>
 
-      {grewFrom && (
-        <Animated.View entering={FadeInUp.delay(450)} style={[styles.grew, { backgroundColor: p.hutWall }]}>
-          <Text variant="label" tone="primary">
-            A NEW STAGE
+      {shown != null && (
+        <View style={styles.center}>
+          <Text variant="label" tone="muted" style={styles.kicker}>
+            {landed || mood === 'none' ? 'IT FELT LIKE' : 'YOU GUESSED'}
           </Text>
-          <Text variant="heading" style={styles.center}>
-            {name} grew from {STAGE_NAME[grewFrom]} to {STAGE_NAME[stage]}!
-          </Text>
-        </Animated.View>
+          <View style={styles.dial}>
+            {mood === 'heavier' && <Animated.View style={[StyleSheet.absoluteFill, styles.halo, { backgroundColor: tint }, glow]} />}
+            <Animated.View style={[styles.disc, { backgroundColor: shade(tint, 0.78), borderColor: tint }, num]}>
+              <Text variant="wrapped" style={{ fontSize: 76, lineHeight: 80, color: shade(tint, -0.35) }}>
+                {shown}
+              </Text>
+            </Animated.View>
+          </View>
+          <Text variant="heading">{FEAR_WORDS[value - 1]}</Text>
+          {forecast != null && <Scale forecast={forecast} shown={value} />}
+        </View>
       )}
 
-      {forecast != null && actual != null && (
-        <Animated.View entering={FadeInUp.delay(500)} style={[styles.bars, { backgroundColor: p.surface, borderColor: p.line }]}>
-          <Gap label="You guessed" value={forecast} delay={650} />
-          <Gap label="It felt like" value={actual} delay={850} />
-          <Text variant="label" style={{ color: forecast > actual ? p.secondary : p.muted }}>
-            {forecast > actual
-              ? `${forecast - actual} ${forecast - actual === 1 ? 'point' : 'points'} less scary than you feared.`
-              : forecast === actual
-                ? 'Spot on. You know yourself well.'
-                : 'Scarier than you thought, and you still did it.'}
+      {landed && (
+        <Animated.View entering={FadeInUp.duration(mood === 'heavier' ? 600 : 300)} style={styles.message}>
+          <View style={styles.titleRow}>
+            {mood === 'heavier' ? (
+              <Heart size={22} color={p.primary} fill={p.primary} strokeWidth={2} />
+            ) : (
+              <Sparkles size={22} color={p.primary} strokeWidth={2.4} />
+            )}
+            <Text variant="title" style={[styles.centerText, { lineHeight: 30 }]}>
+              {head[0]}
+            </Text>
+          </View>
+          <Text tone="muted" style={styles.centerText}>
+            {head[1]}
           </Text>
+          {grewFrom && (
+            <View style={[styles.grew, { backgroundColor: p.hutWall }]}>
+              <Text variant="label" tone="primary">
+                A NEW STAGE
+              </Text>
+              <Text variant="heading" style={styles.centerText}>
+                {name} grew from {STAGE_NAME[grewFrom]} to {STAGE_NAME[stage]}!
+              </Text>
+            </View>
+          )}
+          <View style={[styles.brave, { backgroundColor: p.hutWall }]}>
+            <Flame size={18} color={p.primary} fill={p.primary} strokeWidth={2} />
+            <Text variant="label">+1 Brave Day</Text>
+            <Text variant="label" tone="muted">
+              · {days} in total
+            </Text>
+          </View>
+          <Button label={mood === 'heavier' ? `Thanks, ${name}` : 'Yay!'} onPress={onClose} />
         </Animated.View>
       )}
-
-      <Text tone="muted" style={styles.center}>
-        “{reply}”
-      </Text>
-      <Button label="Yay!" onPress={onClose} />
     </Sheet>
   );
 }
 
-function Gap({ label, value, delay }: { label: string; value: number; delay: number }) {
+/** 1–10 dots: the guess stays as a ring, the count moves the filled dot and leaves a soft trail. */
+function Scale({ forecast, shown }: { forecast: number; shown: number }) {
   const p = usePalette();
-  const v = useSharedValue(0);
-  useEffect(() => v.set(withDelay(delay, withSpring(value / 10, motion.settle))), [delay, value, v]);
-  const bar = useAnimatedStyle(() => ({ transform: [{ scaleX: v.value }] }));
+  const lo = Math.min(forecast, shown);
+  const hi = Math.max(forecast, shown);
   return (
-    <View style={styles.gapRow}>
-      <Text variant="small" tone="muted" style={styles.gapLabel}>
-        {label}
-      </Text>
-      <View style={[styles.gapTrack, { backgroundColor: p.line }]}>
-        <Animated.View style={[StyleSheet.absoluteFill, styles.gapFill, { backgroundColor: fearColor(value) }, bar]} />
-      </View>
-      <Text variant="heading" style={styles.gapValue}>
-        {value}
-      </Text>
+    <View style={styles.scale} accessible accessibilityLabel={`Guessed ${forecast}, felt ${shown} out of 10`}>
+      {Array.from({ length: 10 }, (_, i) => {
+        const n = i + 1;
+        const now = n === shown;
+        const guess = n === forecast && !now;
+        const trail = n > lo && n < hi;
+        return (
+          <View
+            key={n}
+            style={[
+              styles.scaleDot,
+              now && { width: 18, height: 18, borderRadius: 9, backgroundColor: fearColor(n) },
+              guess && { borderWidth: 2.5, borderColor: p.ink, backgroundColor: 'transparent', width: 16, height: 16, borderRadius: 8 },
+              !now && !guess && { backgroundColor: trail ? shade(fearColor(n), 0.45) : p.line },
+            ]}
+          />
+        );
+      })}
     </View>
   );
 }
@@ -215,15 +307,25 @@ const styles = StyleSheet.create({
     fontFamily: 'Beacon-Regular',
     fontSize: 16,
   },
-  celebrateTop: { alignItems: 'center', gap: 2 },
-  plusOne: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  sub: { fontFamily: 'Beacon-SemiBold', fontSize: 15 },
+  center: { alignItems: 'center', gap: space.xs },
+  centerText: { textAlign: 'center' },
+  kicker: { fontSize: 12, letterSpacing: 1.2 },
+  dial: { width: 150, height: 150, alignItems: 'center', justifyContent: 'center', marginVertical: space.xs },
+  halo: { borderRadius: 75 },
+  disc: { width: 132, height: 132, borderRadius: 66, borderWidth: 5, alignItems: 'center', justifyContent: 'center' },
+  scale: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 22, marginTop: space.xs },
+  scaleDot: { width: 10, height: 10, borderRadius: 5 },
+  message: { gap: space.sm + 4 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, flexWrap: 'wrap' },
   grew: { borderRadius: radius.md, padding: space.md, alignItems: 'center', gap: 2 },
-  bars: { borderWidth: 2, borderRadius: radius.md, padding: space.md, gap: space.sm },
-  center: { textAlign: 'center' },
-  gapRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  gapLabel: { width: 88 },
-  gapTrack: { flex: 1, height: 14, borderRadius: 7, overflow: 'hidden' },
-  gapFill: { transformOrigin: 'left', borderRadius: 7 },
-  gapValue: { width: 26, textAlign: 'right' },
+  brave: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    alignSelf: 'center',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 12,
+  },
 });

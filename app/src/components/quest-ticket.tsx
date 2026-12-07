@@ -1,6 +1,6 @@
 // A quest as a ticket: stat band, title, the mission, and time / cost / bravery at a glance.
-import { Clock, Coins, Shuffle } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Clock, Coins } from 'lucide-react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Quest } from '@/lib/spark';
 import { radius, space, usePalette } from '@/theme';
@@ -11,7 +11,18 @@ import { Text } from './text';
 const TIME = { '5min': '5 min', '30min': '30 min', '2hr': '2 hours', half_day: 'Half a day' } as const;
 const COST = { free: 'Free', low: 'Cheap', medium: 'Some cost' } as const;
 
-export function QuestTicket({ quest, kicker, onSwap, compact }: { quest: Quest; kicker: string; onSwap?: () => void; compact?: boolean }) {
+export function QuestTicket({
+  quest,
+  kicker,
+  passes,
+  compact,
+}: {
+  quest: Quest;
+  kicker: string;
+  /** Passes left today, shown top right on the deck. */
+  passes?: { left: number; of: number };
+  compact?: boolean;
+}) {
   const p = usePalette();
   const s = STAT[quest.stat];
   return (
@@ -21,18 +32,15 @@ export function QuestTicket({ quest, kicker, onSwap, compact }: { quest: Quest; 
         <Text variant="label" style={{ color: s.on, flex: 1 }}>
           {s.label} · {kicker}
         </Text>
-        {onSwap && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Swap for another Spark (once a day)"
-            onPress={onSwap}
-            hitSlop={10}
-            style={({ pressed }) => [styles.swap, { backgroundColor: shade(s.color, 0.35), opacity: pressed ? 0.6 : 1 }]}>
-            <Shuffle size={15} color={s.on} strokeWidth={2.6} />
-            <Text variant="caption" style={{ color: s.on, fontFamily: 'Beacon-Bold' }}>
-              Swap
+        {passes && (
+          <View
+            accessible
+            accessibilityLabel={`${passes.left} of ${passes.of} passes left today`}
+            style={[styles.passes, { backgroundColor: shade(s.color, 0.35) }]}>
+            <Text variant="label" style={{ color: s.on, fontSize: 13, opacity: passes.left ? 1 : 0.6 }}>
+              {passes.left}/{passes.of}
             </Text>
-          </Pressable>
+          </View>
         )}
       </View>
       {/* ticket notches */}
@@ -88,7 +96,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.sm + 2,
     minHeight: 48,
   },
-  swap: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10 },
+  passes: { paddingHorizontal: 9, paddingVertical: 3, borderRadius: 9, minWidth: 40, alignItems: 'center' },
   notch: { position: 'absolute', top: 38, width: 20, height: 20, borderRadius: 10, borderWidth: 2 },
   notchL: { left: -12 },
   notchR: { right: -12 },

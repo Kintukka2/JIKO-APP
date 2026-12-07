@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
 import seeds from '../data/seed-quests.json';
-import { type Completion, drawSpark, localDate, type Profile, type Quest, type Spark } from './spark';
+import { type Completion, drawSpark, localDate, passesLeft, type Profile, type Quest, type Spark } from './spark';
 
 export const QUESTS = seeds as Quest[];
 export const questById = (id: string) => QUESTS.find((q) => q.id === id)!;
@@ -31,16 +31,16 @@ export function useGame() {
   );
 }
 
-function draw(profile: Profile, date: string, swapped: boolean, extra: string[] = []) {
+function draw(profile: Profile, date: string, passed: string[] = []): Spark {
   const done = state.completions.map((c) => c.questId);
-  const quest = drawSpark(QUESTS, profile, date, [...done, ...extra], !state.completions.length && !state.spark);
-  return { date, questId: quest.id, swapped, forecast: null, accepted: false };
+  const quest = drawSpark(QUESTS, profile, date, [...done, ...passed], !state.completions.length);
+  return { date, questId: quest.id, passed, forecast: null, accepted: false };
 }
 
 /** Today's Spark, drawn once per local day. */
 export function ensureSpark() {
   const { profile, spark } = state;
-  if (profile && spark?.date !== localDate()) set({ spark: draw(profile, localDate(), false) });
+  if (profile && spark?.date !== localDate()) set({ spark: draw(profile, localDate()) });
 }
 
 export function startJourney(profile: Profile) {
@@ -48,10 +48,10 @@ export function startJourney(profile: Profile) {
   ensureSpark();
 }
 
-/** One swap a day (spec §4.2). */
-export function swapSpark() {
+/** Swipe left: a different Spark, up to PASSES a day (decision #46). */
+export function passSpark() {
   const { profile, spark } = state;
-  if (profile && spark && !spark.swapped) set({ spark: draw(profile, spark.date, true, [spark.questId]) });
+  if (profile && spark && passesLeft(spark) > 0) set({ spark: draw(profile, spark.date, [...(spark.passed ?? []), spark.questId]) });
 }
 
 /** Swiped right: the Spark moves onto Home with its forecast (null when skipped). */

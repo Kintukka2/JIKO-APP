@@ -8,8 +8,12 @@ export type Place = 'city' | 'town' | 'countryside';
 export type LifeStage = 'snowdrop' | 'scamp' | 'wanderer' | 'trailblazer';
 
 export type Profile = { jikoName: string; stats: Stat[]; setting: Place; budget: Budget; createdAt: string };
-/** accepted: swiped right on the deck; until then the Spark waits as a new-Spark notification. */
-export type Spark = { date: string; questId: string; swapped: boolean; forecast: number | null; accepted?: boolean };
+/** accepted: swiped right on the deck; until then the Spark waits as a new-Spark notification. passed: quests swiped left today. */
+export type Spark = { date: string; questId: string; passed?: string[]; forecast: number | null; accepted?: boolean };
+
+/** Swipe-left passes allowed per day (decision #46). */
+export const PASSES = 3;
+export const passesLeft = (s: Spark) => PASSES - (s.passed?.length ?? 0);
 export type Completion = { questId: string; date: string; forecast: number | null; actual: number | null; reflection: string };
 
 const COSTS: Record<Budget, Quest['cost_band'][]> = { free: ['free'], some: ['free', 'low'], flexible: ['free', 'low', 'medium'] };
