@@ -26,8 +26,8 @@ export default function JikoScreen() {
         arrives in M4.
       </Text>
       <View style={[styles.row, { backgroundColor: p.hutWall }]}>
-        {STAGES.map((s) => (
-          <View key={s.stage} style={[styles.stage, { opacity: s.stage === now ? 1 : 0.45 }]}>
+        {STAGES.map((s, i) => (
+          <View key={s.stage} style={[styles.stage, { opacity: i > STAGES.findIndex((x) => x.stage === now) ? 0.45 : 1 }]}>
             <Jiko stage={s.stage} size={full * stageScale[s.stage]} label={s.name} />
             <Text variant="label" tone={s.stage === now ? 'primary' : 'ink'}>
               {s.stage === now ? `${s.name} · now` : s.name}
