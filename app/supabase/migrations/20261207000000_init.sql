@@ -1,5 +1,5 @@
--- JIKO v1 data model (spec §16). Every per-user table is locked to its owner with row-level security.
--- Server-only writes (quests, seasons, rewards, gem ledger) go through edge functions with the service role.
+-- JIKO data model, first slice (spec §16): what M1 needs. Later milestones add their own tables in their own migrations.
+-- Every per-user table is locked to its owner with row-level security. Quests are written with the service role (scripts/fill-pool.ts).
 
 create type stat as enum ('courage', 'curiosity', 'connection', 'body', 'mind');
 create type life_stage as enum ('snowdrop', 'scamp', 'wanderer', 'trailblazer');
@@ -12,10 +12,6 @@ create type quest_source as enum ('seed', 'ai');
 create type quest_status as enum ('active', 'retired');
 create type assignment_type as enum ('spark', 'weekly', 'trial', 'pack');
 create type assignment_status as enum ('open', 'done', 'skipped');
-create type appearance_part as enum ('body_colour', 'eyes', 'cheeks', 'markings', 'mouth', 'belly', 'head_feature');
-create type item_kind as enum ('jiko_item', 'home', 'title', 'frame', 'cardback', 'emote', 'wrapped_theme');
-create type item_slot as enum ('outfit', 'top', 'bottom', 'hat', 'eyewear', 'neck', 'shoes', 'held', 'back', 'hair', 'aura', 'pal');
-create type rarity as enum ('common', 'rare', 'epic', 'legendary');
 
 -- People ---------------------------------------------------------------------
 
@@ -50,28 +46,7 @@ create table stat_progress (
   primary key (user_id, stat)
 );
 
--- Catalogue (read by everyone, written by the server) ---------------------------
-
-create table appearance_option (
-  id text primary key,
-  part appearance_part not null,
-  unlock_stage life_stage not null,
-  plus_only boolean not null default false,
-  gem_price int,
-  source text
-);
-
-create table item (
-  id text primary key,
-  kind item_kind not null,
-  slot text, -- item_slot for jiko_item, a home slot (§7.1) for home
-  rarity rarity not null default 'common',
-  plus_only boolean not null default false,
-  gem_price int,
-  source text,
-  available_from timestamptz,
-  story text
-);
+-- Quest pool (read by everyone signed in, written by the service role) ------------
 
 create table quest (
   id uuid primary key default gen_random_uuid(),
@@ -94,23 +69,6 @@ create table quest (
 );
 -- The pool draw: active quests by stat and bravery, then filtered by setting and cost.
 create index quest_pool on quest (stat, bravery) where status = 'active';
-
-create table season (
-  id text primary key,
-  name text not null,
-  start_at timestamptz not null,
-  end_at timestamptz not null,
-  tier_count int not null default 60,
-  bonus_days int not null default 6
-);
-
-create table season_tier (
-  season_id text references season on delete cascade,
-  tier int,
-  reward_id text not null references item,
-  is_free boolean not null,
-  primary key (season_id, tier)
-);
 
 -- Play -----------------------------------------------------------------------
 
@@ -138,114 +96,26 @@ create table completion (
   feedback smallint check (feedback in (-1, 1))
 );
 
-create table check_in (
-  user_id uuid references profile on delete cascade,
-  season_id text references season,
-  local_date date,
-  primary key (user_id, local_date)
-);
-
-create table pass_state (
-  user_id uuid references profile on delete cascade,
-  season_id text references season,
-  tier int not null default 0,
-  premium boolean not null default false,
-  bonus_checkins int not null default 0,
-  purchased_levels int not null default 0,
-  primary key (user_id, season_id)
-);
-
-create table inventory (
-  user_id uuid references profile on delete cascade,
-  item_id text references item,
-  acquired_at timestamptz not null default now(),
-  source text not null,
-  primary key (user_id, item_id)
-);
-
-create table home_layout (
-  user_id uuid references profile on delete cascade,
-  room text,
-  slot text,
-  item_id text references item,
-  primary key (user_id, room, slot)
-);
-
-create table wandering (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references profile on delete cascade,
-  started_at timestamptz not null default now(),
-  returns_at timestamptz not null,
-  discovery_text text,
-  item_id text references item,
-  gems int not null default 0
-);
-
-create table wallet (
-  user_id uuid primary key references profile on delete cascade,
-  gems int not null default 0 check (gems >= 0)
-);
-
-create table ledger (
-  id bigint generated always as identity primary key,
-  user_id uuid not null references profile on delete cascade,
-  delta int not null,
-  reason text not null,
-  ref_id text,
-  at timestamptz not null default now()
-);
-
-create table wrapped_snapshot (
-  user_id uuid references profile on delete cascade,
-  season_id text references season,
-  payload jsonb not null,
-  primary key (user_id, season_id)
-);
-
 -- Row-level security -----------------------------------------------------------
 
 alter table profile enable row level security;
 alter table jiko enable row level security;
 alter table stat_progress enable row level security;
-alter table appearance_option enable row level security;
-alter table item enable row level security;
 alter table quest enable row level security;
-alter table season enable row level security;
-alter table season_tier enable row level security;
 alter table quest_assignment enable row level security;
 alter table completion enable row level security;
-alter table check_in enable row level security;
-alter table pass_state enable row level security;
-alter table inventory enable row level security;
-alter table home_layout enable row level security;
-alter table wandering enable row level security;
-alter table wallet enable row level security;
-alter table ledger enable row level security;
-alter table wrapped_snapshot enable row level security;
 
--- Catalogue: anyone signed in can read; only the service role writes.
-create policy "read catalogue" on appearance_option for select to authenticated using (true);
-create policy "read catalogue" on item for select to authenticated using (true);
+-- Quest pool: anyone signed in can read active quests; only the service role writes.
 create policy "read active quests" on quest for select to authenticated using (status = 'active');
-create policy "read catalogue" on season for select to authenticated using (true);
-create policy "read catalogue" on season_tier for select to authenticated using (true);
 
 -- Things the user edits directly.
 create policy "own profile" on profile for all to authenticated using (id = auth.uid()) with check (id = auth.uid());
 create policy "own jiko" on jiko for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
-create policy "own home" on home_layout for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own completions" on completion for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 
--- Things the user reads but the server writes (progress, money, rewards, draws).
+-- Things the user reads but the server writes (progress, draws).
 create policy "read own" on stat_progress for select to authenticated using (user_id = auth.uid());
 create policy "read own" on quest_assignment for select to authenticated using (user_id = auth.uid());
-create policy "read own" on check_in for select to authenticated using (user_id = auth.uid());
-create policy "read own" on pass_state for select to authenticated using (user_id = auth.uid());
-create policy "read own" on inventory for select to authenticated using (user_id = auth.uid());
-create policy "read own" on wandering for select to authenticated using (user_id = auth.uid());
-create policy "read own" on wallet for select to authenticated using (user_id = auth.uid());
-create policy "read own" on ledger for select to authenticated using (user_id = auth.uid());
-create policy "read own" on wrapped_snapshot for select to authenticated using (user_id = auth.uid());
 
 -- plus_status is set by the purchase webhook only. A column revoke is not enough on Supabase,
 -- which grants table-wide privileges to signed-in users, so a trigger guards it.

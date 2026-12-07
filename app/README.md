@@ -6,8 +6,8 @@ The iOS and Android app, its Supabase backend and the AI quest pipeline. Stack a
 |---|---|
 | App | Expo SDK 58, React Native, TypeScript, Expo Router (`src/app/`) |
 | Motion | Reanimated (Skia added with the season pass in M2) |
-| Backend | Supabase: Postgres with row-level security, auth, edge functions, cron (`supabase/`) |
-| Quests | Claude Opus 5.5 through the Anthropic SDK, server side only (`supabase/functions/`) |
+| Backend | Supabase: Postgres with row-level security and auth (`supabase/`) |
+| Quests | Claude Opus 5.5 through the Anthropic SDK, from an admin script (`scripts/fill-pool.ts`), never from the app |
 | Later milestones | RevenueCat, Expo Notifications, Sentry, PostHog |
 
 ## Run it
@@ -15,7 +15,7 @@ The iOS and Android app, its Supabase backend and the AI quest pipeline. Stack a
 ```bash
 cd app
 npm install
-npx expo start          # press i / a for a simulator, w for the web preview
+npx expo start          # scan the QR code with Expo Go, or press i / a for a simulator
 ```
 
 Native modules beyond Expo Go's set need a development build: `npx eas-cli@latest build --profile development`.
@@ -35,13 +35,13 @@ npm run tokens          # regenerate src/theme/tokens.ts from product/tokens/
 - `src/theme/`: Onsen Dawn colours and the type scale, generated from `product/tokens/`. Fonts are static instances of Mallow and Beacon (`assets/fonts/`, SIL OFL).
 - `src/components/jiko.tsx`: Jiko at each life stage, breathing and hopping on tap.
 - `src/lib/quest.ts`: the quest shape and the schema-check layer, shared with the backend.
-- `supabase/migrations/`: the spec §16 data model, row-level security and five seed quests.
-- `supabase/functions/generate-quests/`: fills one cell of the quest pool (generate, check, review, store).
+- `supabase/migrations/`: the M1 slice of the spec §16 data model, row-level security and five seed quests. Later milestones add their own tables.
+- `scripts/fill-pool.ts` + `scripts/quest-pipeline.ts`: fill one cell of the quest pool (generate, check, review, store).
 
 ## Backend setup
 
-1. Create a Supabase project, copy `.env.example` to `.env` and fill in the URL and anon key.
-2. `npx supabase link` then `npx supabase db push` to apply the migration.
-3. `npx supabase secrets set ANTHROPIC_API_KEY=...` and `npx supabase functions deploy generate-quests`.
+1. Create a Supabase project, then `npx supabase link` and `npx supabase db push` to apply the migration.
+2. Copy `.env.example` to `.env` and fill in the Supabase URL, the service role key and an Anthropic API key. `.env` is git-ignored.
+3. Fill a pool cell: `npm run fill-pool -- --stat connection --bravery 3 --setting city --max-cost free --count 6`.
 
-The Anthropic key only ever lives in Supabase secrets. The app never calls Claude directly.
+These keys stay on your machine. The app never calls Claude, and it gets only the public anon key (added in M1).

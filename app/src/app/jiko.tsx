@@ -18,7 +18,8 @@ export default function JikoScreen() {
   return (
     <Screen title="Jiko">
       <Text tone="muted">
-        Four life stages at their in-app heights, reached after 0, 7, 30 and 66 Brave Days. The editor with 12 item slots and 7 appearance parts arrives in M4.
+        Four life stages at their in-app heights, reached after 0, 7, 30 and 66 Brave Days. The editor with 12 item slots and 7 appearance
+        parts arrives in M4.
       </Text>
       <View style={[styles.row, { backgroundColor: p.hutWall }]}>
         {STAGES.map((s) => (
