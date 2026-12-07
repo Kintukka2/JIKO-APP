@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { QuestDraft } from '../src/lib/quest.ts';
-import { braveDays, drawSpark, jikoReply, lifeStage, passesLeft, type Profile, type Quest } from '../src/lib/spark.ts';
+import { braveDays, daily, drawSpark, jikoReply, LINES, lifeStage, passesLeft, type Profile, type Quest } from '../src/lib/spark.ts';
 
 const seeds: Quest[] = JSON.parse(readFileSync(new URL('../src/data/seed-quests.json', import.meta.url), 'utf8'));
 
@@ -49,6 +49,9 @@ assert.deepEqual([0, 6, 7, 29, 30, 65, 66].map(lifeStage), [
 // Jiko calls out a dramatic forecast.
 assert.match(jikoReply(8, 3), /dramatic/);
 assert.match(jikoReply(3, 6), /still did it/);
+assert.ok(LINES.same.includes(jikoReply(5, 5, '2026-01-01') as never));
+assert.ok(LINES.lighter.includes(jikoReply(5, 4, '2026-01-01') as never));
+assert.equal(daily(LINES.waiting, '2026-03-04'), daily(LINES.waiting, '2026-03-04'));
 assert.match(jikoReply(null, null), /You did it/);
 
 console.log(`spark: ${seeds.length} seeds valid, all checks passed`);

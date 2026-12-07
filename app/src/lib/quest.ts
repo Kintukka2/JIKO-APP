@@ -10,8 +10,8 @@ export const CATEGORIES = ['dating', 'strenuous', 'solo_travel', 'spending'] as 
 
 export const QuestDraft = z.strictObject({
   title: z.string().min(3).max(48),
-  flavour: z.string().min(10).max(140),
-  action: z.string().min(10).max(220),
+  flavour: z.string().min(10).max(100),
+  action: z.string().min(10).max(160),
   stat: z.enum(STATS),
   bravery: z.number().int().min(1).max(10),
   time_band: z.enum(TIME_BANDS),

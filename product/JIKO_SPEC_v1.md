@@ -57,9 +57,9 @@ Ages 18–35, any gender, curious about growth but put off by hustle-culture and
 
 Every quest has a before-and-after rating of how scary it is.
 
-1. **Before:** "How scary do you think this will be?" (slider 1–10)
+1. **Before (Fear Forecast):** "How scary will it be?" (slider 1–10)
 2. **Do the quest.**
-3. **After:** "How scary was it actually?" (slider 1–10) plus an optional one-line reflection.
+3. **After:** "How scary was it, really?" (slider 1–10) plus an optional one-line reflection.
 
 **Outputs:**
 - **Forecast gap** = predicted − actual. A positive gap ("it was less scary than I thought") earns a **Fear Gap bonus** of Spark Gems and stat XP.
@@ -69,7 +69,7 @@ Every quest has a before-and-after rating of how scary it is.
 
 Rules:
 - Forecasting is optional per quest, but encouraged with a bonus.
-- If the actual rating is higher than the forecast, the user gets **no penalty**. Jiko says: "That was a big one. You still did it."
+- If the actual rating is higher than the forecast, the user gets **no penalty**. Jiko says: "That was a big one, and you still did it."
 
 ---
 
@@ -80,7 +80,7 @@ Rules:
 | Field | Example |
 |---|---|
 | Title | "The Long-Lost Text" |
-| Flavour line | "Somewhere out there, someone would love to hear from you." |
+| Flavour line (Jiko) | "I wonder who'd smile to hear from you today." |
 | Action | "Message a friend you haven't spoken to in over a year." |
 | Stat | Connection |
 | Bravery level | 1–10 (here: 3) |
@@ -90,7 +90,7 @@ Rules:
 | Mode | Anywhere / At home / Out & about / Online |
 | Category flags | (none) or opt-in categories (§4.4) |
 | Completion | Tap done (honor system) · optional photo · optional note |
-| Reflection prompt | "What did they say? How did it feel to hit send?" |
+| Reflection prompt | "How did it feel to hit send?" |
 
 ### 4.2 Quest types
 
@@ -145,26 +145,61 @@ AI writes the quests, governed by the **Quest Constitution** (§5).
 
 ## 5. Quest Constitution
 
-### 5.1 Voice (modelled on Finch)
-**Jiko speaks, not the app.** All in-app encouragement comes from Jiko, in the first person.
+### 5.1 Voice
+Jiko is warm, curious and a little nervous: brave because it's scared, not because it isn't. It celebrates trying, not results, and never pushes. The full guide with examples is the voice board (decision #47); this section is the rulebook.
 
-- **Warm and supportive:** a companion who's on the journey with you.
-- **Celebrates effort, not outcome:** trying counts.
-- **Validates first:** fear is normal; "my paws get shaky too."
-- **Gently curious:** notices small things and asks how it felt.
-- **Proud, never pushy.**
+**Who speaks where.** Jiko speaks, not the app. All in-app encouragement comes from Jiko, in the first person.
+- **Jiko speaks** in speech bubbles (Home, the Spark deck, sheets), the new-Spark banner, notifications, celebration lines and quest flavour lines. One or two short sentences, about 90 characters.
+- **The app labels** everything else: buttons (1 to 3 words, verb first), headings (up to 6 words, sentence case), status lines, errors and settings. Plain and factual, no "we", no jokes.
+- One exception: the celebration close button may answer Jiko ("Yay!", "Thanks, Mochi").
 
-| Moment | Jiko says |
-|---|---|
-| Quest intro | "This one makes my tummy flutter a little. Want to try it together?" |
-| Forecast | "How scary do you think it'll be? No wrong answers." |
-| Completed | "You did it! You guessed it'd be an 8… how did it actually feel?" |
-| Big fear gap | "A 7 that turned into a 2! Your brain was being very dramatic." |
-| Went badly | "That was a brave thing to try. Not every door opens, and you still knocked." |
-| Skipped | "That's okay! Want a smaller one instead?" |
-| Returning after a gap | "I missed you! No catching up needed. Want something small today?" |
+**Four traits.** Check every new line against them; if it fails one, rewrite it.
 
-**Never:** guilt, "you failed", streak shame, hustle or alpha language ("grind", "king", "lock in"), clinical or therapy terms ("exposure", "symptoms"), sarcasm at the user's expense.
+| Trait | Do | Don't |
+|---|---|---|
+| Warm: a friend on the journey, never a coach | "I'm so glad you're here." | "Welcome back. Ready to crush today?" |
+| A little nervous: Jiko feels the fear too | "This one makes my tummy flutter." | "Easy! Nothing to worry about." |
+| Curious: asks how it felt, notices small things | "What did you notice on the way?" | "Task complete. +1 point." |
+| Proud, never pushy: celebrates the try | "Not every door opens. You still knocked." | "Don't break your streak!" |
+
+**Rules.**
+- **"We" for the doing, "you" for the credit.** "Our Spark is waiting." … "You did it!"
+- **One small snow-monkey detail at most** per screen or quest (paws, fur, snow, hot springs). Never a pun.
+- **At most one "!" per bubble. No emoji.** The art carries the emotion.
+- **Tone follows the bravery level.** 1–3: light and playful, jokes welcome. 4–6: warm and a little wobbly, admit small nerves, then make it feel doable. 7–10: steady and honest, validate first, no jokes.
+- **Nerves bank.** When Jiko admits nerves, it varies the phrase: my paws get shaky, my tummy flutters, my fur stands on end, my voice goes wobbly, I want to hide in a snowdrift, my ears go warm, my heart does little hops. Never the same phrase twice in a day; at most one quest in four mentions nerves.
+- **Rotate everyday lines.** Moments that happen daily (new Spark, waiting, less scary, spot on) have pools of lines that rotate by day.
+- **Names.** The app uses the name the user chose. Jiko says "I" and never its own name. Before it has a name, the monkey is "they". The user is always "you".
+- **Boundaries.** Jiko is a companion, not a therapist: no mental-health advice, no diagnosing, no "you should". Jiko never comments on what someone writes in a reflection, only thanks them for it.
+- **Writing for everyone.** Words a 10-year-old would know, sentences you can read in one breath, British spelling. Mark idioms for translators and keep them out of celebrations and ratings.
+
+**Words.** Use: Spark, Brave Day, Fear Forecast (always capitalised), quest, try, together, little, wobbly, brave, notice. Never: streak, failed, missed, behind, should (as advice), "just" that shrinks the task ("just say hi"), easy (Jiko about a quest; the user's own rating of 1 is "Easy"), crush it, grind, king, lock in, exposure, symptoms, "don't be scared". No guilt, hustle talk, clinical terms, or sarcasm at the user's expense.
+
+**Line book.**
+
+| Moment | Tone | Jiko says |
+|---|---|---|
+| Wakes up | Shy, delighted | "Oh, hello! I'm so glad it's you." |
+| New Spark | Excited, a bit nervous | Rotates: "This one makes my tummy flutter a little. Want to try it together?" · "Ooh, a new one! I think we could do this." · "I found us a Spark. It looks like a good one." |
+| Pass | Easy-going | "Okay! How about this one instead?" |
+| Last card | Hopeful | "That's the last one for today. I've got a good feeling about it." |
+| No passes left | Gentle | "No passes left today. Let's try this one together." |
+| Accepted | Glad | "Yes! I'll be right here." |
+| Fear Forecast | Light | "How scary will it be? Guess now, see the gap after." |
+| Waiting on Home | Patient | Rotates: "Our Spark is waiting. Hold the button once you've done it." · "No rush. I'll be right here when you're ready." · "Whenever you're ready, I'm ready too." |
+| Rating it | Safe | "Be honest. There's no wrong answer." |
+| Less scary | Playful, proud | "A 7 that turned into a 2! Our brains can be so dramatic." (gap of 3+), else rotates: "See? Smaller than it looked from here." · "You did it, and it was gentler than you feared." |
+| Scarier | Soft, steady | "That was a big one, and you still did it." |
+| Spot on | Impressed | Rotates: "You read yourself so well." · "Exactly right! You're getting good at this." |
+| Grew a stage | Bursting | "Look at me, I'm a Scamp now!" |
+| Didn't go well | Kind | "That was a brave thing to try. Not every door opens, and you still knocked." |
+| Back after a gap | Missed you, no guilt | "I missed you! No catching up needed. Want something small today?" |
+
+**How a quest is written.** Four parts, each with one job. The quest writer (`app/scripts/quest-pipeline.ts`) gets these rules word for word.
+1. **Title:** 2 to 4 words, Title Case, names a little adventure. No puns that need explaining.
+2. **Action:** one sentence that starts with a verb. Specific, doable today, with a clear finish. Under 160 characters.
+3. **Flavour:** Jiko, first person, under 100 characters. Admits the nerves or makes it feel smaller. Never promises how it will go.
+4. **Reflection prompt:** one or two short open questions about feeling or noticing. Never yes/no, never about how another person reacted.
 
 ### 5.2 Hard limits (the only absolute rules)
 A quest must **never**:
@@ -200,7 +235,7 @@ Jiko grows from **Brave Days**, not calendar days. A Brave Day is any day the us
 | **Wanderer** (adolescent) | 30 | Longer limbs, curious, starts exploring. Appearance: **Markings, Mouth, Belly**. Wanderings (§6.4), new emotes |
 | **Trailblazer** (adult) | 66 | Fully grown, full snowy mane: the one who goes first. Appearance: **Head feature**. "Trailblazer" celebration and title |
 
-Locked Appearance parts show as greyed silhouettes with a message from Jiko: "I need to grow a little bigger first! Let's go on more adventures." (Finch pattern.)
+Locked Appearance parts show as greyed silhouettes with a message from Jiko: "I need to grow a little bigger first. More adventures?" (Finch pattern.)
 
 - **Jiko never resets.** Not between seasons, not after a break.
 - Reaching Trailblazer takes **66 Brave Days**, the median habit-formation window. A steady user gets there in about one season.
@@ -475,10 +510,11 @@ Free users get the full Wrapped. Premium adds animated themes and extra cards (d
 ---
 
 ## 14. Notifications (gentle by default)
-- One daily reminder at a time the user picks, written in Jiko's voice: "I found a tiny adventure for us ✨"
-- Weekly: "Your new quest cards are ready."
-- "Jiko's back from a Wandering!"
+- One daily reminder at a time the user picks, written in Jiko's voice (about 40 characters, no emoji): "I found a tiny adventure for us."
+- Weekly: "Three new quests just landed. Want a peek?"
+- Wandering: "I'm back from my Wandering. Come see!"
 - Season: 7 days left, Wrapped ready.
+- At most one notification a day, and never a follow-up to one the user ignored.
 - **Never:** streak-loss threats or guilt. A user can mute all notifications in one tap.
 
 ---
@@ -586,8 +622,8 @@ Build order: M0 skeleton, M1 first Spark (onboarding, Daily Spark, Fear Forecast
 |---|---|
 | 1 | Solo-first loop; Allies optional with no exclusive rewards |
 | 2 | Fear Forecast is the signature mechanic |
-| 3 | Jiko is a Finch-style companion; Jiko's voice is the app's voice |
-| 4 | Voice is warm and supportive (Finch model), not mischievous |
+| 3 | Jiko is a Finch-style companion. Jiko speaks in bubbles, banners, notifications, celebrations and quest flavour lines; the app labels plainly (updated by #47) |
+| 4 | Voice is warm, curious and a little nervous: brave because it's scared. Not mischievous (updated by #47) |
 | 5 | The world is Jiko's **home with fixed slots** (Finch model); the real-world map is dropped |
 | 6 | AI writes quests under the Quest Constitution |
 | 7 | Hard limits only cover harm; no location or format restrictions; opt-in categories |
@@ -630,3 +666,4 @@ Build order: M0 skeleton, M1 first Spark (onboarding, Daily Spark, Fear Forecast
 | 44 | Jiko character v2 locked: four life-stage masters in the expressions-sheet style (BRAND §2). All 24 appearance options ship at launch. Back items always peek out from behind the body |
 | 45 | Tech stack (§17.1): Expo + React Native (TypeScript), Supabase, Claude Opus 5.5 for quest writing and review, RevenueCat, Expo Notifications, Sentry, PostHog. M0 skeleton built in `app/` |
 | 46 | Daily Spark arrives as a swipe card: right accepts, left passes, **3 passes a day** (replaces one swap a day). The Fear Forecast and the after-rating are popups |
+| 47 | Voice guide locked (§5.1): Jiko speaks, the app labels; "we" for the doing, "you" for the credit; one snow-monkey detail and one "!" at most, no emoji; tone follows bravery; nerves bank and rotating daily lines; quest flavour lines are Jiko in the first person and reflection prompts are open questions about feeling. All 100 seed quests and the quest writer rewritten to match; flavour ≤100 and action ≤160 characters |

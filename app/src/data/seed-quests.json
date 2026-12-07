@@ -2,7 +2,7 @@
   {
     "id": "the-honest-no",
     "title": "The Honest No",
-    "flavour": "A tiny no is a big kindness to yourself.",
+    "flavour": "I said no to a second snowball fight once. Best nap of my life.",
     "action": "Say no to one small thing today that you'd usually say yes to out of habit.",
     "stat": "courage",
     "bravery": 1,
@@ -16,7 +16,7 @@
   {
     "id": "order-out-loud",
     "title": "Order Out Loud",
-    "flavour": "Your voice belongs in the room.",
+    "flavour": "Ordering out loud? I'll stand right behind you and nod.",
     "action": "Order your drink or food by speaking clearly to a person instead of using a screen or app.",
     "stat": "courage",
     "bravery": 1,
@@ -25,13 +25,13 @@
     "setting_fit": ["any"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "Did anyone notice how brave that was? You did."
+    "reflection_prompt": "How did it feel to hear yourself ask?"
   },
   {
     "id": "the-question-in-class",
     "title": "The Question in Class",
-    "flavour": "Somebody else wanted to ask it too.",
-    "action": "In a meeting, class or group chat, ask one question you'd normally keep to yourself.",
+    "flavour": "I always have questions. Somebody else probably wants to ask yours too.",
+    "action": "Ask one question you'd normally keep to yourself, in a meeting, class or group chat.",
     "stat": "courage",
     "bravery": 2,
     "time_band": "30min",
@@ -39,13 +39,13 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What answer did you get? Was it worth asking?"
+    "reflection_prompt": "How did it feel the moment you asked?"
   },
   {
     "id": "send-it-back",
     "title": "Send It Back",
-    "flavour": "You're allowed to get what you ordered.",
-    "action": "If something you ordered isn't right today, politely ask for it to be fixed.",
+    "flavour": "Cold soup? Nope. I'm with you on this one.",
+    "action": "Ask politely for it to be fixed if something you order today isn't right.",
     "stat": "courage",
     "bravery": 2,
     "time_band": "30min",
@@ -53,12 +53,12 @@
     "setting_fit": ["any"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "How did they respond? Was it as awkward as you feared?"
+    "reflection_prompt": "How did it feel to speak up for yourself?"
   },
   {
     "id": "the-haggle",
     "title": "The Haggle",
-    "flavour": "Shops have more wiggle room than they let on.",
+    "flavour": "I once traded three acorns for a pine cone. Let's see what you can do.",
     "action": "Politely ask for a discount on something you're buying today.",
     "stat": "courage",
     "bravery": 3,
@@ -67,13 +67,13 @@
     "setting_fit": ["any"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "What did they say? Was asking as scary as it felt beforehand?"
+    "reflection_prompt": "How did asking feel, compared with how you thought it would?"
   },
   {
     "id": "first-to-wave",
     "title": "First to Wave",
-    "flavour": "Someone has to go first. Why not you?",
-    "action": "Be the first to say hello to a neighbour or colleague you usually just nod at.",
+    "flavour": "Somebody has to wave first. I'll wave with you.",
+    "action": "Say hello first to a neighbour or colleague you usually only nod at.",
     "stat": "courage",
     "bravery": 3,
     "time_band": "5min",
@@ -81,12 +81,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "How did they react? Would you do it again?"
+    "reflection_prompt": "How did it feel to go first?"
   },
   {
     "id": "say-the-thing",
     "title": "Say the Thing",
-    "flavour": "Unsaid things get heavier the longer you carry them.",
+    "flavour": "My tummy flutters at this one. Saying it kindly is the brave part.",
     "action": "Tell someone, kindly, about a small thing that's been bothering you.",
     "stat": "courage",
     "bravery": 4,
@@ -100,7 +100,7 @@
   {
     "id": "the-solo-table",
     "title": "The Solo Table",
-    "flavour": "A table for one is a table for an adventurer.",
+    "flavour": "A table for one is a table for an adventurer. Save me a crumb?",
     "action": "Eat a meal or have a coffee alone at a café, without your phone out.",
     "stat": "courage",
     "bravery": 4,
@@ -114,7 +114,7 @@
   {
     "id": "ask-for-feedback",
     "title": "Ask for Feedback",
-    "flavour": "The answer is information, not a verdict.",
+    "flavour": "I like to remember: whatever they say is information, not a verdict.",
     "action": "Ask someone whose opinion you value for honest feedback on something you did.",
     "stat": "courage",
     "bravery": 5,
@@ -123,12 +123,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What surprised you in what they said?"
+    "reflection_prompt": "What will you take from it?"
   },
   {
     "id": "the-lost-tourist",
     "title": "The Lost Tourist",
-    "flavour": "Asking for help is a skill, not a weakness.",
+    "flavour": "My ears go warm asking strangers things. Let's ask anyway and see where it leads.",
     "action": "Ask a stranger for a recommendation: a walk, a café, a hidden spot nearby.",
     "stat": "courage",
     "bravery": 5,
@@ -137,12 +137,12 @@
     "setting_fit": ["city", "town"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "Did you follow their tip? Where did it take you?"
+    "reflection_prompt": "What did you find by asking?"
   },
   {
     "id": "speak-up-first",
     "title": "Speak Up First",
-    "flavour": "The first voice makes it easier for everyone else.",
+    "flavour": "I find going first wobbly, but it makes it easier for everyone after.",
     "action": "Share your idea first in a meeting or group conversation, before anyone else does.",
     "stat": "courage",
     "bravery": 6,
@@ -151,12 +151,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What happened after you went first?"
+    "reflection_prompt": "What did it feel like to hear your idea out loud first?"
   },
   {
     "id": "return-the-unwanted",
     "title": "Return the Unwanted",
-    "flavour": "That thing in the cupboard has a receipt somewhere.",
+    "flavour": "That thing in the cupboard has been giving me looks. Let's take it back.",
     "action": "Return or exchange something you've been putting off taking back.",
     "stat": "courage",
     "bravery": 6,
@@ -170,7 +170,7 @@
   {
     "id": "the-raise-rehearsal",
     "title": "The Raise Rehearsal",
-    "flavour": "Knowing your worth out loud is practice.",
+    "flavour": "Asking for what you're worth is big. I'm proud of you for even planning it.",
     "action": "Ask your manager, a client or a customer for something you deserve: a raise, a fee, a fair deadline.",
     "stat": "courage",
     "bravery": 7,
@@ -184,7 +184,7 @@
   {
     "id": "open-mic-listener",
     "title": "Open Mic Listener",
-    "flavour": "Every performer was nervous once.",
+    "flavour": "Going alone takes nerve. I'll be in your pocket the whole hour.",
     "action": "Go to an open mic, quiz or community event on your own and stay for at least an hour.",
     "stat": "courage",
     "bravery": 7,
@@ -193,12 +193,12 @@
     "setting_fit": ["city", "town"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "Who did you talk to, if anyone? What was the best moment?"
+    "reflection_prompt": "What was the best moment of the night?"
   },
   {
     "id": "sign-up-to-speak",
     "title": "Sign Up to Speak",
-    "flavour": "The microphone is less scary than the waiting.",
+    "flavour": "I think signing up is the bravest part. The rest can wait.",
     "action": "Sign up to say a few words at a meeting, event or open mic in the next month.",
     "stat": "courage",
     "bravery": 8,
@@ -207,12 +207,12 @@
     "setting_fit": ["city", "town"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What made you hit sign up?"
+    "reflection_prompt": "How did it feel right after you signed up?"
   },
   {
     "id": "the-apology",
     "title": "The Apology",
-    "flavour": "Saying sorry first takes real strength.",
+    "flavour": "My heart does little hops at this one. Saying sorry first takes real strength.",
     "action": "Apologise sincerely to someone for something you've been avoiding.",
     "stat": "courage",
     "bravery": 8,
@@ -221,12 +221,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did they say? How do you feel now?"
+    "reflection_prompt": "How do you feel now that it's said?"
   },
   {
     "id": "cold-message",
     "title": "Cold Message",
-    "flavour": "The worst answer is silence, and you'll survive silence.",
+    "flavour": "My fur stands on end at this one. Sending it is the brave part.",
     "action": "Message someone you admire in your field and ask one thoughtful question.",
     "stat": "courage",
     "bravery": 9,
@@ -235,12 +235,12 @@
     "setting_fit": ["any"],
     "mode": "online",
     "categories": [],
-    "reflection_prompt": "Did they reply? How did sending it feel?"
+    "reflection_prompt": "How did it feel the moment you hit send?"
   },
   {
     "id": "stand-up-five",
     "title": "Stand-Up Five",
-    "flavour": "Five minutes is shorter than your fear thinks.",
+    "flavour": "Five minutes in front of people is huge. I'll be cheering from the front row.",
     "action": "Perform something for at least five minutes in front of people: a story, a song, a talk.",
     "stat": "courage",
     "bravery": 9,
@@ -249,12 +249,12 @@
     "setting_fit": ["city", "town"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "What was the moment it stopped feeling scary?"
+    "reflection_prompt": "Which moment felt biggest, and how did you get through it?"
   },
   {
     "id": "the-big-ask",
     "title": "The Big Ask",
-    "flavour": "Big doors open with small knocks.",
+    "flavour": "This is a big one. Whatever the answer, asking is the brave part.",
     "action": "Ask for the opportunity you've been quietly wanting: the role, the project, the introduction.",
     "stat": "courage",
     "bravery": 10,
@@ -263,12 +263,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did you ask for? Whatever happened, you knocked."
+    "reflection_prompt": "What did you ask for, and how do you feel now?"
   },
   {
     "id": "front-of-the-room",
     "title": "Front of the Room",
-    "flavour": "You've been building to this.",
+    "flavour": "You've been building to this, and I've seen every step.",
     "action": "Give a short talk or lead a session in front of a group of people.",
     "stat": "courage",
     "bravery": 10,
@@ -282,7 +282,7 @@
   {
     "id": "new-route-home",
     "title": "New Route Home",
-    "flavour": "Your usual path has a secret cousin.",
+    "flavour": "Your usual path has a secret cousin. I want to meet it!",
     "action": "Take a different route on one journey today, even if it's a bit longer.",
     "stat": "curiosity",
     "bravery": 1,
@@ -296,7 +296,7 @@
   {
     "id": "five-things",
     "title": "Five Things",
-    "flavour": "The world is full of small things nobody notices.",
+    "flavour": "I found a snowflake shaped like a hat once. Your turn.",
     "action": "Stop for one minute and find five things around you that you've never noticed before.",
     "stat": "curiosity",
     "bravery": 1,
@@ -310,7 +310,7 @@
   {
     "id": "mystery-snack",
     "title": "Mystery Snack",
-    "flavour": "Somewhere near you is a flavour you've never met.",
+    "flavour": "I'll try anything once. Except cold noodles. Okay, maybe cold noodles.",
     "action": "Buy and try a snack or drink you've never had before.",
     "stat": "curiosity",
     "bravery": 2,
@@ -319,12 +319,12 @@
     "setting_fit": ["any"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "Would you have it again? What did it remind you of?"
+    "reflection_prompt": "What did it taste like, and what did it remind you of?"
   },
   {
     "id": "the-random-article",
     "title": "The Random Article",
-    "flavour": "Knowledge loves a detour.",
+    "flavour": "I love a detour. Tell me the strangest bit.",
     "action": "Read a random encyclopedia article and tell someone one fact from it.",
     "stat": "curiosity",
     "bravery": 2,
@@ -333,12 +333,12 @@
     "setting_fit": ["any"],
     "mode": "online",
     "categories": [],
-    "reflection_prompt": "What was the fact? Did they know it?"
+    "reflection_prompt": "What was the fact, and why did it stick?"
   },
   {
     "id": "mystery-menu",
     "title": "Mystery Menu",
-    "flavour": "Somewhere near you is a cuisine you've never tried.",
+    "flavour": "Somewhere near you is a dish I've never heard of. Let's be brave eaters.",
     "action": "Eat a dish from a cuisine you've never tried before.",
     "stat": "curiosity",
     "bravery": 3,
@@ -352,7 +352,7 @@
   {
     "id": "ask-an-expert",
     "title": "Ask an Expert",
-    "flavour": "Everyone is an expert in something.",
+    "flavour": "Everyone's an expert in something. I'm an expert in naps.",
     "action": "Ask someone about their job or hobby and keep asking follow-up questions for five minutes.",
     "stat": "curiosity",
     "bravery": 3,
@@ -366,7 +366,7 @@
   {
     "id": "library-lucky-dip",
     "title": "Library Lucky Dip",
-    "flavour": "Books on the shelf you'd never pick are waiting for you.",
+    "flavour": "I love the shelves nobody visits. They're full of surprises.",
     "action": "Borrow a book from a section of the library you've never browsed.",
     "stat": "curiosity",
     "bravery": 4,
@@ -380,7 +380,7 @@
   {
     "id": "new-music-hour",
     "title": "New Music Hour",
-    "flavour": "Your next favourite song is in a genre you skip.",
+    "flavour": "Let's find a song we'd never have picked. I'm all ears.",
     "action": "Listen to a full album from a genre or country you never listen to.",
     "stat": "curiosity",
     "bravery": 4,
@@ -394,7 +394,7 @@
   {
     "id": "the-museum-room",
     "title": "The Museum Room",
-    "flavour": "One room, properly looked at, beats ten rushed.",
+    "flavour": "One room, looked at properly. I'll try not to fidget.",
     "action": "Visit a museum or gallery and spend twenty minutes in a single room.",
     "stat": "curiosity",
     "bravery": 5,
@@ -408,7 +408,7 @@
   {
     "id": "learn-a-phrase",
     "title": "Learn a Phrase",
-    "flavour": "Every language has a first sentence.",
+    "flavour": "My voice goes wobbly in new languages. Every speaker started with one sentence.",
     "action": "Learn three phrases in a language you don't speak, and use one with someone who does.",
     "stat": "curiosity",
     "bravery": 5,
@@ -417,12 +417,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "How did they react when you tried it?"
+    "reflection_prompt": "How did it feel to say it out loud?"
   },
   {
     "id": "taster-class",
     "title": "Taster Class",
-    "flavour": "Beginners have the most fun.",
+    "flavour": "I've never tried pottery either. Shall we be beginners together?",
     "action": "Go to a one-off beginner class in something you've never tried: pottery, coding, dance, anything.",
     "stat": "curiosity",
     "bravery": 6,
@@ -436,7 +436,7 @@
   {
     "id": "local-legend",
     "title": "Local Legend",
-    "flavour": "Every place has a story it doesn't tell tourists.",
+    "flavour": "Every place has a story it doesn't tell tourists. I want to know ours.",
     "action": "Find out the history of a building or street near you and go and look at it.",
     "stat": "curiosity",
     "bravery": 6,
@@ -450,7 +450,7 @@
   {
     "id": "the-unfamiliar-event",
     "title": "The Unfamiliar Event",
-    "flavour": "You don't have to be an expert to turn up.",
+    "flavour": "I think walking in is the bravest part. Nobody expects you to be an expert.",
     "action": "Go to a talk, meetup or event about a subject you know nothing about.",
     "stat": "curiosity",
     "bravery": 7,
@@ -464,7 +464,7 @@
   {
     "id": "cook-the-unknown",
     "title": "Cook the Unknown",
-    "flavour": "Your kitchen can travel.",
+    "flavour": "Our kitchen can travel today. Mistakes taste fine too.",
     "action": "Cook a recipe from a cuisine you've never cooked, with at least one ingredient you've never used.",
     "stat": "curiosity",
     "bravery": 7,
@@ -473,12 +473,12 @@
     "setting_fit": ["any"],
     "mode": "home",
     "categories": [],
-    "reflection_prompt": "Would you make it again? What would you change?"
+    "reflection_prompt": "What would you change next time?"
   },
   {
     "id": "day-in-a-new-place",
-    "title": "Day in a New Place",
-    "flavour": "A new town is a whole new map to explore.",
+    "title": "New Town Day",
+    "flavour": "A whole new place to explore. I've packed my curiosity.",
     "action": "Spend a few hours in a nearby town or neighbourhood you've never visited.",
     "stat": "curiosity",
     "bravery": 8,
@@ -492,7 +492,7 @@
   {
     "id": "make-something-new",
     "title": "Make Something New",
-    "flavour": "Making is a way of asking questions.",
+    "flavour": "Making something is a way of asking questions. I can't wait to see yours.",
     "action": "Make something you've never made before: a zine, a birdhouse, a song, a sourdough.",
     "stat": "curiosity",
     "bravery": 8,
@@ -506,7 +506,7 @@
   {
     "id": "ask-the-big-question",
     "title": "Ask the Big Question",
-    "flavour": "Deep conversations start with one brave question.",
+    "flavour": "Big questions make my paws shaky, but they lead to the best talks.",
     "action": "Ask a friend or family member a big question: what they're proud of, what they regret, what they dream of.",
     "stat": "curiosity",
     "bravery": 9,
@@ -520,7 +520,7 @@
   {
     "id": "the-opposite-view",
     "title": "The Opposite View",
-    "flavour": "Understanding isn't agreeing, but it's a start.",
+    "flavour": "Understanding isn't agreeing. I find that hard too, and I'll stay with you.",
     "action": "Read or listen to a thoughtful argument for a view you disagree with, all the way through.",
     "stat": "curiosity",
     "bravery": 9,
@@ -529,12 +529,12 @@
     "setting_fit": ["any"],
     "mode": "online",
     "categories": [],
-    "reflection_prompt": "Did anything shift, even a little?"
+    "reflection_prompt": "What shifted for you, even a little?"
   },
   {
     "id": "volunteer-somewhere-new",
     "title": "Volunteer Somewhere New",
-    "flavour": "Helping is the fastest way into a new world.",
+    "flavour": "Walking into a new place to help is a big step. I'm right beside you.",
     "action": "Volunteer for a few hours somewhere you've never been: a garden, a shelter, a community kitchen.",
     "stat": "curiosity",
     "bravery": 10,
@@ -543,12 +543,12 @@
     "setting_fit": ["any"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "Who did you meet? Would you go back?"
+    "reflection_prompt": "Who did you meet, and what will you remember?"
   },
   {
     "id": "teach-it",
     "title": "Teach It",
-    "flavour": "You learn a thing best by teaching it.",
+    "flavour": "Teaching something you've only just learned is brave. I'll be your first student.",
     "action": "Teach someone something you've only recently learned.",
     "stat": "curiosity",
     "bravery": 10,
@@ -562,7 +562,7 @@
   {
     "id": "the-long-lost-text",
     "title": "The Long-Lost Text",
-    "flavour": "Somewhere out there, someone would love to hear from you.",
+    "flavour": "I wonder who'd smile to hear from you today.",
     "action": "Message a friend you haven't spoken to in over a year.",
     "stat": "connection",
     "bravery": 1,
@@ -571,12 +571,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did they say? How did it feel to hit send?"
+    "reflection_prompt": "How did it feel to hit send?"
   },
   {
     "id": "name-remembered",
     "title": "Name Remembered",
-    "flavour": "Names are tiny gifts.",
+    "flavour": "Names are tiny gifts. I love being called by mine.",
     "action": "Learn the name of someone you see regularly but don't know, and use it next time.",
     "stat": "connection",
     "bravery": 1,
@@ -585,12 +585,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "How did they react when you used their name?"
+    "reflection_prompt": "How did it feel to use their name?"
   },
   {
     "id": "the-real-compliment",
     "title": "The Real Compliment",
-    "flavour": "Kind words cost nothing and travel far.",
+    "flavour": "Kind words travel far. I've seen them make whole days.",
     "action": "Give someone a specific, sincere compliment about something they did, not how they look.",
     "stat": "connection",
     "bravery": 2,
@@ -599,12 +599,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did their face do when you said it?"
+    "reflection_prompt": "How did it feel to say it?"
   },
   {
     "id": "thank-you-voice-note",
     "title": "Thank-You Voice Note",
-    "flavour": "A voice carries warmth that text can't.",
+    "flavour": "A voice carries warmth a text can't. I'm all ears.",
     "action": "Send someone a voice note thanking them for something they did for you.",
     "stat": "connection",
     "bravery": 2,
@@ -613,12 +613,12 @@
     "setting_fit": ["any"],
     "mode": "online",
     "categories": [],
-    "reflection_prompt": "Did they reply? How did it feel to say it out loud?"
+    "reflection_prompt": "How did it feel to say thank you out loud?"
   },
   {
     "id": "chat-at-the-till",
     "title": "Chat at the Till",
-    "flavour": "A queue is a tiny community.",
+    "flavour": "A queue is a tiny community. Let's say hello to it.",
     "action": "Have a short, friendly chat with someone serving you today, beyond the usual hello.",
     "stat": "connection",
     "bravery": 3,
@@ -632,7 +632,7 @@
   {
     "id": "call-don-t-text",
     "title": "Call, Don't Text",
-    "flavour": "Hearing a voice changes things.",
+    "flavour": "I love hearing voices I know. Let's ring someone.",
     "action": "Call a friend or family member instead of texting them today.",
     "stat": "connection",
     "bravery": 3,
@@ -646,7 +646,7 @@
   {
     "id": "the-invite",
     "title": "The Invite",
-    "flavour": "Plans don't make themselves.",
+    "flavour": "My heart does little hops at invites. Plans don't make themselves, though.",
     "action": "Invite someone you'd like to know better for a coffee or a walk.",
     "stat": "connection",
     "bravery": 4,
@@ -655,12 +655,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did they say? When are you meeting?"
+    "reflection_prompt": "How did it feel to put the invite out there?"
   },
   {
     "id": "neighbour-note",
     "title": "Neighbour Note",
-    "flavour": "The people next door are half a stranger, half a friend.",
+    "flavour": "I always wonder who lives next door. Want to say hello in a small way?",
     "action": "Do something small and kind for a neighbour: a note, a treat, help with bins.",
     "stat": "connection",
     "bravery": 4,
@@ -669,12 +669,12 @@
     "setting_fit": ["any"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "How did they respond?"
+    "reflection_prompt": "How did it feel to do something kind for them?"
   },
   {
     "id": "compliment-a-stranger",
     "title": "Compliment a Stranger",
-    "flavour": "You might be the best part of their day.",
+    "flavour": "You might make someone's whole day. I'll be grinning nearby.",
     "action": "Give a stranger a sincere compliment.",
     "stat": "connection",
     "bravery": 5,
@@ -683,12 +683,12 @@
     "setting_fit": ["city", "town"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "How did they react? How did you feel afterwards?"
+    "reflection_prompt": "How did you feel afterwards?"
   },
   {
     "id": "share-something-real",
     "title": "Share Something Real",
-    "flavour": "Being a little open invites others to be open too.",
+    "flavour": "Opening up a little is brave. I'm glad you have people to tell.",
     "action": "Tell a friend about something you're finding hard right now.",
     "stat": "connection",
     "bravery": 5,
@@ -697,12 +697,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "How did they respond? Did you feel lighter?"
+    "reflection_prompt": "How do you feel after sharing it?"
   },
   {
     "id": "host-something-small",
     "title": "Host Something Small",
-    "flavour": "A gathering doesn't need to be a party.",
+    "flavour": "A gathering doesn't need to be a party. Two guests and some tea sounds perfect.",
     "action": "Host a small get-together: tea, a board game, a film. Two guests is plenty.",
     "stat": "connection",
     "bravery": 6,
@@ -716,7 +716,7 @@
   {
     "id": "join-the-group",
     "title": "Join the Group",
-    "flavour": "Every regular was a newcomer once.",
+    "flavour": "My paws get shaky walking into new rooms. Every regular was new once.",
     "action": "Go to a club, group or class meeting for the first time.",
     "stat": "connection",
     "bravery": 6,
@@ -725,12 +725,12 @@
     "setting_fit": ["city", "town"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "Did you talk to anyone? Will you go back?"
+    "reflection_prompt": "What was it like walking in?"
   },
   {
     "id": "mend-a-bridge",
     "title": "Mend a Bridge",
-    "flavour": "Old friendships can be repaired.",
+    "flavour": "Reaching out after a long gap is brave. Whatever they say, you tried.",
     "action": "Reach out to someone you drifted away from, and suggest catching up.",
     "stat": "connection",
     "bravery": 7,
@@ -739,12 +739,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did they say?"
+    "reflection_prompt": "How did it feel to reach out?"
   },
   {
     "id": "strike-up-a-conversation",
     "title": "Strike Up a Conversation",
-    "flavour": "Strangers are just friends you haven't met.",
+    "flavour": "Talking to a stranger is a big one. I'll be right beside you.",
     "action": "Start a real conversation with a stranger, at a bus stop, a park, a café, and keep it going for five minutes.",
     "stat": "connection",
     "bravery": 7,
@@ -757,8 +757,8 @@
   },
   {
     "id": "tell-them-what-they-mean",
-    "title": "Tell Them What They Mean",
-    "flavour": "People rarely hear how much they matter.",
+    "title": "What They Mean",
+    "flavour": "Telling someone what they mean to you is huge. I think they deserve to hear it.",
     "action": "Tell someone, in person or in a letter, exactly what they mean to you.",
     "stat": "connection",
     "bravery": 8,
@@ -767,12 +767,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "How did it feel to say it?"
+    "reflection_prompt": "How did it feel to finally say it?"
   },
   {
     "id": "the-group-organiser",
     "title": "The Group Organiser",
-    "flavour": "Someone has to make the plan.",
+    "flavour": "Someone has to make the plan. I'm proud it's you.",
     "action": "Organise an outing for a group of friends or colleagues.",
     "stat": "connection",
     "bravery": 8,
@@ -781,12 +781,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "Who came? What would you do differently next time?"
+    "reflection_prompt": "What would you do differently next time?"
   },
   {
     "id": "ask-for-help",
     "title": "Ask for Help",
-    "flavour": "Letting people help you is a gift to them too.",
+    "flavour": "Asking for help makes my voice go wobbly too. Letting people help is a gift to them.",
     "action": "Ask someone for help with something you'd usually struggle through alone.",
     "stat": "connection",
     "bravery": 9,
@@ -800,7 +800,7 @@
   {
     "id": "new-friend-date",
     "title": "New Friend Date",
-    "flavour": "Making friends as an adult takes a brave first step.",
+    "flavour": "Making friends as a grown-up takes a big first step. I'm proud of you for taking it.",
     "action": "Ask someone you've met recently to hang out one-on-one.",
     "stat": "connection",
     "bravery": 9,
@@ -809,12 +809,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "How did it go? Would you see them again?"
+    "reflection_prompt": "How did it feel to ask them?"
   },
   {
     "id": "community-voice",
     "title": "Community Voice",
-    "flavour": "Your place is shaped by whoever turns up.",
+    "flavour": "Speaking up in a room full of people is big. Even one question counts.",
     "action": "Attend a local community meeting and say something, even a question.",
     "stat": "connection",
     "bravery": 10,
@@ -823,12 +823,12 @@
     "setting_fit": ["any"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "What did you say? How was it received?"
+    "reflection_prompt": "What did you say, and how did it feel?"
   },
   {
     "id": "the-heart-to-heart",
     "title": "The Heart-to-Heart",
-    "flavour": "Some conversations change everything.",
+    "flavour": "This one's big. I'll be right here before and after.",
     "action": "Have the honest conversation with someone close that you've been putting off.",
     "stat": "connection",
     "bravery": 10,
@@ -842,7 +842,7 @@
   {
     "id": "stretch-break",
     "title": "Stretch Break",
-    "flavour": "Your body has been waiting for this.",
+    "flavour": "Reach for the sky with me! Higher. A bit higher.",
     "action": "Stand up and stretch for three minutes, reaching for the sky and touching your toes.",
     "stat": "body",
     "bravery": 1,
@@ -856,7 +856,7 @@
   {
     "id": "stairs-only",
     "title": "Stairs Only",
-    "flavour": "Every step counts.",
+    "flavour": "Stairs are tiny hills, and I love hills.",
     "action": "Take the stairs instead of the lift or escalator every time today.",
     "stat": "body",
     "bravery": 1,
@@ -870,7 +870,7 @@
   {
     "id": "barefoot-moment",
     "title": "Barefoot Moment",
-    "flavour": "The ground has a lot to tell you.",
+    "flavour": "I go barefoot all year. Come feel the ground with me.",
     "action": "Stand or walk barefoot on grass, sand or earth for five minutes.",
     "stat": "body",
     "bravery": 2,
@@ -884,7 +884,7 @@
   {
     "id": "dance-it-out",
     "title": "Dance It Out",
-    "flavour": "Nobody is watching. Probably.",
+    "flavour": "Nobody's watching except me, and I'm dancing too.",
     "action": "Put on a song you love and dance to the whole thing.",
     "stat": "body",
     "bravery": 2,
@@ -898,7 +898,7 @@
   {
     "id": "the-long-walk",
     "title": "The Long Walk",
-    "flavour": "Walking clears a crowded head.",
+    "flavour": "A long walk clears a crowded head. Mine gets very crowded.",
     "action": "Go for a 30-minute walk without headphones.",
     "stat": "body",
     "bravery": 3,
@@ -912,7 +912,7 @@
   {
     "id": "cold-finish",
     "title": "Cold Finish",
-    "flavour": "A few cold seconds wake everything up.",
+    "flavour": "I bathe in hot springs, so this one makes my fur stand on end.",
     "action": "End your shower with 30 seconds of cold water.",
     "stat": "body",
     "bravery": 3,
@@ -926,7 +926,7 @@
   {
     "id": "sunrise-walk",
     "title": "Sunrise Walk",
-    "flavour": "The morning is quieter than you think.",
+    "flavour": "The morning is quieter than you think. I'll bring a blanket.",
     "action": "Get up early and go outside to watch the sunrise.",
     "stat": "body",
     "bravery": 4,
@@ -940,7 +940,7 @@
   {
     "id": "new-movement",
     "title": "New Movement",
-    "flavour": "Your body can do more than you ask it to.",
+    "flavour": "New moves can feel silly. I'll be wobbly right next to you.",
     "action": "Follow a beginner video for a kind of exercise you've never tried: yoga, pilates, tai chi.",
     "stat": "body",
     "bravery": 4,
@@ -954,7 +954,7 @@
   {
     "id": "first-class",
     "title": "First Class",
-    "flavour": "Everyone in the room was new once.",
+    "flavour": "My tummy flutters before a first class. Everyone in the room was new once.",
     "action": "Go to a beginner class in a kind of movement you've never done.",
     "stat": "body",
     "bravery": 5,
@@ -968,7 +968,7 @@
   {
     "id": "wild-picnic",
     "title": "Wild Picnic",
-    "flavour": "Eating outside makes food taste better.",
+    "flavour": "I eat outside every day. Food tastes better with a view!",
     "action": "Take your lunch somewhere outdoors you've never eaten before.",
     "stat": "body",
     "bravery": 5,
@@ -982,7 +982,7 @@
   {
     "id": "hill-climb",
     "title": "Hill Climb",
-    "flavour": "The view is your reward.",
+    "flavour": "Let's find the highest spot nearby. I want to see everything.",
     "action": "Walk up the highest hill or viewpoint near you.",
     "stat": "body",
     "bravery": 6,
@@ -996,7 +996,7 @@
   {
     "id": "swim-somewhere-new",
     "title": "Swim Somewhere New",
-    "flavour": "Water feels different in every place.",
+    "flavour": "New water always feels a little different. I like the hot kind best.",
     "action": "Go for a swim at a pool, lido or safe bathing spot you've never been to.",
     "stat": "body",
     "bravery": 6,
@@ -1010,7 +1010,7 @@
   {
     "id": "run-a-mile",
     "title": "Run a Mile",
-    "flavour": "One mile is a story with a beginning, middle and end.",
+    "flavour": "A whole mile is big. I'll be proud whatever your pace.",
     "action": "Run or jog a full mile without stopping, at whatever pace you need.",
     "stat": "body",
     "bravery": 7,
@@ -1024,7 +1024,7 @@
   {
     "id": "try-a-team-sport",
     "title": "Try a Team Sport",
-    "flavour": "Being on a team is half the fun.",
+    "flavour": "Joining a game with new people is brave. I'll be cheering from the side.",
     "action": "Join a casual game of a team sport: football, frisbee, netball, anything.",
     "stat": "body",
     "bravery": 7,
@@ -1038,7 +1038,7 @@
   {
     "id": "climbing-wall",
     "title": "Climbing Wall",
-    "flavour": "Up is a direction worth exploring.",
+    "flavour": "Climbing is what I do best, and I still look down sometimes. Go steady.",
     "action": "Go to a climbing or bouldering wall and complete a beginner route.",
     "stat": "body",
     "bravery": 8,
@@ -1047,12 +1047,12 @@
     "setting_fit": ["city", "town"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "How did it feel at the top?"
+    "reflection_prompt": "How did it feel up on the wall?"
   },
   {
     "id": "dance-class",
     "title": "Dance Class",
-    "flavour": "Two left feet are welcome.",
+    "flavour": "My feet get tangled at the very thought. Let's be wobbly together!",
     "action": "Go to a beginner dance class you've never tried.",
     "stat": "body",
     "bravery": 8,
@@ -1066,7 +1066,7 @@
   {
     "id": "the-big-walk",
     "title": "The Big Walk",
-    "flavour": "Long walks have their own magic.",
+    "flavour": "Ten kilometres is a real journey. I'll be with you every step.",
     "action": "Walk ten kilometres in one go, anywhere you like.",
     "stat": "body",
     "bravery": 9,
@@ -1080,7 +1080,7 @@
   {
     "id": "learn-to-fall",
     "title": "Learn to Fall",
-    "flavour": "Martial arts start with learning to land.",
+    "flavour": "First lesson: how to land softly. I like that kind of brave.",
     "action": "Go to a beginner martial arts or self-defence class.",
     "stat": "body",
     "bravery": 9,
@@ -1093,8 +1093,8 @@
   },
   {
     "id": "sign-up-for-a-race",
-    "title": "Sign Up for a Race",
-    "flavour": "A start line is a promise to yourself.",
+    "title": "Race Sign-Up",
+    "flavour": "Signing up is a promise to yourself. I'm so proud you're making it.",
     "action": "Sign up for a fun run, park run or other beginner-friendly event.",
     "stat": "body",
     "bravery": 10,
@@ -1108,7 +1108,7 @@
   {
     "id": "sunrise-summit",
     "title": "Sunrise Summit",
-    "flavour": "Some views have to be earned.",
+    "flavour": "Some views have to be earned. I'll be wrapped up warm beside you.",
     "action": "Plan and do a hike to a viewpoint for sunrise, with a friend and the right kit.",
     "stat": "body",
     "bravery": 10,
@@ -1122,7 +1122,7 @@
   {
     "id": "one-line-journal",
     "title": "One Line Journal",
-    "flavour": "Writing it down makes it real.",
+    "flavour": "One sentence is plenty. I'm curious what it'll be.",
     "action": "Write one sentence about how you feel right now.",
     "stat": "mind",
     "bravery": 1,
@@ -1131,12 +1131,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did you write? Did it surprise you?"
+    "reflection_prompt": "What did you write, and what surprised you?"
   },
   {
     "id": "phone-down",
     "title": "Phone Down",
-    "flavour": "Boredom is where ideas hide.",
+    "flavour": "Boredom is where ideas hide. I'll go looking for them with you.",
     "action": "Put your phone in another room for 30 minutes and see what you do instead.",
     "stat": "mind",
     "bravery": 1,
@@ -1150,7 +1150,7 @@
   {
     "id": "three-good-things",
     "title": "Three Good Things",
-    "flavour": "Good things are easier to see once you look.",
+    "flavour": "Good things get easier to spot once you look. Mine today: you.",
     "action": "Write down three good things that happened today, however small.",
     "stat": "mind",
     "bravery": 2,
@@ -1164,7 +1164,7 @@
   {
     "id": "doodle-break",
     "title": "Doodle Break",
-    "flavour": "You don't need to be an artist to draw.",
+    "flavour": "You don't need to be an artist. I draw with a stick in the snow.",
     "action": "Spend ten minutes drawing whatever is in front of you.",
     "stat": "mind",
     "bravery": 2,
@@ -1173,12 +1173,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did you draw? How did it feel?"
+    "reflection_prompt": "What did you draw, and how did it feel?"
   },
   {
     "id": "show-and-tell",
     "title": "Show and Tell",
-    "flavour": "Something you made deserves an audience.",
+    "flavour": "Something you made deserves to be seen. I'd love to see it too.",
     "action": "Share one thing you made where other people can see it.",
     "stat": "mind",
     "bravery": 3,
@@ -1187,12 +1187,12 @@
     "setting_fit": ["any"],
     "mode": "online",
     "categories": [],
-    "reflection_prompt": "What did it feel like just after you shared it?"
+    "reflection_prompt": "What did it feel like right after you shared it?"
   },
   {
     "id": "the-quiet-ten",
     "title": "The Quiet Ten",
-    "flavour": "Ten minutes of nothing is something.",
+    "flavour": "Ten minutes of nothing is something. I'll sit quietly with you.",
     "action": "Sit somewhere quiet for ten minutes with no phone, music or book.",
     "stat": "mind",
     "bravery": 3,
@@ -1206,7 +1206,7 @@
   {
     "id": "letter-to-future-you",
     "title": "Letter to Future You",
-    "flavour": "Future you would love a note.",
+    "flavour": "I think future you would love a note from today.",
     "action": "Write a letter to yourself to open in a year.",
     "stat": "mind",
     "bravery": 4,
@@ -1220,7 +1220,7 @@
   {
     "id": "unfollow-spree",
     "title": "Unfollow Spree",
-    "flavour": "Your feed shapes your mood.",
+    "flavour": "Our feeds shape our mood. Let's make yours a kinder place.",
     "action": "Unfollow or mute ten accounts that make you feel worse.",
     "stat": "mind",
     "bravery": 4,
@@ -1233,8 +1233,8 @@
   },
   {
     "id": "say-no-to-a-should",
-    "title": "Say No to a Should",
-    "flavour": "Not every should is yours.",
+    "title": "Drop a Should",
+    "flavour": "Not every should is yours. Saying so kindly takes courage, and I'm with you.",
     "action": "Drop one obligation you've taken on out of guilt, and tell the person kindly.",
     "stat": "mind",
     "bravery": 5,
@@ -1248,7 +1248,7 @@
   {
     "id": "write-a-poem",
     "title": "Write a Poem",
-    "flavour": "Poems don't have to rhyme or be good.",
+    "flavour": "Poems don't have to rhyme or be good. Mine are mostly about snacks.",
     "action": "Write a short poem about today.",
     "stat": "mind",
     "bravery": 5,
@@ -1257,12 +1257,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "Would you share it? Even just with Jiko?"
+    "reflection_prompt": "Which line do you like best?"
   },
   {
     "id": "share-your-work",
     "title": "Share Your Work",
-    "flavour": "Showing unfinished work is brave.",
+    "flavour": "Showing unfinished work is brave. I always look at drafts with kind eyes.",
     "action": "Show someone a piece of your work in progress and ask what they think.",
     "stat": "mind",
     "bravery": 6,
@@ -1271,12 +1271,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "What did they notice?"
+    "reflection_prompt": "How did it feel to show it unfinished?"
   },
   {
     "id": "a-day-offline",
     "title": "A Day Offline",
-    "flavour": "The internet will still be there.",
+    "flavour": "The internet will still be there. Let's see what's out here.",
     "action": "Spend a whole half-day without social media.",
     "stat": "mind",
     "bravery": 6,
@@ -1290,7 +1290,7 @@
   {
     "id": "post-something-real",
     "title": "Post Something Real",
-    "flavour": "Real is more interesting than perfect.",
+    "flavour": "Posting something honest is big. I think real beats perfect, every time.",
     "action": "Post something honest online about what you're learning or working on.",
     "stat": "mind",
     "bravery": 7,
@@ -1299,12 +1299,12 @@
     "setting_fit": ["any"],
     "mode": "online",
     "categories": [],
-    "reflection_prompt": "How did people respond? How did you feel?"
+    "reflection_prompt": "How did you feel after posting it?"
   },
   {
     "id": "make-art-in-public",
     "title": "Make Art in Public",
-    "flavour": "Creating where others can see is a small brave act.",
+    "flavour": "My ears go warm when people watch me. Making things in public is a quiet kind of brave.",
     "action": "Sketch, write or play music in a public place for 20 minutes.",
     "stat": "mind",
     "bravery": 7,
@@ -1313,12 +1313,12 @@
     "setting_fit": ["city", "town"],
     "mode": "out",
     "categories": [],
-    "reflection_prompt": "Did anyone stop to look? How did it feel?"
+    "reflection_prompt": "How did it feel to create with people around?"
   },
   {
     "id": "enter-something",
     "title": "Enter Something",
-    "flavour": "Putting your work forward is a win on its own.",
+    "flavour": "Putting your work forward counts, whatever happens next. I'm proud of you.",
     "action": "Enter something you made into a competition, open call or showcase.",
     "stat": "mind",
     "bravery": 8,
@@ -1332,7 +1332,7 @@
   {
     "id": "finish-the-thing",
     "title": "Finish the Thing",
-    "flavour": "That project has waited long enough.",
+    "flavour": "That project has waited patiently. Let's give it an ending.",
     "action": "Finish a creative project you abandoned, or one small part of it.",
     "stat": "mind",
     "bravery": 8,
@@ -1346,7 +1346,7 @@
   {
     "id": "set-a-boundary",
     "title": "Set a Boundary",
-    "flavour": "Boundaries keep the good things good.",
+    "flavour": "Holding a boundary kindly is hard. I'll be right behind you.",
     "action": "Set one clear boundary with someone and hold it kindly.",
     "stat": "mind",
     "bravery": 9,
@@ -1355,12 +1355,12 @@
     "setting_fit": ["any"],
     "mode": "anywhere",
     "categories": [],
-    "reflection_prompt": "How did they respond? How do you feel?"
+    "reflection_prompt": "How do you feel now that it's set?"
   },
   {
     "id": "publish-it",
     "title": "Publish It",
-    "flavour": "Finished and shared beats perfect and hidden.",
+    "flavour": "Sending your work into the world makes my heart do little hops. It's still worth it.",
     "action": "Publish a piece of writing, music or art somewhere public.",
     "stat": "mind",
     "bravery": 9,
@@ -1369,12 +1369,12 @@
     "setting_fit": ["any"],
     "mode": "online",
     "categories": [],
-    "reflection_prompt": "What did you publish? Where can people find it?"
+    "reflection_prompt": "How does it feel to have it out there?"
   },
   {
     "id": "the-showcase",
     "title": "The Showcase",
-    "flavour": "Your work deserves a room.",
+    "flavour": "Your work in a room full of people. That's huge, and you earned it.",
     "action": "Show your work at an exhibition, reading, gig or open studio.",
     "stat": "mind",
     "bravery": 10,
@@ -1388,7 +1388,7 @@
   {
     "id": "change-one-thing",
     "title": "Change One Thing",
-    "flavour": "Big changes start with one decision.",
+    "flavour": "Big changes start with one step. I'll be here for every one after it.",
     "action": "Make one real decision you've been putting off and take the first concrete step.",
     "stat": "mind",
     "bravery": 10,

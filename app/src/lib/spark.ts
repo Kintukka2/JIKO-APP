@@ -56,10 +56,32 @@ export function lifeStage(days: number): LifeStage {
   return days >= 66 ? 'trailblazer' : days >= 30 ? 'wanderer' : days >= 7 ? 'scamp' : 'snowdrop';
 }
 
+/** Lines that come up every day rotate so they never go stale (voice guide, spec §5.1). */
+export const LINES = {
+  newSpark: [
+    'This one makes my tummy flutter a little. Want to try it together?',
+    'Ooh, a new one! I think we could do this.',
+    'I found us a Spark. It looks like a good one.',
+  ],
+  waiting: [
+    'Our Spark is waiting. Hold the button once you’ve done it.',
+    'No rush. I’ll be right here when you’re ready.',
+    'Whenever you’re ready, I’m ready too.',
+  ],
+  lighter: ['See? Smaller than it looked from here.', 'You did it, and it was gentler than you feared.'],
+  same: ['You read yourself so well.', 'Exactly right! You’re getting good at this.'],
+} as const;
+
+/** One line from a pool, steady for the whole day. */
+export const daily = (pool: readonly string[], date = localDate()) => pool[hash(date) % pool.length];
+
 /** Jiko's reply once a quest is rated (spec §5.1). */
-export function jikoReply(forecast: number | null, actual: number | null) {
+export function jikoReply(forecast: number | null, actual: number | null, date = localDate()) {
+  const a = (n: number) => (n === 8 ? 'an' : 'a');
   if (forecast && actual && forecast - actual >= 3)
-    return `${forecast === 8 ? 'An' : 'A'} ${forecast} that turned into ${actual === 8 ? 'an' : 'a'} ${actual}! Your brain was being very dramatic.`;
-  if (forecast && actual && actual > forecast) return 'That was a big one. You still did it.';
+    return `${forecast === 8 ? 'An' : 'A'} ${forecast} that turned into ${a(actual)} ${actual}! Our brains can be so dramatic.`;
+  if (forecast && actual && actual < forecast) return daily(LINES.lighter, date);
+  if (forecast && actual && actual === forecast) return daily(LINES.same, date);
+  if (forecast && actual && actual > forecast) return 'That was a big one, and you still did it.';
   return 'You did it! I knew you could.';
 }
