@@ -33,16 +33,24 @@ export const STAGE_NAME: Record<LifeStage, string> = {
   trailblazer: 'Trailblazer',
 };
 
-function SheetHead({ stage, title, body }: { stage: LifeStage; title: string; body: string }) {
+function SheetHead({ stage, title, body, say }: { stage: LifeStage; title: string; body?: string; say?: string }) {
   return (
     <View style={styles.sheetHead}>
-      <Jiko stage={stage} size={64} label="Jiko" />
+      {!say && <Jiko stage={stage} size={64} label="Jiko" />}
       <Text variant="title" accessibilityRole="header" style={styles.centerText}>
         {title}
       </Text>
-      <Text tone="muted" style={styles.centerText}>
-        {body}
-      </Text>
+      {body && (
+        <Text tone="muted" style={styles.centerText}>
+          {body}
+        </Text>
+      )}
+      {say && (
+        <View style={styles.saying}>
+          <Jiko stage={stage} size={56} label="Jiko" />
+          <Bubble text={say} style={styles.sayBubble} />
+        </View>
+      )}
     </View>
   );
 }
@@ -91,7 +99,7 @@ export function ReflectSheet({
   const [note, setNote] = useState('');
   return (
     <Sheet open={open} onClose={onClose} label="How scary was it, really?">
-      <SheetHead stage={stage} title="How scary was it, really?" body="Be honest, there’s no wrong answer." />
+      <SheetHead stage={stage} title="How scary was it, really?" say={'Be honest.\nThere’s no wrong answer.'} />
       <FearSlider label="How scary it really was" value={actual} onChange={setActual} ghost={forecast} />
       <View style={styles.note}>
         <Text variant="label" tone="muted">
@@ -290,6 +298,8 @@ function Scale({ forecast, shown }: { forecast: number; shown: number }) {
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   sheetHead: { alignItems: 'center', gap: 2 },
+  saying: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.md, marginTop: space.sm },
+  sayBubble: { flexShrink: 1 },
   note: { gap: space.xs + 2 },
   input: {
     borderWidth: 2,

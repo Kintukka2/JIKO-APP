@@ -104,10 +104,10 @@ export function FearSlider({
               entering={FadeIn.duration(motion.base)}
               pointerEvents="none"
               style={[styles.ghost, { left: at(ghost) + THUMB / 2 - 40 }]}>
-              <View style={[styles.ghostDot, { borderColor: p.surface, backgroundColor: fearColor(ghost) }]} />
               <Text variant="caption" tone="muted" style={styles.ghostLabel}>
                 your guess
               </Text>
+              <View style={[styles.ghostDot, { borderColor: p.surface, backgroundColor: fearColor(ghost) }]} />
             </Animated.View>
           )}
           {value != null && w > 0 && (
@@ -117,16 +117,17 @@ export function FearSlider({
               </Text>
             </Animated.View>
           )}
+          {/* End labels sit right under the bar, lined up with its two ends. */}
+          <View style={styles.ends} pointerEvents="none">
+            <Text variant="caption" tone="muted">
+              A breeze
+            </Text>
+            <Text variant="caption" tone="muted">
+              Terrifying
+            </Text>
+          </View>
         </View>
       </GestureDetector>
-      <View style={styles.ends}>
-        <Text variant="caption" tone="muted">
-          A breeze
-        </Text>
-        <Text variant="caption" tone="muted">
-          Terrifying
-        </Text>
-      </View>
     </View>
   );
 }
@@ -150,8 +151,8 @@ const styles = StyleSheet.create({
     boxShadow: '0 3px 8px rgba(42,30,26,0.25)',
   },
   thumbText: { color: '#fff', fontSize: 18, lineHeight: 22 },
-  ghost: { position: 'absolute', top: 36, width: 80, alignItems: 'center', gap: 7 },
+  ghost: { position: 'absolute', top: 9, width: 80, alignItems: 'center', gap: 5 },
   ghostDot: { width: 20, height: 20, borderRadius: 10, borderWidth: 3, boxShadow: '0 1px 4px rgba(42,30,26,0.22)' },
   ghostLabel: { fontFamily: 'Beacon-SemiBold', fontSize: 12 },
-  ends: { flexDirection: 'row', justifyContent: 'space-between' },
+  ends: { position: 'absolute', top: 64, left: THUMB / 2 - 9, right: THUMB / 2 - 9, flexDirection: 'row', justifyContent: 'space-between' },
 });
