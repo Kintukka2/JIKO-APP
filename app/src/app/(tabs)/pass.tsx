@@ -39,6 +39,7 @@ import {
   Tag,
 } from '@/components/season';
 import { PlusSheet, RevealSheet, SkipSheet } from '@/components/season-sheets';
+import { TOP_BAR } from '@/components/screen';
 import { Text } from '@/components/text';
 import { feel } from '@/lib/feel';
 import {
@@ -118,7 +119,8 @@ export default function Pass() {
   /** Where the path opened (today's tier): shrinking starts from there, so the sky opens full size. */
   const base = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => scrollY.set(e.contentOffset.y));
-  const full = SKY_H + insets.top;
+  const top = insets.top + TOP_BAR;
+  const full = SKY_H + top;
   const skyStyle = useAnimatedStyle(() => ({
     height: interpolate(scrollY.value - base.value, [0, COLLAPSE], [full, full - COLLAPSE], Extrapolation.CLAMP),
   }));
@@ -188,7 +190,7 @@ export default function Pass() {
       {/* ---------- sky: stays pinned while the path scrolls ---------- */}
       <Animated.View style={[{ overflow: 'hidden' }, skyStyle]}>
         <Sky tier={tier} />
-        <View style={[styles.head, { paddingTop: insets.top + space.sm }]}>
+        <View style={[styles.head, { paddingTop: top + space.sm }]}>
           <View style={{ flex: 1 }}>
             <Text variant="label" style={[styles.kicker, { color: head }]}>
               SEASON 1

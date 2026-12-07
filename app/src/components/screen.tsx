@@ -1,16 +1,19 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { space, usePalette } from '@/theme';
 
 import { Text } from './text';
 
+/** On web the tabs render as a bar along the top; leave room for it. On phones the tabs are at the bottom. */
+export const TOP_BAR = Platform.OS === 'web' ? 64 : 0;
+
 /** A tab screen: a small kicker, a big title, then the content, centred and capped in width on big screens. */
 export function Screen({ title, kicker, children }: { title: string; kicker?: string; children: ReactNode }) {
   const p = usePalette();
   return (
-    <SafeAreaView edges={['top']} style={{ ...styles.root, backgroundColor: p.bg }}>
+    <SafeAreaView edges={['top']} style={{ ...styles.root, backgroundColor: p.bg, paddingTop: TOP_BAR }}>
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         <View>
           {kicker && (
