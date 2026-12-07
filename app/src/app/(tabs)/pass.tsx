@@ -2,9 +2,13 @@
 import { Image } from 'expo-image';
 import { Check, FastForward, PawPrint, Star, Timer } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
+  Extrapolation,
   FadeIn,
+  interpolate,
+  useAnimatedRef,
+  useAnimatedScrollHandler,
   FadeInUp,
   useAnimatedStyle,
   useSharedValue,
@@ -19,7 +23,21 @@ import { Bubble } from '@/components/bubble';
 import { Button } from '@/components/button';
 import { Jiko } from '@/components/jiko';
 import { REWARD_ART } from '@/components/reward-art';
-import { ArtStack, CLAIM, GOLD, INK, LockBadge, RARITY, RewardRow, showcase, Sky, skyFor } from '@/components/season';
+import {
+  ArtStack,
+  CLAIM,
+  GOLD,
+  INK,
+  LockBadge,
+  RARITY,
+  NIGHT,
+  RewardRow,
+  showcase,
+  Sky,
+  skyFor,
+  Starfield,
+  Tag,
+} from '@/components/season';
 import { PlusSheet, RevealSheet, SkipSheet } from '@/components/season-sheets';
 import { Text } from '@/components/text';
 import { feel } from '@/lib/feel';
@@ -51,6 +69,8 @@ const FACE: Record<LifeStage, number> = {
   trailblazer: require('../../../assets/images/tabIcons/face-trailblazer.png'),
 };
 const SKY_H = 330;
+/** How far the sky shrinks once the path scrolls. */
+const COLLAPSE = 130;
 const CARD = '#1f3b41';
 
 export default function Pass() {
@@ -92,7 +112,22 @@ export default function Pass() {
     return () => clearTimeout(id);
   }, [say]);
 
-  const list = useRef<ScrollViewInstance>(null);
+  const list = useAnimatedRef<Animated.ScrollView>();
+  // The sky and showcase shrink as the path scrolls up, and grow back at the top.
+  const scrollY = useSharedValue(0);
+  /** Where the path opened (today's tier): shrinking starts from there, so the sky opens full size. */
+  const base = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((e) => scrollY.set(e.contentOffset.y));
+  const full = SKY_H + insets.top;
+  const skyStyle = useAnimatedStyle(() => ({
+    height: interpolate(scrollY.value - base.value, [0, COLLAPSE], [full, full - COLLAPSE], Extrapolation.CLAMP),
+  }));
+  const stageStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(scrollY.value - base.value, [0, COLLAPSE], [1, 0.56], Extrapolation.CLAMP) }],
+  }));
+  const bubbleStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.value - base.value, [0, COLLAPSE / 2], [1, 0], Extrapolation.CLAMP),
+  }));
   const scrolled = useRef(false);
   const shake = useSharedValue(0);
   const faceStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
@@ -151,8 +186,8 @@ export default function Pass() {
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       {/* ---------- sky: stays pinned while the path scrolls ---------- */}
-      <View style={{ height: SKY_H + insets.top }}>
-        <Sky tier={tier} height={SKY_H + insets.top} />
+      <Animated.View style={[{ overflow: 'hidden' }, skyStyle]}>
+        <Sky tier={tier} />
         <View style={[styles.head, { paddingTop: insets.top + space.sm }]}>
           <View style={{ flex: 1 }}>
             <Text variant="label" style={[styles.kicker, { color: head }]}>
@@ -176,10 +211,10 @@ export default function Pass() {
           </View>
         </View>
 
-        <View style={styles.stage}>
+        <Animated.View style={[styles.stage, stageStyle]}>
           <View style={styles.jiko}>
             {say && (
-              <Animated.View entering={FadeIn.duration(160)} style={styles.say}>
+              <Animated.View entering={FadeIn.duration(160)} style={[styles.say, bubbleStyle]}>
                 <Pressable onPress={() => setSay(null)} accessibilityHint="Hides the speech bubble">
                   <Bubble text={say} tail="down" />
                 </Pressable>
@@ -210,8 +245,8 @@ export default function Pass() {
               </View>
             )}
           </View>
-        </View>
-      </View>
+        </Animated.View>
+      </Animated.View>
 
       {/* ---------- panel ---------- */}
       <View style={[styles.panel, { backgroundColor: p.bg }]}>
@@ -240,50 +275,57 @@ export default function Pass() {
             </View>
           </View>
         </View>
-        <ScrollView ref={list} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+        <Animated.ScrollView
+          ref={list}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scroll}>
           {/* ---------- Claim all, or Plus ---------- */}
           <View style={styles.inner}>
             {claimable.length >= 2 ? (
-              <Pressable onPress={claimAll} accessibilityRole="button" style={[styles.dock, { backgroundColor: CLAIM }]}>
-                <ArtStack rewards={claimable} size={32} />
-                <Text variant="heading" style={{ color: INK, flex: 1 }}>
-                  Claim all {claimable.length}
-                </Text>
+              <Pressable onPress={claimAll} accessibilityRole="button" style={styles.claimLip}>
+                <View style={[styles.dock, { backgroundColor: CLAIM }]}>
+                  <ArtStack rewards={claimable} size={32} />
+                  <Text variant="heading" style={{ color: INK, flex: 1 }}>
+                    Claim all {claimable.length}
+                  </Text>
+                </View>
               </Pressable>
-            ) : season.plus ? (
-              <View style={[styles.dock, styles.plusBar]}>
-                <View style={[styles.star, { backgroundColor: GOLD }]}>
-                  <Star size={18} color={INK} fill={INK} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text variant="label" style={{ color: GOLD, fontSize: 16 }}>
-                    First Light Plus
-                  </Text>
-                  <Text variant="caption" style={{ color: '#e7e3f3' }}>
-                    {tier >= TIERS ? 'The whole track is yours' : `All ${TIERS} rewards are yours as you climb`}
-                  </Text>
-                </View>
-              </View>
             ) : (
               <Pressable
-                onPress={() => setSheet('plus')}
-                accessibilityRole="button"
-                accessibilityLabel="Unlock First Light Plus"
-                style={[styles.dock, styles.plusBar]}>
-                {earned.length > 0 && <ArtStack rewards={showcase(earned)} size={32} />}
+                onPress={season.plus ? undefined : () => setSheet('plus')}
+                disabled={season.plus}
+                accessibilityRole={season.plus ? undefined : 'button'}
+                accessibilityLabel={season.plus ? 'First Light Plus is on' : 'Unlock First Light Plus'}
+                style={styles.plusCard}>
+                <Starfield id="plusCard" />
+                {earned.length > 0 && !season.plus ? (
+                  <ArtStack rewards={showcase(earned)} size={32} />
+                ) : (
+                  <View style={styles.medal}>
+                    <Star size={18} color={INK} fill={INK} />
+                  </View>
+                )}
                 <View style={{ flex: 1 }}>
-                  <Text variant="label" style={{ color: GOLD, fontSize: 15 }} numberOfLines={1}>
-                    {earned.length ? `${earned.length} reward${earned.length > 1 ? 's' : ''} earned` : 'First Light Plus'}
+                  <Text variant="heading" style={{ color: GOLD, fontSize: 17, lineHeight: 21 }} numberOfLines={1}>
+                    {season.plus
+                      ? 'First Light Plus'
+                      : earned.length
+                        ? `${earned.length} reward${earned.length > 1 ? 's' : ''} earned`
+                        : 'First Light Plus'}
                   </Text>
-                  <Text variant="caption" style={{ color: '#e7e3f3' }} numberOfLines={1}>
-                    {earned.length ? `Unlock them + ${PLUS_TOTAL - earned.length} more` : `Open all ${TIERS} tiers as you climb`}
+                  <Text variant="caption" style={{ color: NIGHT.soft }} numberOfLines={1}>
+                    {season.plus
+                      ? tier >= TIERS
+                        ? 'The whole track is yours'
+                        : `All ${TIERS} rewards are yours as you climb`
+                      : earned.length
+                        ? `Unlock them + ${PLUS_TOTAL - earned.length} more`
+                        : 'Every reward in the stars, as you climb'}
                   </Text>
                 </View>
-                <View style={[styles.go, { backgroundColor: GOLD }]}>
-                  <Text variant="label" style={{ color: INK }}>
-                    Unlock
-                  </Text>
-                </View>
+                {!season.plus && <Tag label="Unlock" color={GOLD} />}
               </Pressable>
             )}
           </View>
@@ -303,7 +345,9 @@ export default function Pass() {
                           scrolled.current = true;
                           // Claim all sits above the path; keep it in view when there's a pile waiting.
                           if (claimable.length >= 2) return;
-                          list.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 60), animated: false });
+                          const y = Math.max(0, e.nativeEvent.layout.y - 60);
+                          base.set(y);
+                          list.current?.scrollTo({ y, animated: false });
                         }
                       : undefined
                   }>
@@ -359,7 +403,7 @@ export default function Pass() {
               );
             })}
           </View>
-        </ScrollView>
+        </Animated.ScrollView>
       </View>
 
       <PlusSheet
@@ -421,6 +465,7 @@ const styles = StyleSheet.create({
     maxWidth: 560,
     alignSelf: 'center',
     width: '100%',
+    transformOrigin: 'bottom',
   },
   jiko: { alignItems: 'flex-start', width: 150 },
   say: { position: 'absolute', bottom: '100%', left: 0, width: 210, marginBottom: 4, zIndex: 2 },
@@ -469,7 +514,27 @@ const styles = StyleSheet.create({
   nodeText: { fontFamily: 'Beacon-Bold', fontSize: 12 },
   face: { width: 46, height: 46, borderRadius: 23, borderWidth: 3, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   dock: { flexDirection: 'row', alignItems: 'center', gap: space.sm + 4, borderRadius: radius.lg, padding: space.md - 4, minHeight: 64 },
-  plusBar: { backgroundColor: '#22264a' },
-  star: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  go: { borderRadius: radius.md, paddingHorizontal: space.md - 2, paddingVertical: space.sm + 2 },
+  plusCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm + 4,
+    borderRadius: radius.lg,
+    padding: space.md - 4,
+    minHeight: 68,
+    overflow: 'hidden',
+    borderWidth: 2,
+    borderColor: NIGHT.edge,
+    backgroundColor: NIGHT.bottom,
+  },
+  medal: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: GOLD,
+    borderWidth: 2,
+    borderColor: '#ffe7a3',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  claimLip: { borderRadius: radius.lg, backgroundColor: '#b85a22', paddingBottom: 4 },
 });

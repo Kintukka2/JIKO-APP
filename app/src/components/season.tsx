@@ -1,6 +1,6 @@
-// Pieces of the season pass (BRAND §8): the sunrise sky, the reward tiles, the rarity gem and small art stacks.
+// Pieces of the season pass (BRAND §8): the sunrise sky, the night-sky Plus theme, reward rows and small art stacks.
 import { Image } from 'expo-image';
-import { Check, Lock } from 'lucide-react-native';
+import { Check } from 'lucide-react-native';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -68,11 +68,11 @@ export function skyFor(tier: number) {
 
 const STARS = Array.from({ length: 16 }, (_, i) => ({ x: (i * 61) % 100, y: (i * 37) % 55, r: 0.8 + (i % 3) * 0.5 }));
 
-export function Sky({ tier, height }: { tier: number; height: number }) {
+export function Sky({ tier }: { tier: number }) {
   const s = skyFor(tier);
   const [top, mid, horizon, far, near] = s.colors;
   return (
-    <View style={[StyleSheet.absoluteFill, { height }]} pointerEvents="none">
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <Svg width="100%" height="100%">
         <Defs>
           <LinearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -164,7 +164,69 @@ function Backdrop({ reward, w, h, id }: { reward: Reward; w: number | string; h:
   );
 }
 
-/** One reward on the season path: art, name, and what you can do with it now. */
+// ---------- free is the mountains, Plus is up in the stars ----------
+
+/** The Plus night sky: indigo with a gold edge. Used by the Plus card and every Plus reward row. */
+export const NIGHT = { top: '#2b2c72', bottom: '#151840', edge: '#f6c445', ink: '#ffffff', soft: '#cfd0f5' } as const;
+
+const STARFIELD = Array.from({ length: 22 }, (_, i) => ({
+  x: (i * 47 + 13) % 100,
+  y: (i * 29 + 7) % 100,
+  r: i % 7 === 0 ? 1.8 : i % 3 === 0 ? 1.2 : 0.8,
+  o: 0.35 + ((i * 13) % 50) / 100,
+}));
+
+/** Night gradient with a scatter of stars. Fills its parent. */
+export function Starfield({ id }: { id: string }) {
+  return (
+    <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" pointerEvents="none">
+      <Defs>
+        <LinearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <Stop offset="0" stopColor={NIGHT.top} />
+          <Stop offset="1" stopColor={NIGHT.bottom} />
+        </LinearGradient>
+      </Defs>
+      <Rect width="100%" height="100%" fill={`url(#${id})`} />
+      {STARFIELD.map((s, i) => (
+        <Circle key={i} cx={`${s.x}%`} cy={`${s.y}%`} r={s.r} fill="#fff" opacity={s.o} />
+      ))}
+    </Svg>
+  );
+}
+
+/** Free rows: a soft mountain ridge along the bottom, like the season sky. */
+function Ridge({ dark }: { dark: boolean }) {
+  return (
+    <Svg style={styles.ridge} viewBox="0 0 300 40" preserveAspectRatio="none" pointerEvents="none">
+      <Path d="M0 30 40 16 70 24 118 6 160 22 200 12 246 26 300 14V40H0Z" fill={dark ? '#2c474f' : '#f3e7da'} />
+      <Path d="M0 36 60 26 110 33 170 24 230 32 300 25V40H0Z" fill={dark ? '#264048' : '#ebdccd'} />
+    </Svg>
+  );
+}
+
+/** A squared game button with a lip under it, for Claim and Unlock. */
+export function Tag({ label, color, ink = INK, icon }: { label: string; color: string; ink?: string; icon?: React.ReactNode }) {
+  return (
+    <View style={[styles.tagLip, { backgroundColor: shadeHex(color, -0.28) }]}>
+      <View style={[styles.tagFace, { backgroundColor: color }]}>
+        {icon}
+        <Text style={[styles.tagText, { color: ink }]}>{label}</Text>
+      </View>
+    </View>
+  );
+}
+
+const shadeHex = (hex: string, k: number) =>
+  '#' +
+  [1, 3, 5]
+    .map((i) =>
+      Math.round(Math.max(0, Math.min(255, parseInt(hex.slice(i, i + 2), 16) * (1 + k))))
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('');
+
+/** One reward on the season path. Free rewards sit in the mountains, Plus rewards up in the stars. */
 export function RewardRow({
   reward,
   state,
@@ -180,73 +242,76 @@ export function RewardRow({
   onPress: () => void;
 }) {
   const p = usePalette();
+  const plus = !reward.free && !reward.afterglow;
+  const future = state === 'future' || state === 'futurelock';
   const label = {
     future: 'not reached yet',
-    futurelock: 'Plus, not reached yet',
-    locked: 'Plus reward, locked',
+    futurelock: 'not reached yet',
+    locked: 'locked',
     claimed: 'claimed',
     claimable: 'ready to claim',
   }[state];
-  const tag = reward.afterglow
-    ? { text: 'AFTERGLOW', color: '#8a63d2' }
-    : reward.free
-      ? { text: 'FREE', color: p.secondary }
-      : { text: 'PLUS', color: p.muted };
-  const future = state === 'future' || state === 'futurelock';
+  const edge = selected
+    ? plus
+      ? '#ffe7a3'
+      : p.ink
+    : next
+      ? p.primary
+      : plus
+        ? NIGHT.edge + (reward.milestone ? '' : '88')
+        : reward.milestone
+          ? GOLD
+          : p.line;
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      accessibilityLabel={`Tier ${reward.tier}, ${reward.name}, ${label}`}
+      accessibilityLabel={`Tier ${reward.tier}, ${reward.name}, ${plus ? 'Plus' : 'free'} ${rarityName(reward).toLowerCase()}, ${label}`}
       style={({ pressed }) => [
         styles.row,
-        { marginVertical: 5 },
         {
-          backgroundColor: p.surface,
-          borderColor: selected ? p.ink : next ? p.primary : reward.milestone ? '#f2b33d' : p.line,
-          opacity: pressed ? 0.85 : 1,
+          backgroundColor: plus ? NIGHT.bottom : p.surface,
+          borderColor: edge,
+          borderWidth: selected || reward.milestone ? 2.5 : 2,
+          opacity: pressed ? 0.88 : 1,
         },
       ]}>
-      <View style={[styles.rowArt, future && { opacity: 0.8 }]}>
+      {plus ? <Starfield id={`n${reward.tier}`} /> : <Ridge dark={p.scheme === 'dark'} />}
+      <View style={[styles.rowArt, future && { opacity: 0.75 }]}>
         <Backdrop reward={reward} w={56} h={56} id={`r${reward.tier}`} />
         <Image source={REWARD_ART[reward.art]} style={{ width: 46, height: 46 }} contentFit="contain" />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="label" style={{ fontSize: 15 }} numberOfLines={2}>
+        <Text variant="label" style={{ fontSize: 15, color: plus ? NIGHT.ink : p.ink }} numberOfLines={2}>
           {reward.name}
         </Text>
-        <View style={styles.tagRow}>
-          <Text variant="caption" style={{ color: tag.color, fontFamily: 'Beacon-Bold' }}>
-            {tag.text}
-          </Text>
-          <Text
-            variant="caption"
-            style={{ color: reward.afterglow ? '#a88ae6' : RARITY[reward.rarity][p.scheme === 'dark' ? 'color' : 'ink'] }}>
-            · {rarityName(reward)}
-          </Text>
-        </View>
+        <Text
+          variant="caption"
+          style={{
+            fontFamily: 'Beacon-SemiBold',
+            color: reward.afterglow ? '#a88ae6' : plus || p.scheme === 'dark' ? RARITY[reward.rarity].color : RARITY[reward.rarity].ink,
+          }}>
+          {rarityName(reward)}
+        </Text>
       </View>
       {state === 'claimable' ? (
-        <View style={[styles.pill, { backgroundColor: CLAIM }]}>
-          <Text style={styles.pillText}>Claim</Text>
-        </View>
+        <Tag label="Claim" color={CLAIM} />
       ) : state === 'locked' ? (
-        <View style={[styles.pill, styles.soft, { borderColor: GOLD }]}>
-          <Lock size={13} color={p.scheme === 'dark' ? GOLD : '#9a6a00'} strokeWidth={2.8} />
-          <Text style={[styles.pillText, { color: p.scheme === 'dark' ? GOLD : '#9a6a00' }]}>Plus</Text>
+        <View style={{ flexShrink: 0 }}>
+          <LockBadge size={28} />
+        </View>
+      ) : state === 'futurelock' ? (
+        <View style={{ opacity: 0.7, flexShrink: 0 }}>
+          <LockBadge size={22} />
         </View>
       ) : state === 'claimed' ? (
         <Animated.View entering={ZoomIn.springify().damping(10)} style={styles.check}>
           <Check size={15} color="#fff" strokeWidth={3.4} />
         </Animated.View>
       ) : next ? (
-        <Text variant="caption" tone="primary" style={{ fontFamily: 'Beacon-Bold' }}>
-          NEXT
-        </Text>
-      ) : (
-        <Lock size={16} color={p.muted} strokeWidth={2.4} accessibilityLabel={state === 'futurelock' ? 'Plus' : 'Not reached yet'} />
-      )}
+        <Text style={[styles.next, { color: p.primary }]}>NEXT</Text>
+      ) : null}
     </Pressable>
   );
 }
@@ -292,13 +357,32 @@ export const showcase = (list: Reward[]) => {
 
 const styles = StyleSheet.create({
   mtn: { position: 'absolute', left: 0, right: 0, width: '100%' },
-  row: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 2, borderRadius: 18, padding: 8, paddingRight: 14 },
+  row: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    borderRadius: 18,
+    padding: 8,
+    paddingRight: 12,
+    overflow: 'hidden',
+  },
+  ridge: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 22, width: '100%' },
   rowArt: { width: 56, height: 56, borderRadius: 14, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
-  tagRow: { flexDirection: 'row', gap: 4, alignItems: 'center' },
-  pill: { borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  soft: { borderWidth: 2, paddingHorizontal: 10, paddingVertical: 5 },
-  pillText: { fontFamily: 'Beacon-Bold', fontSize: 14, color: INK },
-  check: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#2ba8a0', alignItems: 'center', justifyContent: 'center' },
+  tagLip: { borderRadius: 12, paddingBottom: 3 },
+  tagFace: { borderRadius: 12, paddingHorizontal: 14, height: 34, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  tagText: { fontFamily: 'Beacon-Bold', fontSize: 14, letterSpacing: 0.3 },
+  next: { fontFamily: 'Beacon-Bold', fontSize: 12, letterSpacing: 1.2 },
+  check: {
+    width: 28,
+    height: 28,
+    borderRadius: 10,
+    backgroundColor: '#2ba8a0',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderBottomWidth: 3,
+    borderBottomColor: '#1b7f78',
+  },
   stack: { flexDirection: 'row', alignItems: 'center' },
   sq: {
     width: 36,
