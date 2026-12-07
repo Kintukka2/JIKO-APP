@@ -12,9 +12,12 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 
-export type LifeStage = 'snowdrop' | 'scamp' | 'wanderer' | 'trailblazer';
+import type { LifeStage } from '@/lib/spark';
 
-export const stageArt: Record<LifeStage, number> = {
+export type { LifeStage };
+
+export const stageArt: Record<LifeStage | 'asleep', number> = {
+  asleep: require('../../assets/jiko/snowdrop-sleep.png'),
   snowdrop: require('../../assets/jiko/snowdrop.png'),
   scamp: require('../../assets/jiko/scamp.png'),
   wanderer: require('../../assets/jiko/wanderer.png'),
@@ -30,7 +33,7 @@ export const stageScale: Record<LifeStage, number> = {
 };
 
 /** Jiko breathes gently and hops when tapped, like the season pass prototype. */
-export function Jiko({ stage, size, onPress, label }: { stage: LifeStage; size: number; onPress?: () => void; label?: string }) {
+export function Jiko({ stage, size, onPress, label }: { stage: LifeStage | 'asleep'; size: number; onPress?: () => void; label?: string }) {
   const breathe = useSharedValue(1);
   const hop = useSharedValue(0);
 

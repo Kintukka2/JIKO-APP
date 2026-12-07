@@ -1,12 +1,14 @@
-"""Cuts the locked v2 masters (reference/masters-v2/<stage>.png, flat cream background) out onto transparency
+"""Cuts the locked v2 masters (reference/masters-v2/<stage>.png, plus the sleeping Snowdrop; flat cream background) out onto transparency
 and writes poses/png/jiko-<stage>.png (tight crop), -1024.png and -512.png (fitted, feet on a shared baseline).
 Run: python3 product/brand/character/src/cutout.py"""
 import numpy as np, os
 from scipy import ndimage as nd
 from PIL import Image
 R=os.path.dirname(os.path.abspath(__file__))+"/.."
-for st in ["snowdrop","scamp","wanderer","trailblazer"]:
-    im=Image.open(f"{R}/reference/masters-v2/{st}.png").convert("RGB");a=np.asarray(im).astype(float)
+SRC={st:f"masters-v2/{st}.png" for st in ["snowdrop","scamp","wanderer","trailblazer"]}
+SRC["snowdrop-sleep"]="sleeping/snowdrop-sleep.png"   # onboarding: Snowdrop asleep in the snow (spec §13)
+for st,src in SRC.items():
+    im=Image.open(f"{R}/reference/{src}").convert("RGB");a=np.asarray(im).astype(float)
     h,w,_=a.shape;edge=np.concatenate([a[0],a[-1],a[:,0],a[:,-1]]);bg=np.median(edge,0)
     d=np.sqrt(((a-bg)**2).sum(-1))
     cand=d<16                                            # background-coloured pixels

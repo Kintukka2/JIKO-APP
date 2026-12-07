@@ -3,9 +3,10 @@
 // Needs SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and ANTHROPIC_API_KEY in the environment or app/.env.
 // ponytail: one cell per run, live calls. Loop cells and move to the Batch API (half price) when filling the whole pool.
 import Anthropic from '@anthropic-ai/sdk';
+import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
-import { QuestDraft, QuestRequest } from '../src/lib/quest.ts';
+import { type QuestDraft, QuestRequest } from '../src/lib/quest.ts';
 import { fillCell } from './quest-pipeline.ts';
 
 const { values } = parseArgs({
@@ -29,7 +30,7 @@ const url = process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !key) throw new Error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY');
 
-/** Supabase's REST API (PostgREST) with the service role key; no client library needed for two calls. */
+/** Supabase's REST API (PostgREST) with the service role key; no client library needed for one call. */
 async function rest(path: string, init: RequestInit = {}) {
   const res = await fetch(`${url}/rest/v1/${path}`, {
     ...init,
@@ -39,15 +40,12 @@ async function rest(path: string, init: RequestInit = {}) {
   return res.status === 201 ? null : res.json();
 }
 
-// Style anchors: hand-written seeds first, then the best-rated AI quests for this stat.
-const fields = 'title,flavour,action,stat,bravery,time_band,cost_band,setting_fit,mode,categories,reflection_prompt';
-const rows: unknown[] = await rest(
-  `quest?select=${fields}&stat=eq.${cell.stat}&status=eq.active&order=source.asc,rating_avg.desc.nullslast&limit=8`,
-);
-const seeds = rows.flatMap((r) => {
-  const q = QuestDraft.safeParse(r);
-  return q.success ? [q.data] : [];
-});
+// Style anchors: the hand-written seeds for this stat, closest bravery first.
+const seeds = (JSON.parse(readFileSync(new URL('../src/data/seed-quests.json', import.meta.url), 'utf8')) as QuestDraft[])
+  .filter((q) => q.stat === cell.stat)
+  .sort((a, b) => Math.abs(a.bravery - cell.bravery) - Math.abs(b.bravery - cell.bravery))
+  .slice(0, 8)
+  .map(({ id: _id, ...q }: QuestDraft & { id?: string }) => q);
 
 const { passed, rejected } = await fillCell(new Anthropic(), cell, seeds);
 if (passed.length) await rest('quest', { method: 'POST', body: JSON.stringify(passed.map((q) => ({ ...q, source: 'ai' }))) });

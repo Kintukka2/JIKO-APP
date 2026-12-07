@@ -3,6 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import { Jiko, type LifeStage, stageScale } from '@/components/jiko';
 import { Screen } from '@/components/screen';
 import { Text } from '@/components/text';
+import { braveDays, lifeStage } from '@/lib/spark';
+import { useGame } from '@/lib/store';
 import { radius, space, usePalette } from '@/theme';
 
 const STAGES: { stage: LifeStage; name: string; days: string }[] = [
@@ -15,17 +17,21 @@ const STAGES: { stage: LifeStage; name: string; days: string }[] = [
 export default function JikoScreen() {
   const p = usePalette();
   const full = 112;
+  const days = braveDays(useGame().completions);
+  const now = lifeStage(days);
   return (
     <Screen title="Jiko">
       <Text tone="muted">
-        Four life stages at their in-app heights, reached after 0, 7, 30 and 66 Brave Days. The editor with 12 item slots and 7 appearance
-        parts arrives in M4.
+        {days} Brave {days === 1 ? 'Day' : 'Days'} so far. Jiko grows at 7, 30 and 66. The editor with 12 item slots and 7 appearance parts
+        arrives in M4.
       </Text>
       <View style={[styles.row, { backgroundColor: p.hutWall }]}>
         {STAGES.map((s) => (
-          <View key={s.stage} style={styles.stage}>
+          <View key={s.stage} style={[styles.stage, { opacity: s.stage === now ? 1 : 0.45 }]}>
             <Jiko stage={s.stage} size={full * stageScale[s.stage]} label={s.name} />
-            <Text variant="label">{s.name}</Text>
+            <Text variant="label" tone={s.stage === now ? 'primary' : 'ink'}>
+              {s.stage === now ? `${s.name} · now` : s.name}
+            </Text>
             <Text variant="caption" tone="muted">
               {s.days}
             </Text>
