@@ -564,8 +564,8 @@ Board: `product/tech/stack-board.html`. Code: `app/`.
 | Motion and art | Reanimated + Skia; Rive considered later for Jiko's rig |
 | Purchases | RevenueCat over StoreKit 2 and Play Billing, receipts checked server side |
 | Notifications | Expo Notifications: local daily reminders, push for Wanderings and season events |
-| Data and accounts | Supabase: Postgres with row-level security, anonymous sign-in upgraded to Apple or Google, edge functions, cron |
-| Quest pipeline (§4.6) | Claude Opus 5.5 via the Anthropic SDK in edge functions: structured output, zod schema check, a Claude reviewer pass, pool cache in Postgres. Pool fills run ahead of demand |
+| Data and accounts | Supabase: Postgres with row-level security, anonymous sign-in upgraded to Apple or Google. Server functions and cron added when a feature needs them |
+| Quest pipeline (§4.6) | Claude Opus 5.5 via the Anthropic SDK in an admin pool-fill script: structured output, zod schema check, a Claude reviewer pass, pool cache in Postgres. Pool fills run ahead of demand |
 | App data | Zustand for screen state, TanStack Query for server data, zod schemas shared by app and backend |
 | Monitoring | Sentry for crashes, PostHog for the funnel and quest ratings |
 

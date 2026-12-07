@@ -9,7 +9,6 @@ export type TypeVariant = keyof typeof type;
 
 /** Font files loaded at startup. Keys are the fontFamily names used in styles. */
 export const fontFiles = {
-  'Mallow-Bold': require('../../assets/fonts/Mallow-Bold.ttf'),
   'Mallow-ExtraBold': require('../../assets/fonts/Mallow-ExtraBold.ttf'),
   'Beacon-Regular': require('../../assets/fonts/Beacon-Regular.ttf'),
   'Beacon-SemiBold': require('../../assets/fonts/Beacon-SemiBold.ttf'),

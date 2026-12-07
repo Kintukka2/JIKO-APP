@@ -1,9 +1,9 @@
 // Quest pipeline (spec §4.6): generate with Claude, check the shape, review against the
-// Quest Constitution (§5), rewrite failures. Runtime-agnostic: the edge function passes in the client.
+// Quest Constitution (§5), rewrite failures. Used by scripts/fill-pool.ts.
 import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 
-import { checkDraft, QuestBatch, type QuestDraft, type QuestRequest, Review } from '../../../src/lib/quest.ts';
+import { checkDraft, QuestBatch, type QuestDraft, type QuestRequest, Review } from '../src/lib/quest.ts';
 
 export const MODEL = 'claude-opus-5-5';
 const BETAS = ['server-side-fallback-2026-07-01'];
@@ -80,7 +80,12 @@ export async function fillCell(client: Client, req: QuestRequest, seeds: QuestDr
   const rejected: { title: string; reason: string }[] = [];
   for (let i = 0; i < attempts && passed.length < req.count; i++) {
     const need = { ...req, count: req.count - passed.length };
-    const drafts = await generate(client, need, seeds, [...passed, ...rejected].map((q) => q.title));
+    const drafts = await generate(
+      client,
+      need,
+      seeds,
+      [...passed, ...rejected].map((q) => q.title),
+    );
     const shaped: QuestDraft[] = [];
     for (const d of drafts) {
       const c = checkDraft(d, req);
