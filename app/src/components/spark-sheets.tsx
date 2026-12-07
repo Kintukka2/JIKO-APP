@@ -1,5 +1,5 @@
 // The three Spark popups: the Fear Forecast after accepting, the real rating after doing it, and the celebration.
-import { Check, Flame, Heart, Lock, Sparkles } from 'lucide-react-native';
+import { Check, Flame, Heart, Lock } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, {
@@ -64,7 +64,7 @@ export function ForecastSheet({
     <Sheet open={open} label="Fear Forecast">
       <SheetHead stage={stage} title="Fear Forecast" body={`How scary will “${quest.title}” be? Guess now, and see the gap after.`} />
       <FearSlider label="Fear Forecast" value={value} onChange={setValue} />
-      <Button label={value ? 'Lock in my guess' : 'Slide to guess'} icon={Lock} disabled={!value} onPress={() => onDone(value)} />
+      <Button label={value ? 'Save my guess' : 'Slide to guess'} icon={Lock} disabled={!value} onPress={() => onDone(value)} />
       <Button kind="ghost" label="Skip the guess" onPress={() => onDone(null)} />
     </Sheet>
   );
