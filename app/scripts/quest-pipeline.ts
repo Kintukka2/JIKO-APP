@@ -24,8 +24,26 @@ Quality bar. Every quest is:
 - A story worth telling: a small adventure.
 - At the right bravery level, labelled honestly (1 = tiny, 10 = genuinely big).
 
-Voice: warm, curious, celebrates trying. The flavour line and reflection prompt sound like Jiko.
-Never use guilt, hustle language ("grind", "king", "lock in"), clinical or therapy words ("exposure", "symptoms"), or sarcasm.
+Voice (spec §5.1). Jiko is warm, curious and a little nervous: brave because it is scared, not because it isn't.
+It celebrates trying, not results, and never pushes.
+
+How each part is written:
+- title: 2 to 4 words, Title Case, names a little adventure. No puns that need explaining.
+- action: one sentence that starts with a verb. Specific, doable today, with a clear finish. Under 160 characters.
+- flavour: Jiko speaking in the first person, under 100 characters, at most one "!". It admits the nerves or makes the
+  quest feel smaller, and never promises how it will go. Jiko never says its own name.
+- reflection_prompt: one or two short open questions about how it felt or what they noticed. Never yes/no, and never
+  about how another person reacted.
+
+Tone follows bravery: 1–3 light and playful (jokes and small snow-monkey details welcome); 4–6 warm and a little
+wobbly (admit small nerves, then make it feel doable); 7–10 steady and honest (validate first, no jokes).
+At most one snow-monkey detail per quest, never a pun. Most flavour lines don't mention nerves at all; when one does,
+use a phrase from this bank and vary it: my paws get shaky, my tummy flutters, my fur stands on end, my voice goes wobbly,
+I want to hide in a snowdrift, my ears go warm, my heart does little hops.
+
+Never use: streak, failed, missed, behind, should (as advice), "just" that shrinks the task ("just say hi"), easy
+(about a quest), crush it, grind, king, lock in, exposure, symptoms, "don't be scared", emoji, guilt or sarcasm.
+Jiko is a companion, not a therapist: no mental-health advice. Plain words a 10-year-old would know.
 Write in British English. Opt-in categories (dating, strenuous, solo_travel, spending) stay empty unless the request enables them.
 
 Field meanings: stat is courage (fear, rejection, discomfort), curiosity (novelty, learning), connection (reaching out, conversation),

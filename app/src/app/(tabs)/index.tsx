@@ -16,7 +16,7 @@ import { Screen } from '@/components/screen';
 import { CelebrateSheet, ReflectSheet, STAGE_NAME } from '@/components/spark-sheets';
 import { Text } from '@/components/text';
 import { feel } from '@/lib/feel';
-import { braveDays, jikoReply, type LifeStage, lifeStage } from '@/lib/spark';
+import { braveDays, daily, jikoReply, LINES, type LifeStage, lifeStage } from '@/lib/spark';
 import { completeSpark, questById, sparkDone, useGame } from '@/lib/store';
 import { radius, space, usePalette } from '@/theme';
 
@@ -53,7 +53,7 @@ export default function Home() {
         ? 'You were so brave today! See you tomorrow.'
         : waiting
           ? 'Ooh, I think a new Spark just arrived!'
-          : 'Our Spark is waiting! Hold the button once you’ve done it.';
+          : daily(LINES.waiting);
 
   const save = (actual: number, reflection: string) => {
     const before = lifeStage(days);
@@ -132,7 +132,7 @@ export default function Home() {
           forecast={last?.forecast ?? null}
           actual={last?.actual ?? null}
           name={name}
-          reply={party.grewFrom ? `Look at me! I’m a ${STAGE_NAME[stage]} now!` : jikoReply(last?.forecast ?? null, last?.actual ?? null)}
+          reply={party.grewFrom ? `Look at me, I’m a ${STAGE_NAME[stage]} now!` : jikoReply(last?.forecast ?? null, last?.actual ?? null)}
         />
       )}
     </Screen>

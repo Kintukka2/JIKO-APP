@@ -196,7 +196,7 @@ export function CelebrateSheet({
   const head = {
     lighter: ['Less scary than you feared!', 'The worry was bigger than the real thing. Let’s remember that next time.'],
     heavier: ['Tougher than you thought', 'And you still did it. That’s what brave looks like.'],
-    same: ['Spot on!', 'You know yourself well. That’s a superpower.'],
+    same: ['Spot on!', 'Your guess matched how it really felt.'],
     none: ['You did it!', 'Every Brave Day counts.'],
   }[mood];
 

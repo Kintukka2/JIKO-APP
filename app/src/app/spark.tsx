@@ -24,7 +24,7 @@ import { QuestTicket } from '@/components/quest-ticket';
 import { ForecastSheet } from '@/components/spark-sheets';
 import { Text } from '@/components/text';
 import { feel, motion } from '@/lib/feel';
-import { braveDays, lifeStage, PASSES, passesLeft } from '@/lib/spark';
+import { braveDays, daily, lifeStage, LINES, PASSES, passesLeft } from '@/lib/spark';
 import { acceptSpark, passSpark, questById, useGame } from '@/lib/store';
 import { radius, space, usePalette } from '@/theme';
 
@@ -65,7 +65,7 @@ export default function SparkDeck() {
 
   const accept = () => {
     feel.thud();
-    setLine('Yes! Let’s do it together.');
+    setLine('Yes! I’ll be right here.');
     setForecasting(true);
   };
   const pass = () => {
@@ -73,11 +73,11 @@ export default function SparkDeck() {
     passSpark();
     x.set(0);
     y.set(0);
-    setLine(left - 1 > 0 ? 'Okay! How about this one instead?' : 'That’s the last one for today. I’ve got a good feeling about it!');
+    setLine(left - 1 > 0 ? 'Okay! How about this one instead?' : 'That’s the last one for today. I’ve got a good feeling about it.');
   };
   const denied = () => {
     feel.thud();
-    setLine('No passes left today. Let’s try this one together!');
+    setLine('No passes left today. Let’s try this one together.');
   };
 
   const flyRight = () => x.set(withTiming(away, { duration: motion.base }, (f) => f && scheduleOnRN(accept)));
@@ -110,7 +110,7 @@ export default function SparkDeck() {
     line ??
     (first
       ? `I found our very first Spark! Swipe right if you’re in${canPass ? ', or left for a different one' : ''}.`
-      : `Ooh, a new one! Swipe right if you’re in${canPass ? ', or left to pass' : ''}.`);
+      : daily(LINES.newSpark));
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>
