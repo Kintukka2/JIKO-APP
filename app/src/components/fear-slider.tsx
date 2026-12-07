@@ -65,7 +65,7 @@ export function FearSlider({
           {value ?? '?'}
         </Text>
         <Text variant="heading" style={{ color: value ? p.ink : p.muted }}>
-          {value ? FEAR_WORDS[value - 1] : 'Slide to guess'}
+          {value ? FEAR_WORDS[value - 1] : ghost != null ? 'Slide to rate it' : 'Slide to guess'}
         </Text>
       </View>
 

@@ -8,7 +8,8 @@ export type Place = 'city' | 'town' | 'countryside';
 export type LifeStage = 'snowdrop' | 'scamp' | 'wanderer' | 'trailblazer';
 
 export type Profile = { jikoName: string; stats: Stat[]; setting: Place; budget: Budget; createdAt: string };
-export type Spark = { date: string; questId: string; swapped: boolean; forecast: number | null };
+/** accepted: swiped right on the deck; until then the Spark waits as a new-Spark notification. */
+export type Spark = { date: string; questId: string; swapped: boolean; forecast: number | null; accepted?: boolean };
 export type Completion = { questId: string; date: string; forecast: number | null; actual: number | null; reflection: string };
 
 const COSTS: Record<Budget, Quest['cost_band'][]> = { free: ['free'], some: ['free', 'low'], flexible: ['free', 'low', 'medium'] };

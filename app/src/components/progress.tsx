@@ -1,55 +1,11 @@
-// Brave Days progress: a ring toward the next life stage, and the last seven days as a strip.
+// The last seven days as a strip; brave days glow.
 import { Flame } from 'lucide-react-native';
-import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
-import Svg, { Circle } from 'react-native-svg';
 
 import { localDate } from '@/lib/spark';
-import { motion } from '@/lib/feel';
 import { space, usePalette } from '@/theme';
 
 import { Text } from './text';
-
-const ARC = Animated.createAnimatedComponent(Circle);
-
-export function Ring({
-  value,
-  size = 92,
-  stroke = 10,
-  children,
-}: {
-  value: number;
-  size?: number;
-  stroke?: number;
-  children?: React.ReactNode;
-}) {
-  const p = usePalette();
-  const r = (size - stroke) / 2;
-  const len = 2 * Math.PI * r;
-  const v = useSharedValue(0);
-  useEffect(() => v.set(withTiming(Math.min(1, value), { duration: motion.slow * 2 })), [value, v]);
-  const props = useAnimatedProps(() => ({ strokeDashoffset: len * (1 - v.value) }));
-  return (
-    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      <Svg width={size} height={size} style={[StyleSheet.absoluteFill, { transform: [{ rotate: '-90deg' }] }]}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke={p.line} strokeWidth={stroke} fill="none" />
-        <ARC
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke={p.primary}
-          strokeWidth={stroke}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={len}
-          animatedProps={props}
-        />
-      </Svg>
-      {children}
-    </View>
-  );
-}
 
 const DAY = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 

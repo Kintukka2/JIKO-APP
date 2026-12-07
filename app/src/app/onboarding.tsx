@@ -48,7 +48,7 @@ export default function Onboarding() {
   const finish = () => {
     feel.win();
     startJourney({ jikoName: name.trim(), stats, setting: setting!, budget: budget!, createdAt: new Date().toISOString() });
-    router.replace('/spark?first=1');
+    router.replace('/');
   };
 
   const grid = (children: ReactNode) => <View style={[styles.grid, wide && styles.gridWide]}>{children}</View>;

@@ -34,7 +34,7 @@ export function useGame() {
 function draw(profile: Profile, date: string, swapped: boolean, extra: string[] = []) {
   const done = state.completions.map((c) => c.questId);
   const quest = drawSpark(QUESTS, profile, date, [...done, ...extra], !state.completions.length && !state.spark);
-  return { date, questId: quest.id, swapped, forecast: null };
+  return { date, questId: quest.id, swapped, forecast: null, accepted: false };
 }
 
 /** Today's Spark, drawn once per local day. */
@@ -54,8 +54,9 @@ export function swapSpark() {
   if (profile && spark && !spark.swapped) set({ spark: draw(profile, spark.date, true, [spark.questId]) });
 }
 
-export function setForecast(forecast: number | null) {
-  if (state.spark) set({ spark: { ...state.spark, forecast } });
+/** Swiped right: the Spark moves onto Home with its forecast (null when skipped). */
+export function acceptSpark(forecast: number | null) {
+  if (state.spark) set({ spark: { ...state.spark, forecast, accepted: true } });
 }
 
 export function completeSpark(actual: number | null, reflection: string) {

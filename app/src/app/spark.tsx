@@ -1,335 +1,239 @@
-// The Daily Spark with the Fear Forecast (spec §3, §4.2, §5.1): guess, do it, feel it, celebrate.
-import { router, useLocalSearchParams } from 'expo-router';
-import { Check, Gauge, Hand, Heart, Lock, Sparkles, X } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+// The new-Spark deck: swipe right to accept, left to pass (one pass a day, spec §4.2). Accepting opens the Fear Forecast.
+import { router } from 'expo-router';
+import { Check, X } from 'lucide-react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
-  FadeIn,
-  FadeInDown,
-  FadeInUp,
+  interpolate,
+  useAnimatedReaction,
   useAnimatedStyle,
   useSharedValue,
-  withDelay,
+  withSequence,
   withSpring,
+  withTiming,
   ZoomIn,
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { Bubble } from '@/components/bubble';
-import { Button, IconButton } from '@/components/button';
-import { Card } from '@/components/card';
-import { Confetti } from '@/components/confetti';
-import { FearSlider } from '@/components/fear-slider';
-import { HoldButton } from '@/components/hold-button';
+import { IconButton } from '@/components/button';
 import { Jiko } from '@/components/jiko';
-import { fearColor } from '@/components/meta';
 import { QuestTicket } from '@/components/quest-ticket';
+import { ForecastSheet } from '@/components/spark-sheets';
 import { Text } from '@/components/text';
 import { feel, motion } from '@/lib/feel';
-import { braveDays, jikoReply, lifeStage } from '@/lib/spark';
-import { completeSpark, questById, setForecast, sparkDone, swapSpark, useGame } from '@/lib/store';
+import { braveDays, lifeStage } from '@/lib/spark';
+import { acceptSpark, questById, swapSpark, useGame } from '@/lib/store';
 import { radius, space, usePalette } from '@/theme';
 
-type Phase = 'intro' | 'doing' | 'after' | 'done';
-const STEPS: { phase: Phase; label: string; Icon: typeof Gauge }[] = [
-  { phase: 'intro', label: 'Guess', Icon: Gauge },
-  { phase: 'doing', label: 'Do it', Icon: Hand },
-  { phase: 'after', label: 'Feel it', Icon: Heart },
-];
-const STAGE_NAME = { snowdrop: 'Snowdrop', scamp: 'Scamp', wanderer: 'Wanderer', trailblazer: 'Trailblazer' } as const;
-
-export default function SparkScreen() {
+export default function SparkDeck() {
   const p = usePalette();
   const game = useGame();
-  const { first } = useLocalSearchParams<{ first?: string }>();
-  const [phase, setPhase] = useState<Phase>(sparkDone(game) ? 'done' : game.spark?.forecast ? 'doing' : 'intro');
-  const [forecast, setLocalForecast] = useState<number | null>(game.spark?.forecast ?? null);
-  const [actual, setActual] = useState<number | null>(null);
-  const [reflection, setReflection] = useState('');
-  const [burst, setBurst] = useState(0);
-  const [grewFrom, setGrewFrom] = useState<string | null>(null);
+  const { width } = useWindowDimensions();
+  const [forecasting, setForecasting] = useState(false);
+  const [line, setLine] = useState<string | null>(null);
+  const x = useSharedValue(0);
+  const y = useSharedValue(0);
+  const nudge = useSharedValue(0);
+  const away = Math.min(width, 600) * 1.4;
+  const TH = Math.min(width, 600) * 0.28;
+
+  // A notch of haptic feedback when the card crosses the accept or pass line.
+  useAnimatedReaction(
+    () => Math.sign(Math.trunc(x.value / TH)),
+    (now, before) => {
+      if (before !== null && now !== before && now !== 0) scheduleOnRN(feel.tick);
+    },
+  );
+
+  const card = useAnimatedStyle(() => ({
+    transform: [{ translateX: x.value + nudge.value }, { translateY: y.value }, { rotate: `${(x.value / away) * 18}deg` }],
+  }));
+  const yes = useAnimatedStyle(() => ({ opacity: interpolate(x.value, [0, TH], [0, 1], 'clamp') }));
+  const no = useAnimatedStyle(() => ({ opacity: interpolate(x.value, [-TH, 0], [1, 0], 'clamp') }));
+  const back = useAnimatedStyle(() => ({ transform: [{ scale: interpolate(Math.abs(x.value), [0, TH], [0.94, 1], 'clamp') }] }));
 
   if (!game.spark || !game.profile) return null;
   const quest = questById(game.spark.questId);
-  const days = braveDays(game.completions);
-  const stage = lifeStage(days);
-  const last = game.completions.at(-1);
-  const name = game.profile.jikoName;
+  const stage = lifeStage(braveDays(game.completions));
+  const first = !game.completions.length;
+  const canPass = !game.spark.swapped;
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-  const finish = () => {
-    const before = lifeStage(days);
-    completeSpark(actual, reflection);
-    const after = lifeStage(braveDays(game.completions) + 1);
-    if (after !== before) setGrewFrom(STAGE_NAME[before]);
-    setPhase('done');
-    setBurst((b) => b + 1);
-    feel.win();
+  const accept = () => {
+    feel.thud();
+    setLine('Yes! Let’s do it together.');
+    setForecasting(true);
+  };
+  const pass = () => {
+    feel.tap();
+    swapSpark();
+    x.set(0);
+    y.set(0);
+    setLine('Okay! How about this one instead? That was your one pass today.');
+  };
+  const denied = () => {
+    feel.thud();
+    setLine('That was our one pass for today. This one’s ours. You can do it!');
   };
 
-  const says = {
-    intro: first
-      ? 'Our very first adventure! How scary do you think it’ll be? There are no wrong answers.'
-      : 'This one makes my tummy flutter a little. Guess how scary it’ll be?',
-    doing: forecast
-      ? `You guessed ${forecast}. Go on, I’ll be right here.`
-      : 'Go on, I’ll be right here. Hold the button when you’ve tried it.',
-    after: forecast ? `You did it! You guessed ${forecast}… how did it actually feel?` : 'You did it! How scary was it, really?',
-    done: grewFrom ? `Look at me! I grew into a ${STAGE_NAME[stage]}!` : last ? jikoReply(last.forecast, last.actual) : 'You did it!',
-  }[phase];
+  const flyRight = () => x.set(withTiming(away, { duration: motion.base }, (f) => f && scheduleOnRN(accept)));
+  const flyLeft = () => {
+    if (!canPass) {
+      nudge.set(withSequence(withTiming(-14, { duration: 60 }), withTiming(14, { duration: 60 }), withSpring(0, motion.pop)));
+      denied();
+      return;
+    }
+    x.set(withTiming(-away, { duration: motion.base }, (f) => f && scheduleOnRN(pass)));
+  };
+
+  const pan = Gesture.Pan()
+    .onUpdate((e) => {
+      x.set(e.translationX);
+      y.set(e.translationY * 0.25);
+    })
+    .onEnd((e) => {
+      if (e.translationX > TH || e.velocityX > 900) x.set(withTiming(away, { duration: motion.quick }, (f) => f && scheduleOnRN(accept)));
+      else if ((e.translationX < -TH || e.velocityX < -900) && canPass)
+        x.set(withTiming(-away, { duration: motion.quick }, (f) => f && scheduleOnRN(pass)));
+      else {
+        if (e.translationX < -TH) scheduleOnRN(denied);
+        x.set(withSpring(0, motion.settle));
+        y.set(withSpring(0, motion.settle));
+      }
+    });
+
+  const says =
+    line ??
+    (first
+      ? `I found our very first Spark! Swipe right if you’re in${canPass ? ', or left for a different one' : ''}.`
+      : `A new Spark! Right to accept${canPass ? ', left to pass' : ''}.`);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={styles.header}>
-          <IconButton icon={X} label="Close" onPress={close} />
-          {phase !== 'done' ? <Stepper phase={phase} /> : <View style={{ flex: 1 }} />}
-          <View style={{ width: 44 }} />
+      <View style={styles.header}>
+        <IconButton icon={X} label="Close, decide later" onPress={close} />
+        <Text variant="label" tone="muted" style={styles.headerText}>
+          {first ? 'YOUR FIRST SPARK' : 'TODAY’S SPARK'}
+        </Text>
+        <View style={{ width: 44 }} />
+      </View>
+      <View style={styles.body}>
+        <View style={styles.jikoRow}>
+          <Jiko stage={stage} size={92} label={game.profile.jikoName} />
+          <Bubble text={says} style={styles.bubble} />
         </View>
-        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-          <View style={styles.jikoRow}>
-            <Jiko stage={stage} size={phase === 'done' ? 150 : 104} label={name} />
-            <Bubble text={says} style={styles.bubble} />
-          </View>
 
-          {phase !== 'done' && (
-            <QuestTicket
-              quest={quest}
-              kicker={first ? 'First Spark' : 'Daily Spark'}
-              compact={phase === 'after'}
-              onSwap={phase === 'intro' && !game.spark.swapped ? () => (feel.tick(), swapSpark()) : undefined}
-            />
-          )}
-
-          {phase === 'intro' && (
-            <Animated.View entering={FadeInDown.duration(motion.base)} style={styles.panel}>
-              <View>
-                <Text variant="heading">Fear Forecast</Text>
-                <Text tone="muted">Guess now, rate it after. The gap is usually smaller than you think.</Text>
-              </View>
-              <FearSlider label="Fear Forecast" value={forecast} onChange={setLocalForecast} />
-              <Button
-                label={forecast ? 'Lock in my guess' : 'Slide to guess first'}
-                icon={Lock}
-                disabled={!forecast}
-                onPress={() => {
-                  setForecast(forecast);
-                  setPhase('doing');
-                }}
-              />
-              <Button
-                kind="ghost"
-                label="Skip the guess"
-                onPress={() => {
-                  setForecast(null);
-                  setLocalForecast(null);
-                  setPhase('doing');
-                }}
-              />
+        <View style={styles.deck}>
+          <Animated.View style={[styles.backCard, styles.back2, { backgroundColor: p.surface, borderColor: p.line }]} />
+          <Animated.View style={[styles.backCard, { backgroundColor: p.surface, borderColor: p.line }, back]} />
+          <GestureDetector gesture={pan}>
+            <Animated.View key={quest.id} entering={ZoomIn.springify().damping(14)}>
+              <Animated.View style={card} accessibilityHint="Swipe right to accept, left to pass">
+                <QuestTicket quest={quest} kicker={first ? 'First Spark' : 'Daily Spark'} />
+                <Animated.View style={[styles.stamp, styles.stampYes, { borderColor: p.secondary, backgroundColor: p.surface }, yes]}>
+                  <Text variant="title" style={{ color: p.secondary }}>
+                    I’M IN
+                  </Text>
+                </Animated.View>
+                <Animated.View style={[styles.stamp, styles.stampNo, { borderColor: p.muted, backgroundColor: p.surface }, no]}>
+                  <Text variant="title" style={{ color: p.muted }}>
+                    PASS
+                  </Text>
+                </Animated.View>
+              </Animated.View>
             </Animated.View>
-          )}
+          </GestureDetector>
+        </View>
 
-          {phase === 'doing' && (
-            <Animated.View entering={FadeInDown.duration(motion.base)} style={styles.panel}>
-              <HoldButton label="I did it!" onDone={() => setPhase('after')} />
-              <Button kind="ghost" label="Not yet, I’ll come back later" onPress={close} />
-            </Animated.View>
-          )}
+        <View style={styles.actions}>
+          <Round label={canPass ? 'Pass' : 'No passes left'} onPress={flyLeft} muted={!canPass}>
+            <X size={30} color={canPass ? p.ink : p.muted} strokeWidth={3} />
+          </Round>
+          <Round label="I’m in" onPress={flyRight} accent={p.secondary} big>
+            <Check size={38} color="#fff" strokeWidth={3.4} />
+          </Round>
+        </View>
+        <Text variant="caption" tone="muted" style={styles.center}>
+          {canPass ? 'One pass a day' : 'Pass used for today'}
+        </Text>
+      </View>
 
-          {phase === 'after' && (
-            <Animated.View entering={FadeInDown.duration(motion.base)} style={styles.panel}>
-              <Text variant="heading">How scary was it, really?</Text>
-              <FearSlider label="How scary it really was" value={actual} onChange={setActual} ghost={forecast} />
-              <View style={{ gap: space.xs }}>
-                <Text variant="label">{quest.reflection_prompt}</Text>
-                <TextInput
-                  value={reflection}
-                  onChangeText={setReflection}
-                  placeholder="One line, if you like (optional)"
-                  placeholderTextColor={p.muted}
-                  maxLength={200}
-                  multiline
-                  accessibilityLabel="Reflection"
-                  style={[styles.input, { color: p.ink, borderColor: reflection ? p.primary : p.line, backgroundColor: p.surface }]}
-                />
-              </View>
-              <Button label="Save my brave day" icon={Check} onPress={finish} disabled={!actual} />
-              {!actual && (
-                <Text variant="caption" tone="muted" style={styles.center}>
-                  Slide to rate it first
-                </Text>
-              )}
-            </Animated.View>
-          )}
-
-          {phase === 'done' && (
-            <Done
-              days={days}
-              forecast={last?.forecast ?? null}
-              actual={last?.actual ?? null}
-              grewFrom={grewFrom}
-              stageName={STAGE_NAME[stage]}
-              first={!!first}
-              name={name}
-            />
-          )}
-        </ScrollView>
-        <Confetti fire={burst} />
-      </KeyboardAvoidingView>
+      <ForecastSheet
+        open={forecasting}
+        stage={stage}
+        quest={quest}
+        onDone={(n) => {
+          acceptSpark(n);
+          setForecasting(false);
+          router.replace('/');
+        }}
+      />
     </SafeAreaView>
   );
 }
 
-/** Guess → Do it → Feel it, with the current step lit. */
-function Stepper({ phase }: { phase: Phase }) {
-  const p = usePalette();
-  const at = STEPS.findIndex((s) => s.phase === phase);
-  return (
-    <View style={styles.stepper} accessible accessibilityLabel={`Step ${at + 1} of 3: ${STEPS[at].label}`}>
-      {STEPS.map((s, i) => {
-        const done = i < at;
-        const now = i === at;
-        return (
-          <View key={s.phase} style={styles.step}>
-            {i > 0 && <View style={[styles.stepLine, { backgroundColor: i <= at ? p.primary : p.line }]} />}
-            <View
-              style={[
-                styles.stepDot,
-                { backgroundColor: done || now ? p.primary : p.surface, borderColor: done || now ? p.primary : p.line },
-              ]}>
-              {done ? (
-                <Check size={14} color={p.onPrimary} strokeWidth={3.5} />
-              ) : (
-                <s.Icon size={14} color={now ? p.onPrimary : p.muted} strokeWidth={2.6} />
-              )}
-            </View>
-            <Text variant="caption" style={{ color: now ? p.ink : p.muted, fontFamily: now ? 'Beacon-Bold' : 'Beacon-Regular' }}>
-              {s.label}
-            </Text>
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
-function Done({
-  days,
-  forecast,
-  actual,
-  grewFrom,
-  stageName,
-  first,
-  name,
+function Round({
+  children,
+  label,
+  onPress,
+  accent,
+  big,
+  muted,
 }: {
-  days: number;
-  forecast: number | null;
-  actual: number | null;
-  grewFrom: string | null;
-  stageName: string;
-  first: boolean;
-  name: string;
+  children: React.ReactNode;
+  label: string;
+  onPress: () => void;
+  accent?: string;
+  big?: boolean;
+  muted?: boolean;
 }) {
   const p = usePalette();
+  const size = big ? 80 : 64;
   return (
-    <View style={styles.panel}>
-      <Animated.View entering={ZoomIn.springify().damping(9).delay(120)} style={styles.plusOne}>
-        <Sparkles size={26} color={p.primary} strokeWidth={2.4} />
-        <Text variant="wrapped" style={{ color: p.primary }}>
-          +1
-        </Text>
-        <Text variant="heading">Brave Day</Text>
-      </Animated.View>
-      <Animated.Text entering={FadeIn.delay(300)} style={[styles.total, { color: p.muted }]}>
-        {days} in total
-      </Animated.Text>
-
-      {grewFrom && (
-        <Animated.View entering={FadeInUp.delay(450)}>
-          <Card style={{ alignItems: 'center', backgroundColor: p.hutWall }}>
-            <Text variant="label" tone="primary">
-              A NEW STAGE
-            </Text>
-            <Text variant="title" style={styles.center}>
-              {name} grew from {grewFrom} to {stageName}!
-            </Text>
-          </Card>
-        </Animated.View>
-      )}
-
-      {forecast != null && actual != null && (
-        <Animated.View entering={FadeInUp.delay(550)}>
-          <Card>
-            <Text variant="label" tone="muted">
-              YOUR FEAR FORECAST
-            </Text>
-            <Gap label="You guessed" value={forecast} delay={700} />
-            <Gap label="It felt like" value={actual} delay={950} />
-            {forecast > actual && (
-              <Text variant="label" style={{ color: p.secondary }}>
-                {forecast - actual} {forecast - actual === 1 ? 'point' : 'points'} less scary than you feared.
-              </Text>
-            )}
-          </Card>
-        </Animated.View>
-      )}
-
-      <Animated.View entering={FadeInUp.delay(800)} style={{ gap: space.sm }}>
-        <Text tone="muted" style={styles.center}>
-          {first ? 'Come back each day: every Brave Day moves you along the season track. ' : ''}A new Spark arrives tomorrow.
-        </Text>
-        <Button label="Back home" onPress={() => router.replace('/')} />
-      </Animated.View>
-    </View>
-  );
-}
-
-/** One bar of the forecast-vs-reality comparison; grows in after a delay. */
-function Gap({ label, value, delay }: { label: string; value: number; delay: number }) {
-  const p = usePalette();
-  const v = useSharedValue(0);
-  useEffect(() => v.set(withDelay(delay, withSpring(value / 10, motion.settle))), [delay, value, v]);
-  const bar = useAnimatedStyle(() => ({ transform: [{ scaleX: v.value }] }));
-  return (
-    <View style={styles.gapRow}>
-      <Text variant="small" tone="muted" style={styles.gapLabel}>
+    <View style={styles.roundWrap}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        onPress={onPress}
+        style={({ pressed }) => [
+          styles.round,
+          {
+            width: size,
+            height: size,
+            borderRadius: size / 2,
+            backgroundColor: accent ?? p.surface,
+            borderColor: accent ?? p.line,
+            opacity: muted ? 0.55 : 1,
+            transform: [{ scale: pressed ? 0.92 : 1 }],
+            boxShadow: `0 5px 0 ${accent ? 'rgba(13,38,36,0.35)' : p.line}`,
+          },
+        ]}>
+        {children}
+      </Pressable>
+      <Text variant="caption" tone="muted" style={{ fontFamily: 'Beacon-Bold' }}>
         {label}
-      </Text>
-      <View style={[styles.gapTrack, { backgroundColor: p.line }]}>
-        <Animated.View style={[StyleSheet.absoluteFill, styles.gapFill, { backgroundColor: fearColor(value) }, bar]} />
-      </View>
-      <Text variant="heading" style={styles.gapValue}>
-        {value}
       </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.lg - 4, paddingVertical: space.sm, gap: space.md },
-  body: {
-    padding: space.lg - 4,
-    paddingTop: space.sm,
-    gap: space.md,
-    maxWidth: 600,
-    width: '100%',
-    alignSelf: 'center',
-    paddingBottom: space.xxl,
-  },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.lg - 4, paddingVertical: space.sm },
+  headerText: { flex: 1, textAlign: 'center', letterSpacing: 1.2, fontSize: 12 },
+  body: { flex: 1, padding: space.lg - 4, paddingTop: 0, gap: space.md, maxWidth: 560, width: '100%', alignSelf: 'center' },
   jikoRow: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md },
-  bubble: { flex: 1, marginBottom: space.lg },
-  panel: { gap: space.md },
-  input: { borderWidth: 2, borderRadius: radius.md, padding: space.md - 2, minHeight: 56, fontFamily: 'Beacon-Regular', fontSize: 16 },
+  bubble: { flex: 1, marginBottom: space.md },
+  deck: { marginTop: space.sm },
+  backCard: { position: 'absolute', left: 10, right: 10, top: 10, bottom: -10, borderWidth: 2, borderRadius: radius.lg },
+  back2: { left: 22, right: 22, top: 22, bottom: -20, opacity: 0.6 },
+  stamp: { position: 'absolute', top: 64, borderWidth: 4, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 2 },
+  stampYes: { left: 18, transform: [{ rotate: '-14deg' }] },
+  stampNo: { right: 18, transform: [{ rotate: '14deg' }] },
+  actions: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: space.xxl, marginTop: 'auto' },
+  roundWrap: { alignItems: 'center', gap: 6 },
+  round: { borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   center: { textAlign: 'center' },
-  stepper: { flex: 1, flexDirection: 'row', justifyContent: 'center' },
-  step: { flex: 1, alignItems: 'center', gap: 4 },
-  stepLine: { position: 'absolute', top: 14, right: '50%', width: '100%', height: 3, borderRadius: 2 },
-  stepDot: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  plusOne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
-  total: { textAlign: 'center', fontFamily: 'Beacon-SemiBold', fontSize: 15, marginTop: -space.sm },
-  gapRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  gapLabel: { width: 88 },
-  gapTrack: { flex: 1, height: 14, borderRadius: 7, overflow: 'hidden' },
-  gapFill: { transformOrigin: 'left', borderRadius: 7 },
-  gapValue: { width: 26, textAlign: 'right' },
 });
