@@ -233,11 +233,7 @@ export function CelebrateSheet({
       {landed && (
         <Animated.View entering={FadeInUp.duration(mood === 'heavier' ? 600 : 300)} style={styles.message}>
           <View style={styles.titleRow}>
-            {mood === 'heavier' ? (
-              <Heart size={22} color={p.primary} fill={p.primary} strokeWidth={2} />
-            ) : (
-              <Sparkles size={22} color={p.primary} strokeWidth={2.4} />
-            )}
+            {mood === 'heavier' && <Heart size={22} color={p.primary} fill={p.primary} strokeWidth={2} />}
             <Text variant="title" style={[styles.centerText, { lineHeight: 30 }]}>
               {head[0]}
             </Text>
