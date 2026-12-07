@@ -2,15 +2,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
+import season1 from '../data/season-1.json';
 import seeds from '../data/seed-quests.json';
+import { canStep, newSeason, seasonDate as seasonDateOf, type Reward, type Season, TIERS, tileState } from './season';
 import { type Completion, drawSpark, localDate, passesLeft, type Profile, type Quest, type Spark } from './spark';
 
 export const QUESTS = seeds as Quest[];
 export const questById = (id: string) => QUESTS.find((q) => q.id === id)!;
+export const TRACK = season1 as Reward[];
 
-type State = { profile: Profile | null; spark: Spark | null; completions: Completion[] };
+type State = { profile: Profile | null; spark: Spark | null; completions: Completion[]; season: Season | null };
 const KEY = 'jiko/state/v1';
-let state: State = { profile: null, spark: null, completions: [] };
+let state: State = { profile: null, spark: null, completions: [], season: null };
 const listeners = new Set<() => void>();
 
 function set(next: Partial<State>) {
@@ -44,7 +47,7 @@ export function ensureSpark() {
 }
 
 export function startJourney(profile: Profile) {
-  set({ profile, spark: null, completions: [] });
+  set({ profile, spark: null, completions: [], season: newSeason() });
   ensureSpark();
 }
 
@@ -71,3 +74,39 @@ export function completeSpark(actual: number | null, reflection: string) {
 }
 
 export const sparkDone = (s: State) => !!s.spark && s.completions.some((c) => c.date === s.spark!.date && c.questId === s.spark!.questId);
+
+// Season pass (spec §8). ponytail: purchases are simulated in development until the store is set up.
+
+/** Players from before M2 start their season the first time they open the pass. */
+export function ensureSeason() {
+  if (!state.season) set({ season: newSeason() });
+}
+
+const setSeason = (next: Partial<Season>) => state.season && set({ season: { ...state.season, ...next } });
+
+/** One step a day (decision #42). Returns the reward stepped onto. */
+export function stepForward(now = new Date()) {
+  const s = state.season;
+  if (!s || !canStep(s, now)) return null;
+  setSeason({ tier: s.tier + 1, stepped: seasonDateOf(now) });
+  return TRACK[s.tier];
+}
+
+/** Claims every tier given that is ready; gem tiers go into the pouch. */
+export function claim(tiers: number[]) {
+  const s = state.season;
+  if (!s) return [];
+  const got = TRACK.filter((r) => tiers.includes(r.tier) && tileState(r, s) === 'claimable');
+  if (got.length)
+    setSeason({ claimed: [...s.claimed, ...got.map((r) => r.tier)], gems: s.gems + got.reduce((n, r) => n + (r.gems ?? 0), 0) });
+  return got;
+}
+
+export function skipAhead(steps: number) {
+  const s = state.season;
+  if (s) setSeason({ tier: Math.min(TIERS, s.tier + steps) });
+}
+
+export function unlockPlus() {
+  setSeason({ plus: true });
+}

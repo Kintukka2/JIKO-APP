@@ -1,0 +1,509 @@
+[
+ {
+  "tier": 1,
+  "name": "Dawn Scarf",
+  "kind": "Outfit",
+  "art": "scarf",
+  "rarity": "epic"
+ },
+ {
+  "tier": 2,
+  "name": "50 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 50
+ },
+ {
+  "tier": 3,
+  "name": "Lantern Shelf Item",
+  "kind": "Home",
+  "art": "paper-lantern",
+  "rarity": "rare"
+ },
+ {
+  "tier": 4,
+  "name": "Firefly Lamp",
+  "kind": "Home",
+  "art": "firefly-lamp",
+  "rarity": "rare",
+  "free": true
+ },
+ {
+  "tier": 5,
+  "name": "Early Riser",
+  "kind": "Title",
+  "art": "title",
+  "rarity": "common"
+ },
+ {
+  "tier": 6,
+  "name": "Dawn",
+  "kind": "Quest card back",
+  "art": "card-back",
+  "rarity": "common"
+ },
+ {
+  "tier": 7,
+  "name": "50 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 50
+ },
+ {
+  "tier": 8,
+  "name": "Happy Hop",
+  "kind": "Emote",
+  "art": "emote",
+  "rarity": "common",
+  "free": true
+ },
+ {
+  "tier": 9,
+  "name": "Sunbeam Rug",
+  "kind": "Home",
+  "art": "rug",
+  "rarity": "rare"
+ },
+ {
+  "tier": 10,
+  "name": "Dawn Goggles",
+  "kind": "Outfit",
+  "art": "goggles",
+  "rarity": "epic"
+ },
+ {
+  "tier": 11,
+  "name": "50 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 50
+ },
+ {
+  "tier": 12,
+  "name": "First Light",
+  "kind": "Title",
+  "art": "title",
+  "rarity": "common",
+  "free": true
+ },
+ {
+  "tier": 13,
+  "name": "Morning Glory",
+  "kind": "Plant",
+  "art": "plant",
+  "rarity": "rare"
+ },
+ {
+  "tier": 14,
+  "name": "Sunrise",
+  "kind": "Profile frame",
+  "art": "frame",
+  "rarity": "common"
+ },
+ {
+  "tier": 15,
+  "name": "Glowmoth",
+  "kind": "Pal",
+  "art": "pal-glowmoth",
+  "rarity": "legendary",
+  "milestone": true
+ },
+ {
+  "tier": 16,
+  "name": "100 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 100,
+  "free": true
+ },
+ {
+  "tier": 17,
+  "name": "Tiny Torch",
+  "kind": "Held item",
+  "art": "torch",
+  "rarity": "epic"
+ },
+ {
+  "tier": 18,
+  "name": "Wave",
+  "kind": "Emote",
+  "art": "emote",
+  "rarity": "common"
+ },
+ {
+  "tier": 19,
+  "name": "75 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 75
+ },
+ {
+  "tier": 20,
+  "name": "Dawn Stripes",
+  "kind": "Home",
+  "art": "window-view",
+  "rarity": "rare",
+  "free": true
+ },
+ {
+  "tier": 21,
+  "name": "Sun Jar",
+  "kind": "Home",
+  "art": "sun-jar",
+  "rarity": "rare"
+ },
+ {
+  "tier": 22,
+  "name": "Sunrise Arch",
+  "kind": "Home",
+  "art": "window-view",
+  "rarity": "rare"
+ },
+ {
+  "tier": 23,
+  "name": "75 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 75
+ },
+ {
+  "tier": 24,
+  "name": "Dawn Boots",
+  "kind": "Outfit",
+  "art": "boots",
+  "rarity": "epic",
+  "free": true
+ },
+ {
+  "tier": 25,
+  "name": "First Light",
+  "kind": "Wrapped theme",
+  "art": "wrapped",
+  "rarity": "rare"
+ },
+ {
+  "tier": 26,
+  "name": "Sun Medallion",
+  "kind": "Home",
+  "art": "rug",
+  "rarity": "rare"
+ },
+ {
+  "tier": 27,
+  "name": "Edge Walker",
+  "kind": "Title",
+  "art": "title",
+  "rarity": "common"
+ },
+ {
+  "tier": 28,
+  "name": "Sun Sprout",
+  "kind": "Plant",
+  "art": "plant",
+  "rarity": "rare",
+  "free": true
+ },
+ {
+  "tier": 29,
+  "name": "Sunrise",
+  "kind": "Animated pose",
+  "art": "emote",
+  "rarity": "epic"
+ },
+ {
+  "tier": 30,
+  "name": "Morning Explorer",
+  "kind": "Outfit",
+  "art": "hat",
+  "rarity": "legendary",
+  "milestone": true
+ },
+ {
+  "tier": 31,
+  "name": "75 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 75
+ },
+ {
+  "tier": 32,
+  "name": "Sunrise Bed",
+  "kind": "Home",
+  "art": "bed",
+  "rarity": "rare",
+  "free": true
+ },
+ {
+  "tier": 33,
+  "name": "Stretch",
+  "kind": "Emote",
+  "art": "emote",
+  "rarity": "common"
+ },
+ {
+  "tier": 34,
+  "name": "Embers",
+  "kind": "Quest card back",
+  "art": "card-back",
+  "rarity": "common"
+ },
+ {
+  "tier": 35,
+  "name": "First Light Window View",
+  "kind": "Window view",
+  "art": "window-view",
+  "rarity": "rare"
+ },
+ {
+  "tier": 36,
+  "name": "First Light Hat",
+  "kind": "Outfit",
+  "art": "hat",
+  "rarity": "epic",
+  "free": true
+ },
+ {
+  "tier": 37,
+  "name": "75 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 75
+ },
+ {
+  "tier": 38,
+  "name": "Pocket Sun",
+  "kind": "Home",
+  "art": "sun-jar",
+  "rarity": "rare"
+ },
+ {
+  "tier": 39,
+  "name": "Morning Gold",
+  "kind": "Profile frame",
+  "art": "frame",
+  "rarity": "common"
+ },
+ {
+  "tier": 40,
+  "name": "150 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 150,
+  "free": true
+ },
+ {
+  "tier": 41,
+  "name": "Horizon",
+  "kind": "Home",
+  "art": "frame",
+  "rarity": "rare"
+ },
+ {
+  "tier": 42,
+  "name": "Victory Dance",
+  "kind": "Emote",
+  "art": "emote",
+  "rarity": "common"
+ },
+ {
+  "tier": 43,
+  "name": "100 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 100
+ },
+ {
+  "tier": 44,
+  "name": "Dawn Dresser",
+  "kind": "Home",
+  "art": "dresser",
+  "rarity": "rare",
+  "free": true
+ },
+ {
+  "tier": 45,
+  "name": "Sunrise Cape",
+  "kind": "Outfit",
+  "art": "cape",
+  "rarity": "legendary",
+  "milestone": true
+ },
+ {
+  "tier": 46,
+  "name": "Golden Fern",
+  "kind": "Plant",
+  "art": "golden-fern",
+  "rarity": "rare"
+ },
+ {
+  "tier": 47,
+  "name": "100 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 100
+ },
+ {
+  "tier": 48,
+  "name": "Golden Hour",
+  "kind": "Wrapped theme",
+  "art": "wrapped",
+  "rarity": "rare",
+  "free": true
+ },
+ {
+  "tier": 49,
+  "name": "Explorer's Table",
+  "kind": "Home",
+  "art": "dresser",
+  "rarity": "rare"
+ },
+ {
+  "tier": 50,
+  "name": "Lightbringer",
+  "kind": "Title",
+  "art": "title",
+  "rarity": "common"
+ },
+ {
+  "tier": 51,
+  "name": "150 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 150
+ },
+ {
+  "tier": 52,
+  "name": "Lantern",
+  "kind": "Held item",
+  "art": "paper-lantern",
+  "rarity": "epic",
+  "free": true
+ },
+ {
+  "tier": 53,
+  "name": "Sunlit Boards",
+  "kind": "Home",
+  "art": "rug",
+  "rarity": "rare"
+ },
+ {
+  "tier": 54,
+  "name": "Fireworks",
+  "kind": "Emote",
+  "art": "emote",
+  "rarity": "common"
+ },
+ {
+  "tier": 55,
+  "name": "Legendary Dawn",
+  "kind": "Profile frame",
+  "art": "frame",
+  "rarity": "common"
+ },
+ {
+  "tier": 56,
+  "name": "200 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 200,
+  "free": true
+ },
+ {
+  "tier": 57,
+  "name": "Sun Chandelier",
+  "kind": "Home",
+  "art": "chandelier",
+  "rarity": "rare"
+ },
+ {
+  "tier": 58,
+  "name": "Stone Lantern",
+  "kind": "Onsen Garden",
+  "art": "stone-lantern",
+  "rarity": "rare"
+ },
+ {
+  "tier": 59,
+  "name": "250 Spark Gems",
+  "kind": "Spark Gems",
+  "art": "gem",
+  "rarity": "common",
+  "gems": 250
+ },
+ {
+  "tier": 60,
+  "name": "First Light",
+  "kind": "Signature set",
+  "art": "signature-set",
+  "rarity": "legendary",
+  "free": true,
+  "milestone": true
+ },
+ {
+  "tier": 61,
+  "name": "20 Spark Gems",
+  "kind": "Afterglow bonus",
+  "art": "gem",
+  "rarity": "rare",
+  "gems": 20,
+  "afterglow": true
+ },
+ {
+  "tier": 62,
+  "name": "30 Spark Gems",
+  "kind": "Afterglow bonus",
+  "art": "gem",
+  "rarity": "rare",
+  "gems": 30,
+  "afterglow": true
+ },
+ {
+  "tier": 63,
+  "name": "40 Spark Gems",
+  "kind": "Afterglow bonus",
+  "art": "gem",
+  "rarity": "rare",
+  "gems": 40,
+  "afterglow": true
+ },
+ {
+  "tier": 64,
+  "name": "60 Spark Gems",
+  "kind": "Afterglow bonus",
+  "art": "gem",
+  "rarity": "rare",
+  "gems": 60,
+  "afterglow": true
+ },
+ {
+  "tier": 65,
+  "name": "80 Spark Gems",
+  "kind": "Afterglow bonus",
+  "art": "gem",
+  "rarity": "rare",
+  "gems": 80,
+  "afterglow": true
+ },
+ {
+  "tier": 66,
+  "name": "120 Spark Gems",
+  "kind": "Afterglow bonus",
+  "art": "gem",
+  "rarity": "legendary",
+  "gems": 120,
+  "afterglow": true
+ }
+]
