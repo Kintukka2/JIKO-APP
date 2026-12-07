@@ -54,7 +54,7 @@ export function lifeStage(days: number): LifeStage {
 /** Jiko's reply once a quest is rated (spec §5.1). */
 export function jikoReply(forecast: number | null, actual: number | null) {
   if (forecast && actual && forecast - actual >= 3)
-    return `A ${forecast} that turned into a ${actual}! Your brain was being very dramatic.`;
+    return `${forecast === 8 ? 'An' : 'A'} ${forecast} that turned into ${actual === 8 ? 'an' : 'a'} ${actual}! Your brain was being very dramatic.`;
   if (forecast && actual && actual > forecast) return 'That was a big one. You still did it.';
   return 'You did it! I knew you could.';
 }
