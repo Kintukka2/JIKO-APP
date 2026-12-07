@@ -259,7 +259,7 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 
 ## 8. Season pass screen 🟡
 
-**Status:** v2 high-fidelity design, **signed off**. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded). **In the app the track is a vertical path, not a horizontal row** (decision #48); see *Track (app)* below. The prototype still shows the horizontal row.
+**Status:** v2 high-fidelity design, **signed off**. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded). **In the app the track is a vertical path, not a horizontal row** (decision #48); see *Track (app)* below. The prototype still shows the horizontal row. **Also in the app (decision #49):** there is no reward line and no progress bar; the sky scene and the Step forward / Skip card stay pinned while the path scrolls beneath them, and the path opens at today's tier.
 
 Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `prototypes/src/build_season_pass_v2.py` from the template next to it). Reward art: `product/brand/rewards/` (24 illustrated items, GPT Image via Figma, cut out with rembg).
 
@@ -268,9 +268,9 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 **Layout, top to bottom:**
 - **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
 - **Showcase** (TFT): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
-- **Reward line:** just the item name (Mallow 24) followed by a faceted rarity gem in the rarity colour: sage for Common, teal for Rare, rose for Epic, gold for Legendary, lilac for Afterglow. The gem pops when the rarity changes. There's no rarity word, type label or status text: the art says what the item is, and the tile shows its state.
-- **Season progress card** (dark onsen card, dusk purple in the Afterglow). No icon and no title, just two rows:
-  1. A gold bar labelled "20 / 60" (the Afterglow counts "2 / 6").
+- **Reward line (prototype only; removed in the app, decision #49):** just the item name (Mallow 24) followed by a faceted rarity gem in the rarity colour: sage for Common, teal for Rare, rose for Epic, gold for Legendary, lilac for Afterglow. The gem pops when the rarity changes. There's no rarity word, type label or status text: the art says what the item is, and the tile shows its state.
+- **Season progress card** (dark onsen card, dusk purple in the Afterglow). No icon and no title. The prototype has two rows; the app keeps only the buttons (decision #49), because the path shows progress:
+  1. A gold bar labelled "20 / 60" (the Afterglow counts "2 / 6"). Prototype only.
   2. Two buttons, split about 2/3 to 1/3:
      - **Step forward:** persimmon, with a paw icon on an ink tile, a shine sweep, and a small hop every few seconds. Tapping it moves Jiko one tier along the track. Once today's step is taken, this slot becomes a dashed "✓ Next step in 13h 53m" slot of the same size, so nothing jumps.
      - **Skip:** gold, with a fast-forward icon. It opens the Skip ahead sheet, and is hidden from tier 60 onwards, when Step forward takes the full row.

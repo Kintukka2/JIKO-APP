@@ -2,7 +2,7 @@
 import { Image } from 'expo-image';
 import { Check, FastForward, PawPrint, Star, Timer } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeInUp,
@@ -19,20 +19,7 @@ import { Bubble } from '@/components/bubble';
 import { Button } from '@/components/button';
 import { Jiko } from '@/components/jiko';
 import { REWARD_ART } from '@/components/reward-art';
-import {
-  ArtStack,
-  CLAIM,
-  GOLD,
-  INK,
-  LockBadge,
-  RARITY,
-  RarityGem,
-  rarityName,
-  RewardRow,
-  showcase,
-  Sky,
-  skyFor,
-} from '@/components/season';
+import { ArtStack, CLAIM, GOLD, INK, LockBadge, RARITY, RewardRow, showcase, Sky, skyFor } from '@/components/season';
 import { PlusSheet, RevealSheet, SkipSheet } from '@/components/season-sheets';
 import { Text } from '@/components/text';
 import { feel } from '@/lib/feel';
@@ -105,6 +92,8 @@ export default function Pass() {
     return () => clearTimeout(id);
   }, [say]);
 
+  const list = useRef<ScrollViewInstance>(null);
+  const scrolled = useRef(false);
   const shake = useSharedValue(0);
   const faceStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
 
@@ -117,11 +106,8 @@ export default function Pass() {
   const earned = plusEarned(TRACK, season);
   const sky = skyFor(tier);
   const head = sky.light ? INK : '#fff';
-  const day = SEASON_DAYS - daysLeft(season, now);
   const left = daysLeft(season, now);
   const stepping = canStep(season, now);
-  const afterglow = tier > TIERS || (tier >= TIERS && day > TIERS);
-  const progress = afterglow ? (tier - TIERS) / 6 : tier / TIERS;
 
   const select = (t: number, quiet?: boolean) => {
     setSel(t);
@@ -164,94 +150,74 @@ export default function Pass() {
 
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: space.xxl * 2 }}>
-        {/* ---------- sky ---------- */}
-        <View style={{ height: SKY_H + insets.top }}>
-          <Sky tier={tier} height={SKY_H + insets.top} />
-          <View style={[styles.head, { paddingTop: insets.top + space.sm }]}>
-            <View style={{ flex: 1 }}>
-              <Text variant="label" style={[styles.kicker, { color: head }]}>
-                SEASON 1
+      {/* ---------- sky: stays pinned while the path scrolls ---------- */}
+      <View style={{ height: SKY_H + insets.top }}>
+        <Sky tier={tier} height={SKY_H + insets.top} />
+        <View style={[styles.head, { paddingTop: insets.top + space.sm }]}>
+          <View style={{ flex: 1 }}>
+            <Text variant="label" style={[styles.kicker, { color: head }]}>
+              SEASON 1
+            </Text>
+            <Text variant="display" style={{ color: head }} accessibilityRole="header">
+              First Light
+            </Text>
+            <View style={styles.days}>
+              <Timer size={15} color={head} strokeWidth={2.6} />
+              <Text variant="label" style={{ color: head }}>
+                {left > 0 ? `${left} day${left > 1 ? 's' : ''} left` : 'Last day'}
               </Text>
-              <Text variant="display" style={{ color: head }} accessibilityRole="header">
-                First Light
-              </Text>
-              <View style={styles.days}>
-                <Timer size={15} color={head} strokeWidth={2.6} />
-                <Text variant="label" style={{ color: head }}>
-                  {left > 0 ? `${left} day${left > 1 ? 's' : ''} left` : 'Last day'}
-                </Text>
-              </View>
-            </View>
-            <View style={styles.gems} accessibilityLabel={`${season.gems} Spark Gems`}>
-              <Image source={REWARD_ART.gem} style={{ width: 26, height: 26 }} contentFit="contain" />
-              <Animated.Text key={season.gems} entering={FadeInUp.duration(220)} style={styles.gemText}>
-                {season.gems}
-              </Animated.Text>
             </View>
           </View>
-
-          <View style={styles.stage}>
-            <View style={styles.jiko}>
-              {say && (
-                <Animated.View entering={FadeIn.duration(160)} style={styles.say}>
-                  <Pressable onPress={() => setSay(null)} accessibilityHint="Hides the speech bubble">
-                    <Bubble text={say} tail="down" />
-                  </Pressable>
-                </Animated.View>
-              )}
-              <Jiko
-                stage={stage}
-                size={stage === 'snowdrop' ? 110 : 140}
-                label={`Say hi to ${name}`}
-                onPress={() => setSay(PET[pet.current++ % PET.length])}
-              />
-            </View>
-            <View style={styles.show}>
-              <View style={[styles.halo, { backgroundColor: (reward.afterglow ? '#c9a6ff' : RARITY[reward.rarity].color) + '55' }]} />
-              <View style={styles.plinth} />
-              <Animated.View key={sel} entering={ZoomIn.springify().damping(13)} style={styles.item}>
-                <Image
-                  source={REWARD_ART[reward.art]}
-                  style={{ width: 150, height: 150, opacity: selState === 'futurelock' ? 0.75 : 1 }}
-                  contentFit="contain"
-                  accessibilityLabel={reward.name}
-                />
-                {reward.gems ? <Text style={styles.amtBig}>×{reward.gems}</Text> : null}
-              </Animated.View>
-              {(selState === 'locked' || selState === 'futurelock') && (
-                <View style={styles.bigLock}>
-                  <LockBadge size={34} />
-                </View>
-              )}
-            </View>
+          <View style={styles.gems} accessibilityLabel={`${season.gems} Spark Gems`}>
+            <Image source={REWARD_ART.gem} style={{ width: 26, height: 26 }} contentFit="contain" />
+            <Animated.Text key={season.gems} entering={FadeInUp.duration(220)} style={styles.gemText}>
+              {season.gems}
+            </Animated.Text>
           </View>
         </View>
 
-        {/* ---------- panel ---------- */}
-        <View style={[styles.panel, { backgroundColor: p.bg }]}>
-          <View style={styles.inner}>
-            <View style={styles.name} accessibilityLabel={`${reward.name}, ${rarityName(reward)}`}>
-              <Text variant="title" numberOfLines={1} style={{ flexShrink: 1 }}>
-                {reward.name}
-              </Text>
-              <RarityGem reward={reward} />
-            </View>
-
-            <View style={[styles.card, { backgroundColor: p.scheme === 'dark' ? p.surface : CARD }]}>
-              {afterglow && (
-                <Text variant="label" style={{ color: '#ffd877' }}>
-                  {tier >= SEASON_DAYS ? 'Season complete' : `Afterglow ${tier - TIERS} of 6`}
-                </Text>
-              )}
-              <View
-                style={styles.bar}
-                accessibilityRole="progressbar"
-                accessibilityLabel="Season progress"
-                accessibilityValue={{ min: 0, max: TIERS, now: Math.min(tier, TIERS) }}>
-                <View style={[styles.barFill, { width: `${progress * 100}%`, backgroundColor: afterglow ? '#c9a6ff' : GOLD }]} />
-                <Text style={styles.barText}>{afterglow ? `${tier - TIERS} / 6` : `${tier} / ${TIERS}`}</Text>
+        <View style={styles.stage}>
+          <View style={styles.jiko}>
+            {say && (
+              <Animated.View entering={FadeIn.duration(160)} style={styles.say}>
+                <Pressable onPress={() => setSay(null)} accessibilityHint="Hides the speech bubble">
+                  <Bubble text={say} tail="down" />
+                </Pressable>
+              </Animated.View>
+            )}
+            <Jiko
+              stage={stage}
+              size={stage === 'snowdrop' ? 110 : 140}
+              label={`Say hi to ${name}`}
+              onPress={() => setSay(PET[pet.current++ % PET.length])}
+            />
+          </View>
+          <View style={styles.show}>
+            <View style={[styles.halo, { backgroundColor: (reward.afterglow ? '#c9a6ff' : RARITY[reward.rarity].color) + '55' }]} />
+            <View style={styles.plinth} />
+            <Animated.View key={sel} entering={ZoomIn.springify().damping(13)} style={styles.item}>
+              <Image
+                source={REWARD_ART[reward.art]}
+                style={{ width: 150, height: 150, opacity: selState === 'futurelock' ? 0.75 : 1 }}
+                contentFit="contain"
+                accessibilityLabel={reward.name}
+              />
+              {reward.gems ? <Text style={styles.amtBig}>×{reward.gems}</Text> : null}
+            </Animated.View>
+            {(selState === 'locked' || selState === 'futurelock') && (
+              <View style={styles.bigLock}>
+                <LockBadge size={34} />
               </View>
+            )}
+          </View>
+        </View>
+      </View>
+
+      {/* ---------- panel ---------- */}
+      <View style={[styles.panel, { backgroundColor: p.bg }]}>
+        <View style={styles.pinned}>
+          <View style={styles.inner}>
+            <View style={[styles.card, { backgroundColor: p.scheme === 'dark' ? p.surface : CARD }]}>
               <View style={styles.actions}>
                 {stepping ? (
                   <Button label="Step forward" icon={PawPrint} onPress={step} style={{ flex: 1 }} />
@@ -273,7 +239,8 @@ export default function Pass() {
               </View>
             </View>
           </View>
-
+        </View>
+        <ScrollView ref={list} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
           {/* ---------- Claim all, or Plus ---------- */}
           <View style={styles.inner}>
             {claimable.length >= 2 ? (
@@ -327,7 +294,19 @@ export default function Pass() {
               const isHere = r.tier === Math.max(1, tier);
               const done = states[i] === 'claimed';
               return (
-                <View key={r.tier}>
+                <View
+                  key={r.tier}
+                  onLayout={
+                    isHere
+                      ? (e) => {
+                          if (scrolled.current) return;
+                          scrolled.current = true;
+                          // Claim all sits above the path; keep it in view when there's a pile waiting.
+                          if (claimable.length >= 2) return;
+                          list.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 60), animated: false });
+                        }
+                      : undefined
+                  }>
                   {r.tier === TIERS + 1 && (
                     <View style={styles.agHead}>
                       <Text variant="label" style={{ color: '#8a63d2', letterSpacing: 1.2 }}>
@@ -380,8 +359,8 @@ export default function Pass() {
               );
             })}
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
 
       <PlusSheet
         open={sheet === 'plus'}
@@ -461,13 +440,11 @@ const styles = StyleSheet.create({
     textShadowRadius: 4,
   },
   bigLock: { position: 'absolute', top: 14, right: 14 },
-  panel: { marginTop: -28, borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingTop: space.lg - 4, gap: space.md },
+  panel: { flex: 1, marginTop: -28, borderTopLeftRadius: 30, borderTopRightRadius: 30, overflow: 'hidden' },
+  pinned: { paddingTop: space.lg - 4, paddingBottom: space.sm },
+  scroll: { paddingTop: space.sm, gap: space.md, paddingBottom: space.xxl * 2 },
   inner: { paddingHorizontal: space.lg - 4, gap: space.md, maxWidth: 640, width: '100%', alignSelf: 'center' },
-  name: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   card: { borderRadius: radius.lg, padding: space.md - 2, gap: space.md - 4 },
-  bar: { height: 26, borderRadius: 13, backgroundColor: 'rgba(255,255,255,0.12)', overflow: 'hidden', justifyContent: 'center' },
-  barFill: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 13 },
-  barText: { textAlign: 'center', fontFamily: 'Beacon-Bold', fontSize: 14, color: '#fff' },
   actions: { flexDirection: 'row', gap: space.sm, alignItems: 'center' },
   wait: {
     flex: 1,

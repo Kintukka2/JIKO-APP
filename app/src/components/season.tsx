@@ -12,13 +12,12 @@ import { usePalette } from '@/theme';
 import { REWARD_ART } from './reward-art';
 import { Text } from './text';
 
-export const RARITY: Record<Rarity, { name: string; color: string; ink: string; gem: [string, string] }> = {
-  common: { name: 'Common', color: '#8fa9a6', ink: '#5f7472', gem: ['#cfe0dd', '#6f8986'] },
-  rare: { name: 'Rare', color: '#2ba8a0', ink: '#1b7f78', gem: ['#5cc9c0', '#1b7f78'] },
-  epic: { name: 'Epic', color: '#ee7c8e', ink: '#c4466a', gem: ['#f59bb0', '#c4466a'] },
-  legendary: { name: 'Legendary', color: '#f2b33d', ink: '#b06a00', gem: ['#ffd24d', '#b06a00'] },
+export const RARITY: Record<Rarity, { name: string; color: string; ink: string }> = {
+  common: { name: 'Common', color: '#8fa9a6', ink: '#5f7472' },
+  rare: { name: 'Rare', color: '#2ba8a0', ink: '#1b7f78' },
+  epic: { name: 'Epic', color: '#ee7c8e', ink: '#c4466a' },
+  legendary: { name: 'Legendary', color: '#f2b33d', ink: '#b06a00' },
 };
-const AFTERGLOW_GEM: [string, string] = ['#c9a6ff', '#6a4aa8'];
 export const INK = '#2a1e1a';
 export const CLAIM = '#f2803c';
 export const GOLD = '#f6c445';
@@ -114,29 +113,6 @@ export function Sky({ tier, height }: { tier: number; height: number }) {
         <Path d="M0 30C60 14 110 22 170 28S300 18 360 24 420 30 440 28V70H0Z" fill="url(#snow)" />
       </Svg>
     </View>
-  );
-}
-
-// ---------- rarity gem ----------
-
-export function RarityGem({ reward, size = 24 }: { reward: Reward; size?: number }) {
-  const [fill, edge] = reward.afterglow ? AFTERGLOW_GEM : RARITY[reward.rarity].gem;
-  return (
-    <Animated.View key={`${reward.rarity}${reward.afterglow}`} entering={ZoomIn.springify().damping(12)}>
-      <Svg width={size} height={size} viewBox="0 0 24 24">
-        <Path d="M6.2 3.5h11.6L22 9 12 21.5 2 9z" fill={fill} stroke={edge} strokeWidth={1.6} strokeLinejoin="round" />
-        <Path d="M6.2 3.5h11.6L22 9H2z" fill="#fff" opacity={0.38} />
-        <Path d="M2 9h5.2L12 21.5z" fill="#000" opacity={0.1} />
-        <Path
-          d="M8.6 3.5 7.2 9 12 21.5 16.8 9l-1.4-5.5M2 9h20"
-          fill="none"
-          stroke={edge}
-          strokeWidth={1.1}
-          strokeLinejoin="round"
-          opacity={0.55}
-        />
-      </Svg>
-    </Animated.View>
   );
 }
 
