@@ -1,9 +1,13 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 
+import { useGame } from '@/lib/store';
 import { usePalette } from '@/theme';
 
 export default function AppTabs() {
   const p = usePalette();
+  // The Jiko tab carries the name they chose; long names are clipped so the tab bar stays tidy.
+  const name = useGame().profile?.jikoName || 'Jiko';
+  const tab = name.length > 10 ? `${name.slice(0, 9)}…` : name;
   return (
     <NativeTabs
       backgroundColor={p.surface}
@@ -26,7 +30,7 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Icon sf={{ default: 'sparkles', selected: 'sparkles' }} md="auto_awesome" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="jiko">
-        <NativeTabs.Trigger.Label>Jiko</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{tab}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'face.smiling', selected: 'face.smiling.inverse' }} md="mood" />
       </NativeTabs.Trigger>
     </NativeTabs>

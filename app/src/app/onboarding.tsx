@@ -30,7 +30,7 @@ import type { Budget, Place, Stat } from '@/lib/spark';
 import { startJourney } from '@/lib/store';
 import { radius, space, usePalette } from '@/theme';
 
-const NAMES = ['Mochi', 'Yuki', 'Pip', 'Kumo'];
+const NAMES = ['Jiko', 'Mochi', 'Yuki', 'Pip'];
 const keys = <T extends string>(o: Record<T, unknown>) => Object.keys(o) as T[];
 
 export default function Onboarding() {
@@ -40,14 +40,14 @@ export default function Onboarding() {
   const [stats, setStats] = useState<Stat[]>([]);
   const [setting, setSetting] = useState<Place | null>(null);
   const [budget, setBudget] = useState<Budget | null>(null);
-  const [name, setName] = useState('');
+  const [name, setName] = useState('Jiko');
   const next = () => setStep((s) => s + 1);
   const wide = width >= 600;
 
   const toggleStat = (s: Stat) => setStats((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s].slice(-2)));
   const finish = () => {
     feel.win();
-    startJourney({ jikoName: name.trim(), stats, setting: setting!, budget: budget!, createdAt: new Date().toISOString() });
+    startJourney({ jikoName: name.trim() || 'Jiko', stats, setting: setting!, budget: budget!, createdAt: new Date().toISOString() });
     router.replace('/');
   };
 
