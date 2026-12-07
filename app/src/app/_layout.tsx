@@ -1,23 +1,37 @@
 import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import AppTabs from '@/components/app-tabs';
+import { ensureSpark, loadState } from '@/lib/store';
 import { fontFiles, usePalette } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts(fontFiles);
+  const [stateReady, setStateReady] = useState(false);
   const p = usePalette();
 
   useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync();
-  }, [loaded, error]);
+    loadState().then(() => {
+      ensureSpark();
+      setStateReady(true);
+    });
+    // A new local day brings a new Spark, even if the app stayed open overnight.
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && ensureSpark());
+    return () => sub.remove();
+  }, []);
 
-  if (!loaded && !error) return null;
+  const ready = (loaded || error) && stateReady;
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
 
   const base = p.scheme === 'dark' ? DarkTheme : DefaultTheme;
   const theme = {
@@ -33,9 +47,15 @@ export default function RootLayout() {
   };
 
   return (
-    <ThemeProvider value={theme}>
-      <StatusBar style={p.scheme === 'dark' ? 'light' : 'dark'} />
-      <AppTabs />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider value={theme}>
+        <StatusBar style={p.scheme === 'dark' ? 'light' : 'dark'} />
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="spark" options={{ presentation: 'modal' }} />
+        </Stack>
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }

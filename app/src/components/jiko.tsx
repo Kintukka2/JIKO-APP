@@ -12,9 +12,13 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 
-export type LifeStage = 'snowdrop' | 'scamp' | 'wanderer' | 'trailblazer';
+import { feel } from '@/lib/feel';
+import type { LifeStage } from '@/lib/spark';
 
-export const stageArt: Record<LifeStage, number> = {
+export type { LifeStage };
+
+export const stageArt: Record<LifeStage | 'asleep', number> = {
+  asleep: require('../../assets/jiko/snowdrop-sleep.png'),
   snowdrop: require('../../assets/jiko/snowdrop.png'),
   scamp: require('../../assets/jiko/scamp.png'),
   wanderer: require('../../assets/jiko/wanderer.png'),
@@ -30,7 +34,23 @@ export const stageScale: Record<LifeStage, number> = {
 };
 
 /** Jiko breathes gently and hops when tapped, like the season pass prototype. */
-export function Jiko({ stage, size, onPress, label }: { stage: LifeStage; size: number; onPress?: () => void; label?: string }) {
+export function Jiko({
+  stage,
+  size,
+  onPress,
+  label,
+  silhouette,
+  decorative,
+}: {
+  stage: LifeStage | 'asleep';
+  size: number;
+  onPress?: () => void;
+  label?: string;
+  /** A stage not reached yet: a mystery outline in this colour. */
+  silhouette?: string;
+  /** Inside another control: no tap target of its own. */
+  decorative?: boolean;
+}) {
   const breathe = useSharedValue(1);
   const hop = useSharedValue(0);
 
@@ -54,14 +74,19 @@ export function Jiko({ stage, size, onPress, label }: { stage: LifeStage; size: 
 
   const press = () => {
     hop.set(withSequence(withTiming(-size * 0.08, { duration: 140 }), withSpring(0, { damping: 9, stiffness: 220 })));
+    feel.tap();
     onPress?.();
   };
 
+  const art = (
+    <Animated.View style={[{ width: size, height: size, transformOrigin: 'bottom' }, style]}>
+      <Image source={stageArt[stage]} style={{ width: size, height: size }} contentFit="contain" tintColor={silhouette} />
+    </Animated.View>
+  );
+  if (decorative) return art;
   return (
     <Pressable onPress={press} accessibilityRole="button" accessibilityLabel={label ?? 'Jiko'} hitSlop={8}>
-      <Animated.View style={[{ width: size, height: size, transformOrigin: 'bottom' }, style]}>
-        <Image source={stageArt[stage]} style={{ width: size, height: size }} contentFit="contain" />
-      </Animated.View>
+      {art}
     </Pressable>
   );
 }

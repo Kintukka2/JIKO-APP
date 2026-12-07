@@ -96,7 +96,7 @@ Rules:
 
 | Type | Frequency | Bravery range | Notes |
 |---|---|---|---|
-| **Daily Spark** | 1 per day | 1–3 | Tiny and always doable. Can be swapped once a day. |
+| **Daily Spark** | 1 per day | 1–3 | Tiny and always doable. Arrives as a card: swipe right to accept, left to pass (3 passes a day). |
 | **Weekly Quests** | 3 cards per week | Edge ±1 | One free redraw per week. Complete in any order. |
 | **Monthly Trial** | 1 per month | Edge +2 | Optional bigger challenge. Rewards a unique **Pal** (§6.7) and a Trophy. |
 | **Quest Packs** (premium) | On demand | Varies | Themed sets, e.g. "City Explorer", "Social Boss", "Solo Travel", "Creative Leap" |
@@ -629,3 +629,4 @@ Build order: M0 skeleton, M1 first Spark (onboarding, Daily Spark, Fear Forecast
 | 43 | Season pass screen **v2 signed off** (BRAND §8, `product/brand/prototypes/season-pass-v2.html`); production swaps in real per-item reward art |
 | 44 | Jiko character v2 locked: four life-stage masters in the expressions-sheet style (BRAND §2). All 24 appearance options ship at launch. Back items always peek out from behind the body |
 | 45 | Tech stack (§17.1): Expo + React Native (TypeScript), Supabase, Claude Opus 5.5 for quest writing and review, RevenueCat, Expo Notifications, Sentry, PostHog. M0 skeleton built in `app/` |
+| 46 | Daily Spark arrives as a swipe card: right accepts, left passes, **3 passes a day** (replaces one swap a day). The Fear Forecast and the after-rating are popups |

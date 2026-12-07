@@ -25,17 +25,20 @@ Native modules beyond Expo Go's set need a development build: `npx eas-cli@lates
 ```bash
 npm run typecheck       # tsc
 npm run lint            # expo lint
-npm run test:pipeline   # quest pipeline against a scripted stand-in for Claude
+npm test                # seed quests, Daily Spark rules, and the quest pipeline against a scripted stand-in for Claude
 npm run tokens          # regenerate src/theme/tokens.ts from product/tokens/
 ```
 
 ## Layout
 
-- `src/app/`: screens. Home, Season, Quests and Jiko tabs.
+- `src/app/`: screens. Onboarding, the Daily Spark (`spark.tsx`), and the Home, Season, Quests and Jiko tabs in `(tabs)/`.
+- `src/lib/spark.ts` + `src/lib/store.ts`: Spark rules (pure, tested) and the game state, saved on the device with AsyncStorage until the backend exists.
+- `src/data/seed-quests.json`: the 100 hand-written seed quests; the app's pool for now and the style anchors for `fill-pool`.
 - `src/theme/`: Onsen Dawn colours and the type scale, generated from `product/tokens/`. Fonts are static instances of Mallow and Beacon (`assets/fonts/`, SIL OFL).
-- `src/components/jiko.tsx`: Jiko at each life stage, breathing and hopping on tap.
+- `src/components/`: the UI kit. `jiko.tsx` (Jiko breathing, hopping, or a mystery silhouette), `button.tsx` (chunky buttons with a lip that sinks on press), `tile.tsx` (big answer tiles), `fear-slider.tsx` (the Fear Forecast dial), `hold-button.tsx` (press and hold to finish), `quest-ticket.tsx`, `sheet.tsx` + `spark-sheets.tsx` (the Forecast, rating and celebration popups), `growth.tsx` (Brave Days toward the next stage), `progress.tsx` (week strip), `bubble.tsx`, `confetti.tsx`. Icons are Lucide (`lucide-react-native`).
+- `src/lib/feel.ts`: haptics and motion timings shared by every screen.
 - `src/lib/quest.ts`: the quest shape and the schema-check layer, shared with the backend.
-- `supabase/migrations/`: the M1 slice of the spec §16 data model, row-level security and five seed quests. Later milestones add their own tables.
+- `supabase/migrations/`: the M1 slice of the spec §16 data model, row-level security and five seed quests (the full 100 live in `src/data/`). Later milestones add their own tables.
 - `scripts/fill-pool.ts` + `scripts/quest-pipeline.ts`: fill one cell of the quest pool (generate, check, review, store).
 
 ## Backend setup
