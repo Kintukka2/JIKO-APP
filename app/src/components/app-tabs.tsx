@@ -41,6 +41,7 @@ function TabButton({ label, icon: Icon, face, isFocused, ...props }: ButtonProps
   const style = useAnimatedStyle(() => ({
     transform: [{ translateY: -7 * lift.value }, { scale: (1 + 0.2 * lift.value) * press.value }],
   }));
+  const dotStyle = useAnimatedStyle(() => ({ opacity: lift.value, transform: [{ scale: lift.value }] }));
   return (
     <Pressable
       {...props}
@@ -63,6 +64,7 @@ function TabButton({ label, icon: Icon, face, isFocused, ...props }: ButtonProps
           Icon && <Icon size={30} color={isFocused ? p.primary : p.muted} strokeWidth={isFocused ? 2.5 : 2.1} />
         )}
       </Animated.View>
+      <Animated.View style={[styles.dot, { backgroundColor: p.primary }, dotStyle]} />
     </Pressable>
   );
 }
@@ -121,6 +123,7 @@ const styles = StyleSheet.create({
   },
   bar: { height: BAR_H - 6, flexDirection: 'row', maxWidth: 560, width: '100%', alignSelf: 'center' },
   tab: { flex: 1 },
+  dot: { position: 'absolute', bottom: 2, alignSelf: 'center', width: 5, height: 5, borderRadius: 3 },
   tabInner: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   face: { width: 40, height: 40, borderRadius: 20, borderWidth: 2.5, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
 });
