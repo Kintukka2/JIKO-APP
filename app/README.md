@@ -39,13 +39,15 @@ npm run tokens          # regenerate src/theme/tokens.ts from product/tokens/
 - `src/lib/feel.ts`: haptics and motion timings shared by every screen.
 - `src/lib/quest.ts`: the quest shape and the schema-check layer, shared with the backend.
 - `supabase/migrations/`: the M1 slice of the spec §16 data model, row-level security and five seed quests (the full 100 live in `src/data/`), then the `save` snapshot table and its `push_save` function (decision #52). Later milestones add their own tables.
+- `src/lib/account.ts` + `src/components/keep-safe.tsx`: linking the anonymous account to Apple (iOS, native) or Google (browser), and bringing a saved Jiko onto a new phone (decision #53). Sign-in returns to `jiko://auth-callback`.
 - `src/lib/supabase.ts` + `src/lib/sync.ts` + `src/lib/save.ts`: the Supabase client, anonymous sign-in after onboarding, and backing the device save up (newest copy wins). The project URL and publishable key live in `supabase.ts`; `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY` override them.
 - `scripts/fill-pool.ts` + `scripts/quest-pipeline.ts`: fill one cell of the quest pool (generate, check, review, store).
 
 ## Backend setup
 
 1. The project is `dadxjfrfzncezmehtfoo` (Tokyo), with anonymous sign-ins on and both migrations applied. The file names match the project's migration history, so `npx supabase link --project-ref dadxjfrfzncezmehtfoo` then `npx supabase db push` applies only new ones.
-2. Copy `.env.example` to `.env` and fill in the Supabase URL, the service role key and an Anthropic API key. `.env` is git-ignored.
-3. Fill a pool cell: `npm run fill-pool -- --stat connection --bravery 3 --setting city --max-cost free --count 6`.
+2. Sign-in setup in the Supabase dashboard: Authentication → Sign In / Providers has **Allow manual linking** on, **Google** on (a Google Cloud web OAuth client whose redirect URI is `https://dadxjfrfzncezmehtfoo.supabase.co/auth/v1/callback`) and **Apple** on (Client IDs: `app.jiko`). Authentication → URL Configuration lists `jiko://auth-callback`, `exp://**` and `http://localhost:8081/auth-callback` as redirect URLs. Sign in with Apple needs a development build on an iPhone; Expo Go can't do it.
+3. Copy `.env.example` to `.env` and fill in the Supabase URL, the service role key and an Anthropic API key. `.env` is git-ignored.
+4. Fill a pool cell: `npm run fill-pool -- --stat connection --bravery 3 --setting city --max-cost free --count 6`.
 
 These keys stay on your machine. The app never calls Claude, and it ships only the publishable key, which row-level security makes safe to share.

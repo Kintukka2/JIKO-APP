@@ -22,6 +22,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button, IconButton } from '@/components/button';
 import { Jiko } from '@/components/jiko';
+import { RestoreSheet } from '@/components/keep-safe';
 import { BUDGET, PLACE, STAT } from '@/components/meta';
 import { Text } from '@/components/text';
 import { Tile } from '@/components/tile';
@@ -41,6 +42,7 @@ export default function Onboarding() {
   const [setting, setSetting] = useState<Place | null>(null);
   const [budget, setBudget] = useState<Budget | null>(null);
   const [name, setName] = useState('Jiko');
+  const [restore, setRestore] = useState(false);
   const next = () => setStep((s) => s + 1);
   const wide = width >= 600;
 
@@ -58,7 +60,13 @@ export default function Onboarding() {
     {
       title: 'Someone’s sleeping here…',
       body: 'A tiny snow monkey, curled up against the cold. They’ve been waiting for someone brave.',
-      action: <Button label="Wake them gently" icon={Sun} onPress={next} />,
+      action: (
+        <View style={{ gap: space.xs }}>
+          <Button label="Wake them gently" icon={Sun} onPress={next} />
+          <Button kind="ghost" label="I already have a Jiko" onPress={() => setRestore(true)} />
+          <RestoreSheet open={restore} onClose={() => setRestore(false)} />
+        </View>
+      ),
     },
     {
       title: 'What would you love more of?',
