@@ -8,7 +8,7 @@ const URL = process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://dadxjfrfzncezmehtfo
 const KEY = process.env.EXPO_PUBLIC_SUPABASE_KEY || 'sb_publishable_Iu9BrvmP4-IJZS6KDpdQ_Q_2x_3HSsT';
 
 export const supabase = createClient(URL, KEY, {
-  auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },
+  auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false, flowType: 'pkce' },
 });
 
 // Refresh the session only while the app is in the foreground.

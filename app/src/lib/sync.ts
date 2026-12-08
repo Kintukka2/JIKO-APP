@@ -58,6 +58,27 @@ function later(ms: number) {
   }, ms);
 }
 
+/**
+ * After signing in to an account that already had a Jiko: its save replaces this device's.
+ * Returns false when that account has no save yet; this device's save is then sent up to it.
+ */
+export async function adoptAccount() {
+  clearTimeout(timer);
+  connected = false;
+  const { data: row, error } = await supabase.from('save').select('state, updated_at').maybeSingle();
+  if (error) throw error;
+  connected = true;
+  if (isSave(row?.state) && row.state.profile) {
+    replaceState(row.state as State);
+    pushedAt = row.state.savedAt;
+    AsyncStorage.setItem(PUSHED, row.state.savedAt!).catch(() => {});
+    return true;
+  }
+  pushedAt = null;
+  later(0);
+  return false;
+}
+
 let started = false;
 export async function startSync() {
   if (started) return;

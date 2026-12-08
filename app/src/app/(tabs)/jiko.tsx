@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 
 import { Card } from '@/components/card';
+import { KeepSafe } from '@/components/keep-safe';
 import { Jiko, type LifeStage, stageScale } from '@/components/jiko';
 import { Screen } from '@/components/screen';
 import { Text } from '@/components/text';
@@ -101,6 +102,8 @@ export default function JikoScreen() {
           );
         })}
       </View>
+
+      <KeepSafe />
 
       <Card style={styles.wardrobe}>
         <View style={[styles.wardrobeIcon, { backgroundColor: p.hutWall }]}>
