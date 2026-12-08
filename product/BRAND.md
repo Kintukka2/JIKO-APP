@@ -259,7 +259,7 @@ A hand-coded vector redraw was rejected (`product/brand/archive/logo-v1-rejected
 
 ## 8. Season pass screen 🟡
 
-**Status:** v2 high-fidelity design, **signed off**. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded).
+**Status:** v2 high-fidelity design, **signed off**. Behaviour, motion and sound carry over from the v1 proof of concept (now superseded). **In the app the track is a vertical path, not a horizontal row** (decision #48); see *Track (app)* below. The prototype still shows the horizontal row. **Also in the app (decision #49):** there is no reward line and no progress bar; the sky scene and the Step forward / Skip card stay pinned while the path scrolls beneath them, and the path opens at today's tier.
 
 Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `prototypes/src/build_season_pass_v2.py` from the template next to it). Reward art: `product/brand/rewards/` (24 illustrated items, GPT Image via Figma, cut out with rembg).
 
@@ -268,9 +268,9 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
 **Layout, top to bottom:**
 - **Scene:** a living sky with stars, a rising sun, three parallax mountain layers (they move as the track scrolls) and onsen steam. The header sits over it: back button, "Season 1 / First Light", days left, gem pill.
 - **Showcase** (TFT): Jiko on the left with a speech bubble; the selected reward on the right, large, bobbing, with a rarity halo (spinning rays for Epic and Legendary). The reward tilts with the pointer.
-- **Reward line:** just the item name (Mallow 24) followed by a faceted rarity gem in the rarity colour: sage for Common, teal for Rare, rose for Epic, gold for Legendary, lilac for Afterglow. The gem pops when the rarity changes. There's no rarity word, type label or status text: the art says what the item is, and the tile shows its state.
-- **Season progress card** (dark onsen card, dusk purple in the Afterglow). No icon and no title, just two rows:
-  1. A gold bar labelled "20 / 60" (the Afterglow counts "2 / 6").
+- **Reward line (prototype only; removed in the app, decision #49):** just the item name (Mallow 24) followed by a faceted rarity gem in the rarity colour: sage for Common, teal for Rare, rose for Epic, gold for Legendary, lilac for Afterglow. The gem pops when the rarity changes. There's no rarity word, type label or status text: the art says what the item is, and the tile shows its state.
+- **Season progress card** (dark onsen card, dusk purple in the Afterglow). No icon and no title. The prototype has two rows; the app keeps only the buttons (decision #49), because the path shows progress:
+  1. A gold bar labelled "20 / 60" (the Afterglow counts "2 / 6"). Prototype only.
   2. Two buttons, split about 2/3 to 1/3:
      - **Step forward:** persimmon, with a paw icon on an ink tile, a shine sweep, and a small hop every few seconds. Tapping it moves Jiko one tier along the track. Once today's step is taken, this slot becomes a dashed "✓ Next step in 13h 53m" slot of the same size, so nothing jumps.
      - **Skip:** gold, with a fast-forward icon. It opens the Skip ahead sheet, and is hidden from tier 60 onwards, when Step forward takes the full row.
@@ -281,7 +281,20 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
   - Two options with the border beam on the selected one: **+5 steps** (Shortcut, $2.99) and **+10 steps** (Summit dash, $4.99, *Best value*).
   - The golden-hour button "Skip 5 steps for $2.99".
   - On purchase, Jiko runs ahead, the tiles passed ripple, and a confetti burst plays on the showcase. The skip doesn't use up today's step.
-- **Track** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
+- **Track (app, decision #48):** a vertical path of reward rows under the progress card, with the dock (Claim all or Plus) between them. On the left is a rail with numbered tier nodes: persimmon once reached, a tick once claimed, and Jiko's face on the current tier (tap it to step). Each row shows the art on its rarity backdrop, the item name, then "FREE" or "PLUS" and the rarity word. On the right: a persimmon **Claim** pill, a gold outline **🔒 Plus** pill for reached Plus rewards, a teal tick once claimed, **NEXT** on tomorrow's tier (persimmon outline), or a small lock for later tiers. Milestones get a gold outline; the selected row gets an ink outline. Afterglow rows follow an "Afterglow" heading. Tapping a row selects it for the showcase, claims it, or opens the Plus sheet, as tiles do.
+- **Free is the mountains, Plus is up in the stars (app, decision #50):**
+  - **Plus theme:** indigo night (#2b2c72 to #151840) with a scatter of small stars and a gold edge (#f6c445). The First Light Plus card uses it (gold star medal or the earned-reward stack, gold title, lilac subline, gold **Unlock** button), and so does every Plus reward row, with white names.
+  - **Free rows:** the surface card with a soft sand mountain ridge along the bottom (slate in dark mode).
+  - No FREE or PLUS words on rows: the theme says it. Each row shows the name and the rarity word in its rarity colour.
+  - **Buttons on rows** are squared game buttons with a darker lip under them (radius 12), not oval pills: persimmon **Claim**. Claim all uses the same lip.
+  - **Locks** everywhere are the sticker lock from the showcase: full size on reached Plus rewards (tap opens the Plus sheet), smaller and softer on later Plus tiers. Free rewards not yet reached have an empty corner. Claimed rewards get a teal rounded-square tick with a lip.
+  - **Shrinking sky:** as the path scrolls up, the sky shrinks by 130px and Jiko and the showcase scale down to 56% from the bottom; the bubble fades. It grows back when you scroll back to where the path opened.
+- **Tab bar (app, decision #51):** one custom bar on iOS, Android and web, replacing the system tab bar.
+  - Full width along the bottom of the screen, filling the home-indicator area: the surface colour with a 1.5px line on top and a soft upward shadow. The tabs sit in a row up to 560px wide.
+  - Four icon-only tabs, no labels (each keeps its name for screen readers): Home, Season and Quests icons at 30px, and Jiko's face at 40px at its current life stage (with a persimmon ring when selected). No highlight behind the active tab: the selected icon turns persimmon, lifts 7px and grows 20% with a springy overshoot, and a small persimmon dot (6px, always the same size) fades in under it. Both go back when you leave it. Tabs shrink to 90% while pressed and tick on change.
+  - The **Spark Gem balance** stays top right of the Season header, as a white squared chip (radius 14) with a lip. The number rolls up when it changes.
+  - Every tab screen leaves room at the bottom so its last item scrolls clear of the bar.
+- **Track (prototype)** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
 - **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
 - **Dock:** "Claim all N" (with a stack of the waiting rewards) when 2+ are waiting. Otherwise the dark Plus card counting the Plus rewards you've *already earned* (Clash Royale), which opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr).
 - **Reward stack** (AvatarCircles pattern, squared): overlapping rounded-square frames, each on its rarity backdrop, best rarity first, separated by a ring in the surface colour. The dock shows 3; the Plus sheet shows 6 plus a "+N" square. They pop in one after another when the sheet opens.
