@@ -44,7 +44,7 @@ npm run tokens          # regenerate src/theme/tokens.ts from product/tokens/
 
 ## Backend setup
 
-1. The project is `dadxjfrfzncezmehtfoo`, with anonymous sign-ins on. Apply new migrations with `npx supabase link --project-ref dadxjfrfzncezmehtfoo` then `npx supabase db push`.
+1. The project is `dadxjfrfzncezmehtfoo` (Tokyo), with anonymous sign-ins on and both migrations applied. The file names match the project's migration history, so `npx supabase link --project-ref dadxjfrfzncezmehtfoo` then `npx supabase db push` applies only new ones.
 2. Copy `.env.example` to `.env` and fill in the Supabase URL, the service role key and an Anthropic API key. `.env` is git-ignored.
 3. Fill a pool cell: `npm run fill-pool -- --stat connection --bravery 3 --setting city --max-cost free --count 6`.
 
