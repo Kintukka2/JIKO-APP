@@ -1,4 +1,4 @@
-// The player's game state, kept on the device. ponytail: local only; sync to Supabase once the project exists.
+// The player's game state, kept on the device and backed up to Supabase by ./sync.ts (decision #52).
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
@@ -11,16 +11,31 @@ export const QUESTS = seeds as Quest[];
 export const questById = (id: string) => QUESTS.find((q) => q.id === id)!;
 export const TRACK = season1 as Reward[];
 
-type State = { profile: Profile | null; spark: Spark | null; completions: Completion[]; season: Season | null };
+/** savedAt: when the save last changed on this device; sync compares it with the server copy. */
+export type State = {
+  profile: Profile | null;
+  spark: Spark | null;
+  completions: Completion[];
+  season: Season | null;
+  savedAt: string | null;
+};
 const KEY = 'jiko/state/v1';
-let state: State = { profile: null, spark: null, completions: [], season: null };
+let state: State = { profile: null, spark: null, completions: [], season: null, savedAt: null };
 const listeners = new Set<() => void>();
 
-function set(next: Partial<State>) {
-  state = { ...state, ...next };
+function commit(next: State) {
+  state = next;
   listeners.forEach((l) => l());
   AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
 }
+
+const set = (next: Partial<State>) => commit({ ...state, ...next, savedAt: new Date().toISOString() });
+
+export const getState = () => state;
+export const subscribe = (l: () => void) => (listeners.add(l), () => void listeners.delete(l));
+
+/** A newer copy pulled from the server replaces the device save as is, keeping its savedAt. */
+export const replaceState = (next: State) => commit({ ...state, ...next });
 
 export async function loadState() {
   const saved = await AsyncStorage.getItem(KEY).catch(() => null);
@@ -28,10 +43,7 @@ export async function loadState() {
 }
 
 export function useGame() {
-  return useSyncExternalStore(
-    (l) => (listeners.add(l), () => listeners.delete(l)),
-    () => state,
-  );
+  return useSyncExternalStore(subscribe, getState);
 }
 
 function draw(profile: Profile, date: string, passed: string[] = []): Spark {

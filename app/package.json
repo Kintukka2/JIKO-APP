@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo/ui": "~58.1.0",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
@@ -41,7 +42,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "tokens": "node scripts/gen-tokens.mjs",
-    "test": "node --no-warnings --experimental-strip-types scripts/spark.test.ts && node --no-warnings --experimental-strip-types scripts/season.test.ts && npm run test:pipeline",
+    "test": "node --no-warnings --experimental-strip-types scripts/spark.test.ts && node --no-warnings --experimental-strip-types scripts/season.test.ts && node --no-warnings --experimental-strip-types scripts/save.test.ts && npm run test:pipeline",
     "test:pipeline": "node --no-warnings --experimental-strip-types scripts/quest-pipeline.test.ts",
     "fill-pool": "node --no-warnings --experimental-strip-types --env-file-if-exists=.env scripts/fill-pool.ts"
   },
