@@ -41,7 +41,10 @@ function TabButton({ label, icon: Icon, face, isFocused, ...props }: ButtonProps
   const style = useAnimatedStyle(() => ({
     transform: [{ translateY: -7 * lift.value }, { scale: (1 + 0.2 * lift.value) * press.value }],
   }));
-  const dotStyle = useAnimatedStyle(() => ({ opacity: lift.value, transform: [{ scale: lift.value }] }));
+  // The dot keeps one fixed size and only fades, so it never bounces with the icon.
+  const dot = useSharedValue(isFocused ? 1 : 0);
+  useEffect(() => dot.set(withTiming(isFocused ? 1 : 0, { duration: 180 })), [isFocused, dot]);
+  const dotStyle = useAnimatedStyle(() => ({ opacity: dot.value }));
   return (
     <Pressable
       {...props}
@@ -123,7 +126,7 @@ const styles = StyleSheet.create({
   },
   bar: { height: BAR_H - 6, flexDirection: 'row', maxWidth: 560, width: '100%', alignSelf: 'center' },
   tab: { flex: 1 },
-  dot: { position: 'absolute', bottom: 2, alignSelf: 'center', width: 5, height: 5, borderRadius: 3 },
+  dot: { position: 'absolute', bottom: 2, alignSelf: 'center', width: 6, height: 6, borderRadius: 3 },
   tabInner: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   face: { width: 40, height: 40, borderRadius: 20, borderWidth: 2.5, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
 });
