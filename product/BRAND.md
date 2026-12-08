@@ -289,11 +289,11 @@ Working prototype: `product/brand/prototypes/season-pass-v2.html` (built by `pro
   - **Buttons on rows** are squared game buttons with a darker lip under them (radius 12), not oval pills: persimmon **Claim**. Claim all uses the same lip.
   - **Locks** everywhere are the sticker lock from the showcase: full size on reached Plus rewards (tap opens the Plus sheet), smaller and softer on later Plus tiers. Free rewards not yet reached have an empty corner. Claimed rewards get a teal rounded-square tick with a lip.
   - **Shrinking sky:** as the path scrolls up, the sky shrinks by 130px and Jiko and the showcase scale down to 56% from the bottom; the bubble fades. It grows back when you scroll back to where the path opened.
-- **Tab bar and gem dock (app, decision #51):** one custom floating bar on iOS, Android and web, replacing the system tab bar.
-  - A surface capsule (radius 24, 1.5px line border, soft shadow) floating 8px above the safe area, 12px from each side, at most 540px wide.
-  - Four tabs: Home, Season, Quests, and Jiko's face at its current life stage (with a persimmon ring when selected). A soft persimmon highlight slides under the active tab with a spring. Tabs shrink to 90% while pressed and tick on change.
-  - **Gem dock:** the Spark Gem balance sits in its own matching capsule to the right of the bar, rather than in the Season header. It bumps and the number rolls up when the balance changes; tapping it opens the Season.
-  - Page content fades into the background under the bar, and every tab screen leaves room at the bottom so its last item clears it.
+- **Tab bar (app, decision #51):** one custom bar on iOS, Android and web, replacing the system tab bar.
+  - Full width along the bottom of the screen, filling the home-indicator area: the surface colour with a 1.5px line on top and a soft upward shadow. The tabs sit in a row up to 560px wide.
+  - Four tabs: Home, Season, Quests, and Jiko's face at its current life stage (with a persimmon ring when selected). A soft persimmon highlight (radius 16) slides under the active tab with a spring. Tabs shrink to 90% while pressed and tick on change.
+  - The **Spark Gem balance** stays top right of the Season header, as a white squared chip (radius 14) with a lip. The number rolls up when it changes.
+  - Every tab screen leaves room at the bottom so its last item scrolls clear of the bar.
 - **Track (prototype)** (Brawl Stars, Duolingo): one horizontal row of tiles above a progress rail with tier numbers. Jiko's face marks the current tier; when it scrolls off screen, a round Jiko-face button appears at the edge to jump back. Milestones (15, 30, 45, 60) get wider tiles.
 - **Afterglow tiles 61–66** continue the same track after a dashed "Afterglow" divider: dusk-sky tiles with gem amounts 20/30/40/60/80/120, free for everyone. There is no separate bonus row.
 - **Dock:** "Claim all N" (with a stack of the waiting rewards) when 2+ are waiting. Otherwise the dark Plus card counting the Plus rewards you've *already earned* (Clash Royale), which opens a bottom sheet (Season Pass $4.99 or JIKO Plus $24.99/yr).

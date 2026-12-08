@@ -9,6 +9,7 @@ import Animated, {
   interpolate,
   useAnimatedRef,
   useAnimatedScrollHandler,
+  FadeInUp,
   useAnimatedStyle,
   useSharedValue,
   withSequence,
@@ -204,6 +205,12 @@ export default function Pass() {
                 {left > 0 ? `${left} day${left > 1 ? 's' : ''} left` : 'Last day'}
               </Text>
             </View>
+          </View>
+          <View style={styles.gems} accessibilityLabel={`${season.gems} Spark Gems`}>
+            <Image source={REWARD_ART.gem} style={{ width: 26, height: 26 }} contentFit="contain" />
+            <Animated.Text key={season.gems} entering={FadeInUp.duration(220)} style={styles.gemText}>
+              {season.gems}
+            </Animated.Text>
           </View>
         </View>
 
@@ -437,6 +444,20 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: space.lg - 4, gap: space.md },
   kicker: { letterSpacing: 1.4, fontSize: 12 },
   days: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+  gems: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: 'rgba(255,255,255,0.92)',
+    borderRadius: 14,
+    borderBottomWidth: 3,
+    borderBottomColor: 'rgba(43,44,114,0.25)',
+    paddingLeft: 8,
+    paddingRight: 14,
+    paddingVertical: 6,
+    marginTop: space.sm,
+  },
+  gemText: { fontFamily: 'Mallow-ExtraBold', fontSize: 20, color: INK },
   stage: {
     position: 'absolute',
     left: 0,

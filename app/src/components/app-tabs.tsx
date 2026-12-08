@@ -1,21 +1,19 @@
-// The tab bar: a floating capsule with a sliding highlight, and the Spark Gem balance docked to its right.
+// The tab bar: a full-width bar along the bottom with four tabs and a sliding highlight.
 // Built on Expo Router's headless tabs (expo-router/ui) so it looks the same on iOS, Android and web.
 import { Image } from 'expo-image';
 import { usePathname } from 'expo-router';
 import { TabList, TabSlot, Tabs, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
 import { House, type LucideIcon, Mountain, Sparkles } from 'lucide-react-native';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInUp, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { feel } from '@/lib/feel';
 import { braveDays, lifeStage, type LifeStage } from '@/lib/spark';
 import { useGame } from '@/lib/store';
 import { usePalette } from '@/theme';
 
-import { REWARD_ART } from './reward-art';
 import { Text } from './text';
 
 // Round face of the monkey at its current life stage, kept in full colour.
@@ -30,9 +28,9 @@ const ROUTES = ['/', '/pass', '/quests', '/jiko'] as const;
 export const BAR_H = 62;
 const GAP = 8;
 
-/** Room to leave at the bottom of a tab screen so its last content clears the floating bar. */
+/** Room at the bottom of a tab screen's scroll so its last content clears the bar. */
 export function useTabBarSpace() {
-  return useSafeAreaInsets().bottom + BAR_H + GAP * 3;
+  return Math.max(useSafeAreaInsets().bottom, GAP) + BAR_H + GAP * 3;
 }
 
 type SlotProps = Omit<TabTriggerSlotProps, 'ref'>;
@@ -73,43 +71,6 @@ function TabButton({ label, icon: Icon, face, isFocused, ...props }: ButtonProps
   );
 }
 
-/** The Spark Gem balance, docked to the bar. Tapping it opens the Season, where gems are earned. */
-function GemDock({ isFocused, ...props }: SlotProps) {
-  const p = usePalette();
-  const gems = useGame().season?.gems ?? 0;
-  const bump = useSharedValue(1);
-  const last = useRef(gems);
-  useEffect(() => {
-    if (gems === last.current) return;
-    last.current = gems;
-    bump.set(withSequence(withTiming(1.18, { duration: 120 }), withSpring(1, { damping: 7, stiffness: 240 })));
-  }, [gems, bump]);
-  const gemStyle = useAnimatedStyle(() => ({ transform: [{ scale: bump.value }] }));
-  return (
-    <Pressable
-      {...props}
-      onPress={(e) => {
-        feel.tap();
-        props.onPress?.(e);
-      }}
-      accessibilityRole="button"
-      accessibilityLabel={`${gems} Spark Gems`}
-      accessibilityHint="Opens the Season"
-      style={({ pressed }) => [
-        styles.capsule,
-        styles.dock,
-        { backgroundColor: p.surface, borderColor: p.line, transform: [{ scale: pressed ? 0.94 : 1 }] },
-      ]}>
-      <Animated.View style={gemStyle}>
-        <Image source={REWARD_ART.gem} style={{ width: 26, height: 26 }} contentFit="contain" />
-      </Animated.View>
-      <Animated.Text key={gems} entering={FadeInUp.duration(220)} style={[styles.gemText, { color: p.ink }]}>
-        {gems}
-      </Animated.Text>
-    </Pressable>
-  );
-}
-
 function TabBar() {
   const p = usePalette();
   const insets = useSafeAreaInsets();
@@ -130,44 +91,25 @@ function TabBar() {
   const pill = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
   return (
-    <>
-      {/* Content fades out under the bar instead of showing through the gap beside it. */}
-      <Svg pointerEvents="none" style={[styles.fade, { height: insets.bottom + BAR_H + GAP * 4 }]}>
-        <Defs>
-          <LinearGradient id="tabfade" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={p.bg} stopOpacity={0} />
-            <Stop offset="0.55" stopColor={p.bg} stopOpacity={0.9} />
-            <Stop offset="1" stopColor={p.bg} stopOpacity={1} />
-          </LinearGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill="url(#tabfade)" />
-      </Svg>
-      <View style={[styles.wrap, { bottom: insets.bottom + GAP }]} pointerEvents="box-none">
-        <View
-          style={[styles.capsule, styles.bar, { backgroundColor: p.surface, borderColor: p.line }]}
-          accessibilityRole="tablist"
-          onLayout={(e) => setW(e.nativeEvent.layout.width - 12)}>
-          {w > 0 && (
-            <Animated.View style={[styles.pill, { width: slot, backgroundColor: p.primary + (p.scheme === 'dark' ? '33' : '1f') }, pill]} />
-          )}
-          <TabTrigger name="index" asChild>
-            <TabButton label="Home" icon={House} />
-          </TabTrigger>
-          <TabTrigger name="pass" asChild>
-            <TabButton label="Season" icon={Mountain} />
-          </TabTrigger>
-          <TabTrigger name="quests" asChild>
-            <TabButton label="Quests" icon={Sparkles} />
-          </TabTrigger>
-          <TabTrigger name="jiko" asChild>
-            <TabButton label={name.length > 8 ? `${name.slice(0, 7)}…` : name} face={FACE[stage]} />
-          </TabTrigger>
-        </View>
+    <View style={[styles.wrap, { backgroundColor: p.surface, borderColor: p.line, paddingBottom: Math.max(insets.bottom, GAP) }]}>
+      <View style={styles.bar} accessibilityRole="tablist" onLayout={(e) => setW(e.nativeEvent.layout.width)}>
+        {w > 0 && (
+          <Animated.View style={[styles.pill, { width: slot, backgroundColor: p.primary + (p.scheme === 'dark' ? '33' : '1f') }, pill]} />
+        )}
+        <TabTrigger name="index" asChild>
+          <TabButton label="Home" icon={House} />
+        </TabTrigger>
         <TabTrigger name="pass" asChild>
-          <GemDock />
+          <TabButton label="Season" icon={Mountain} />
+        </TabTrigger>
+        <TabTrigger name="quests" asChild>
+          <TabButton label="Quests" icon={Sparkles} />
+        </TabTrigger>
+        <TabTrigger name="jiko" asChild>
+          <TabButton label={name.length > 8 ? `${name.slice(0, 7)}…` : name} face={FACE[stage]} />
         </TabTrigger>
       </View>
-    </>
+    </View>
   );
 }
 
@@ -187,28 +129,20 @@ export default function AppTabs() {
 }
 
 const styles = StyleSheet.create({
-  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, width: '100%' },
   wrap: {
     position: 'absolute',
-    left: 12,
-    right: 12,
-    flexDirection: 'row',
-    gap: GAP,
-    maxWidth: 540,
-    alignSelf: 'center',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    borderTopWidth: 1.5,
+    paddingTop: 6,
+    paddingHorizontal: 8,
+    boxShadow: '0 -6px 18px rgba(42, 30, 26, 0.08)',
   },
-  capsule: {
-    height: BAR_H,
-    borderRadius: 24,
-    borderWidth: 1.5,
-    boxShadow: '0 8px 24px rgba(42, 30, 26, 0.16)',
-  },
-  bar: { flex: 1, flexDirection: 'row', padding: 6 },
-  pill: { position: 'absolute', top: 6, bottom: 6, left: 6, borderRadius: 18 },
+  bar: { height: BAR_H - 6, flexDirection: 'row', maxWidth: 560, width: '100%', alignSelf: 'center' },
+  pill: { position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: 16 },
   tab: { flex: 1 },
   tabInner: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 },
   label: { fontSize: 11, lineHeight: 14 },
   face: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
-  dock: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 12, paddingRight: 16 },
-  gemText: { fontFamily: 'Mallow-ExtraBold', fontSize: 19 },
 });
