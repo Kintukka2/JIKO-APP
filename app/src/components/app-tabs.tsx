@@ -1,10 +1,9 @@
 // The tab bar: a full-width bar along the bottom with four tabs and a sliding highlight.
 // Built on Expo Router's headless tabs (expo-router/ui) so it looks the same on iOS, Android and web.
 import { Image } from 'expo-image';
-import { usePathname } from 'expo-router';
 import { TabList, TabSlot, Tabs, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
 import { House, type LucideIcon, Mountain, Sparkles } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,7 +21,6 @@ const FACE: Record<LifeStage, number> = {
   trailblazer: require('../../assets/images/tabIcons/face-trailblazer.png'),
 };
 
-const ROUTES = ['/', '/pass', '/quests', '/jiko'] as const;
 export const BAR_H = 62;
 const GAP = 8;
 
@@ -37,7 +35,12 @@ type ButtonProps = SlotProps & { label: string; icon?: LucideIcon; face?: number
 function TabButton({ label, icon: Icon, face, isFocused, ...props }: ButtonProps) {
   const p = usePalette();
   const press = useSharedValue(1);
-  const style = useAnimatedStyle(() => ({ transform: [{ scale: press.value }] }));
+  // The selected icon lifts and grows, with a little springy overshoot.
+  const lift = useSharedValue(isFocused ? 1 : 0);
+  useEffect(() => lift.set(withSpring(isFocused ? 1 : 0, { damping: 9, stiffness: 220 })), [isFocused, lift]);
+  const style = useAnimatedStyle(() => ({
+    transform: [{ translateY: -7 * lift.value }, { scale: (1 + 0.2 * lift.value) * press.value }],
+  }));
   return (
     <Pressable
       {...props}
@@ -68,27 +71,11 @@ function TabBar() {
   const p = usePalette();
   const insets = useSafeAreaInsets();
   const game = useGame();
-  const pathname = usePathname();
   const name = game.profile?.jikoName || 'Jiko';
   const stage = lifeStage(braveDays(game.completions));
-  const active = Math.max(
-    0,
-    ROUTES.findIndex((r) => (r === '/' ? pathname === '/' : pathname.startsWith(r))),
-  );
-
-  // The highlight slides to the active tab.
-  const [w, setW] = useState(0);
-  const slot = w / ROUTES.length;
-  const x = useSharedValue(0);
-  useEffect(() => x.set(withSpring(active * slot, { damping: 18, stiffness: 220 })), [active, slot, x]);
-  const pill = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
-
   return (
     <View style={[styles.wrap, { backgroundColor: p.surface, borderColor: p.line, paddingBottom: Math.max(insets.bottom, GAP) }]}>
-      <View style={styles.bar} accessibilityRole="tablist" onLayout={(e) => setW(e.nativeEvent.layout.width)}>
-        {w > 0 && (
-          <Animated.View style={[styles.pill, { width: slot, backgroundColor: p.primary + (p.scheme === 'dark' ? '33' : '1f') }, pill]} />
-        )}
+      <View style={styles.bar} accessibilityRole="tablist">
         <TabTrigger name="index" asChild>
           <TabButton label="Home" icon={House} />
         </TabTrigger>
@@ -133,7 +120,6 @@ const styles = StyleSheet.create({
     boxShadow: '0 -6px 18px rgba(42, 30, 26, 0.08)',
   },
   bar: { height: BAR_H - 6, flexDirection: 'row', maxWidth: 560, width: '100%', alignSelf: 'center' },
-  pill: { position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: 16 },
   tab: { flex: 1 },
   tabInner: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   face: { width: 40, height: 40, borderRadius: 20, borderWidth: 2.5, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
