@@ -9,7 +9,6 @@ import Animated, {
   interpolate,
   useAnimatedRef,
   useAnimatedScrollHandler,
-  FadeInUp,
   useAnimatedStyle,
   useSharedValue,
   withSequence,
@@ -39,7 +38,7 @@ import {
   Tag,
 } from '@/components/season';
 import { PlusSheet, RevealSheet, SkipSheet } from '@/components/season-sheets';
-import { TOP_BAR } from '@/components/screen';
+import { useTabBarSpace } from '@/components/app-tabs';
 import { Text } from '@/components/text';
 import { feel } from '@/lib/feel';
 import {
@@ -119,7 +118,8 @@ export default function Pass() {
   /** Where the path opened (today's tier): shrinking starts from there, so the sky opens full size. */
   const base = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => scrollY.set(e.contentOffset.y));
-  const top = insets.top + TOP_BAR;
+  const top = insets.top;
+  const barSpace = useTabBarSpace();
   const full = SKY_H + top;
   const skyStyle = useAnimatedStyle(() => ({
     height: interpolate(scrollY.value - base.value, [0, COLLAPSE], [full, full - COLLAPSE], Extrapolation.CLAMP),
@@ -205,12 +205,6 @@ export default function Pass() {
               </Text>
             </View>
           </View>
-          <View style={styles.gems} accessibilityLabel={`${season.gems} Spark Gems`}>
-            <Image source={REWARD_ART.gem} style={{ width: 26, height: 26 }} contentFit="contain" />
-            <Animated.Text key={season.gems} entering={FadeInUp.duration(220)} style={styles.gemText}>
-              {season.gems}
-            </Animated.Text>
-          </View>
         </View>
 
         <Animated.View style={[styles.stage, stageStyle]}>
@@ -282,7 +276,7 @@ export default function Pass() {
           onScroll={onScroll}
           scrollEventThrottle={16}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.scroll}>
+          contentContainerStyle={[styles.scroll, { paddingBottom: barSpace }]}>
           {/* ---------- Claim all, or Plus ---------- */}
           <View style={styles.inner}>
             {claimable.length >= 2 ? (
@@ -443,18 +437,6 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: space.lg - 4, gap: space.md },
   kicker: { letterSpacing: 1.4, fontSize: 12 },
   days: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
-  gems: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(255,255,255,0.92)',
-    borderRadius: radius.pill,
-    paddingLeft: 8,
-    paddingRight: 14,
-    paddingVertical: 6,
-    marginTop: space.sm,
-  },
-  gemText: { fontFamily: 'Mallow-ExtraBold', fontSize: 20, color: INK },
   stage: {
     position: 'absolute',
     left: 0,
@@ -489,7 +471,7 @@ const styles = StyleSheet.create({
   bigLock: { position: 'absolute', top: 14, right: 14 },
   panel: { flex: 1, marginTop: -28, borderTopLeftRadius: 30, borderTopRightRadius: 30, overflow: 'hidden' },
   pinned: { paddingTop: space.lg - 4, paddingBottom: space.sm },
-  scroll: { paddingTop: space.sm, gap: space.md, paddingBottom: space.xxl * 2 },
+  scroll: { paddingTop: space.sm, gap: space.md },
   inner: { paddingHorizontal: space.lg - 4, gap: space.md, maxWidth: 640, width: '100%', alignSelf: 'center' },
   card: { borderRadius: radius.lg, padding: space.md - 2, gap: space.md - 4 },
   actions: { flexDirection: 'row', gap: space.sm, alignItems: 'center' },
