@@ -27,7 +27,7 @@
 ## Next up
 1. Still open in the brand: final sound files, Jiko sprite high-res pass (an illustrator redraws the v2 masters), and real per-item reward art for production (the prototype shares 24 icons). Locked: Spark gem, Season 1 "First Light", the pass screen v2 design, pass behaviour, motion and sound specs (BRAND §5.6, §8–10).
 2. M2 done: the season pass is in the app (`app/src/app/(tabs)/pass.tsx`). It has a 66-tier track generated from spec §8.4 into `app/src/data/season-1.json`, and the sky is drawn in react-native-svg, not Skia. Step forward is one daily check-in with a 4am rollover (decision #42); it is not tied to Brave Days. The track is a vertical path of reward rows under the v2 sky and showcase (decision #48). Claiming, Claim all, Afterglow and the Plus and Skip ahead sheets all work. Purchases are simulated in development builds and show "Coming soon" in release builds until RevenueCat is set up (M5). Next: Supabase sign-in and sync, then M3 (weekly quests, Monthly Trial, AI pool) to M5 (store ready), per spec §17.1.
-3. Left from M1 until the backend exists: anonymous sign-in and syncing the on-device state to Supabase. Needs from the owner: a Supabase project and an Anthropic API key (both go in `app/.env` for the pool-fill script; see `app/README.md`).
+3. Sync (decision #52): the Supabase project exists, and the app signs in anonymously after onboarding and backs the save up as one snapshot (`app/src/lib/sync.ts`, migration `…_save.sql`). Next: link the anonymous account to Apple or Google. Still needed for the pool-fill script: the service role key and an Anthropic API key in `app/.env`.
 
 ## Working preferences
 - The owner decides through visual boards published as artifacts, with a clear recommendation and measured checks.

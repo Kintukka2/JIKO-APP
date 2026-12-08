@@ -7,6 +7,7 @@ import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ensureSpark, loadState } from '@/lib/store';
+import { startSync } from '@/lib/sync';
 import { fontFiles, usePalette } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -20,6 +21,7 @@ export default function RootLayout() {
     loadState().then(() => {
       ensureSpark();
       setStateReady(true);
+      startSync();
     });
     // A new local day brings a new Spark, even if the app stayed open overnight.
     const sub = AppState.addEventListener('change', (s) => s === 'active' && ensureSpark());
