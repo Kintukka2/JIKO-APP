@@ -14,8 +14,6 @@ import { braveDays, lifeStage, type LifeStage } from '@/lib/spark';
 import { useGame } from '@/lib/store';
 import { usePalette } from '@/theme';
 
-import { Text } from './text';
-
 // Round face of the monkey at its current life stage, kept in full colour.
 const FACE: Record<LifeStage, number> = {
   snowdrop: require('../../assets/images/tabIcons/face-snowdrop.png'),
@@ -56,16 +54,11 @@ function TabButton({ label, icon: Icon, face, isFocused, ...props }: ButtonProps
       <Animated.View style={[styles.tabInner, style]}>
         {face ? (
           <View style={[styles.face, { borderColor: isFocused ? p.primary : 'transparent' }]}>
-            <Image source={face} style={{ width: 26, height: 26 }} contentFit="cover" />
+            <Image source={face} style={{ width: 34, height: 34 }} contentFit="cover" />
           </View>
         ) : (
-          Icon && <Icon size={23} color={isFocused ? p.primary : p.muted} strokeWidth={isFocused ? 2.6 : 2.2} />
+          Icon && <Icon size={30} color={isFocused ? p.primary : p.muted} strokeWidth={isFocused ? 2.5 : 2.1} />
         )}
-        <Text
-          numberOfLines={1}
-          style={[styles.label, { color: isFocused ? p.ink : p.muted, fontFamily: isFocused ? 'Beacon-Bold' : 'Beacon-SemiBold' }]}>
-          {label}
-        </Text>
       </Animated.View>
     </Pressable>
   );
@@ -106,7 +99,7 @@ function TabBar() {
           <TabButton label="Quests" icon={Sparkles} />
         </TabTrigger>
         <TabTrigger name="jiko" asChild>
-          <TabButton label={name.length > 8 ? `${name.slice(0, 7)}…` : name} face={FACE[stage]} />
+          <TabButton label={name} face={FACE[stage]} />
         </TabTrigger>
       </View>
     </View>
@@ -142,7 +135,6 @@ const styles = StyleSheet.create({
   bar: { height: BAR_H - 6, flexDirection: 'row', maxWidth: 560, width: '100%', alignSelf: 'center' },
   pill: { position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: 16 },
   tab: { flex: 1 },
-  tabInner: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  label: { fontSize: 11, lineHeight: 14 },
-  face: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  tabInner: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  face: { width: 40, height: 40, borderRadius: 20, borderWidth: 2.5, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
 });
